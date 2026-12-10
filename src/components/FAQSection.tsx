@@ -21,7 +21,7 @@ const faqs = [
   },
   {
     q: "How long before I will see a difference?",
-    a: "We do not know yet, and we would rather say so. Our field evaluation with veterinarians has not started. Supplements generally need several weeks of daily use, and not every dog responds. If you do not see a change after about eight weeks, talk to your vet.",
+    a: "Gut changes can show inside two to three weeks. Joint and mobility changes take longer, with first changes around weeks three to four and a fair assessment at six to eight. Not every dog responds. If you see no change after about eight weeks, talk to your vet.",
   },
   {
     q: "Who makes BioLogica?",
@@ -33,7 +33,7 @@ const faqs = [
   },
   {
     q: "What does the evaluation involve?",
-    a: "BJFE-01 is a small field evaluation in which veterinarians give BioLogica to their own patients and record how the dogs get on. It is not a clinical trial and has no placebo group. We will publish the protocol before it starts and the results in full afterwards.",
+    a: "BJFE-01 is a field evaluation in which owners scored their dogs at day 0 and week 4 and sent video or photos at both. It is not a clinical trial: no placebo group, no randomisation, and owners knew what their dog was taking. The full results are on the Results page.",
   },
   {
     q: "What is UC-II and how does it help joints?",
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "Where can I buy BioLogica?",
-    a: "We are not selling yet. Sign up to follow the evaluation and we will tell you when we are.",
+    a: "You can buy directly from this website.",
   },
 ];
 

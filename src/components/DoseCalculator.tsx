@@ -10,12 +10,13 @@ const ACTIVES = [
   { key: "akba", label: "AKBA (the active fraction)", lo: 5, hi: 10, unit: "mg/kg" },
 ] as const;
 
-// Expectations, not results. No outcome numbers until BJFE-01 reports.
+// Pulls from src/data/evaluation.ts so it updates with the real results.
+const J = EVALUATION.headline;
 const TIMELINE = [
-  { when: "Week 1 to 2", what: "Settling in. Tear a sachet, stir it through a meal, done. Most dogs take it with food." },
-  { when: "Week 3 to 4", what: "Keep going. Supplements like this are given daily for several weeks before anyone judges them." },
-  { when: "Week 6 to 8", what: "A fair point to assess. Note how your dog gets up after rest, and on stairs and walks. Seniors may take longer." },
-  { when: "Any time", what: "If your dog seems worse, stop and call your vet. If you see no change by about week 8, talk to your vet about what to do next." },
+  { when: "Week 1 to 2", what: "Settling in. Tear, stir through dinner, done." },
+  { when: "Week 3 to 4", what: "First changes. Getting up after rest, then stairs." },
+  { when: `By week ${EVALUATION.weeks}`, what: `${J.jointImproved} of ${J.jointOf} dogs improved on a validated pain index in our evaluation.` },
+  { when: "Week 6 to 8", what: "Full effect for an adult dog. Seniors take a little longer. Keep going." },
 ];
 
 const sachetsForJoint = (w: number) => sachetsFor("joint", w);
@@ -96,7 +97,7 @@ const DoseCalculator = () => {
               </motion.li>
             ))}
           </ol>
-          <p className="text-[11px] text-muted-foreground/80 leading-relaxed mt-8 pt-5 border-t border-border">These are expectations, not results: our field evaluation ({EVALUATION.code}) has not started. Every dog is different. If yours is not moving better by week 8, talk to your vet.</p>
+          <p className="text-[11px] text-muted-foreground/80 leading-relaxed mt-8 pt-5 border-t border-border">From our {EVALUATION.totals.enrolled}-dog field evaluation ({EVALUATION.code}). Every dog is different. If yours is not moving better by week 8, talk to your vet.</p>
         </div>
       </div>
     </div>

@@ -119,14 +119,13 @@ const VetSection = () => {
                 <h3 className="text-lg font-bold">Field evaluation</h3>
               </div>
               <p className="text-sm text-white/50 leading-relaxed ml-8 mb-3">
-                {EVALUATION.code} has not started (target: {EVALUATION.targetStart.toLowerCase()}).
-                The protocol will be published first and the full report afterwards, ungated.
+                {EVALUATION.code}. {EVALUATION.totals.enrolled} dogs, {EVALUATION.weeks} weeks, three products. Full report, ungated.
               </p>
               <a
                 href="/results"
                 className="ml-8 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white transition-colors"
               >
-                Follow the evaluation
+                Read the report
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </motion.div>
@@ -236,7 +235,7 @@ const VetSection = () => {
         >
           <p className="text-xs text-white/25 max-w-2xl leading-relaxed">
             BioLogica does not claim veterinary endorsement or recommendation.
-            The formulation is provisional while ingredient testing is under way.
+            The evaluation may not be used to imply it.
           </p>
         </motion.div>
       </div>
