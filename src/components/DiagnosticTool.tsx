@@ -1,34 +1,36 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useCart } from "@/components/CartContext";
+import type { ProductHandle, PackSize } from "@/lib/shopify";
 import { ArrowRight, RotateCcw } from "lucide-react";
-import omegaProduct from "@/assets/BLP_Omega_Balance.png";
-import organProduct from "@/assets/BLP_Organ_Balance.png";
+import jointProduct from "@/assets/BLP_Joint_Balance.png";
+import vitalProduct from "@/assets/BLP_Vital_Balance.png";
 import gutProduct   from "@/assets/BLP_Gut_Balance.png";
 
 // ── Colour tokens ──────────────────────────────────────────────────────────
 const C = {
-  formBg:   "#161a1e",
-  borderLo: "#1e2226",
-  borderMd: "#272d33",
-  borderHi: "#3a4550",
-  textHi:   "#dfe3ea",
-  textBody: "#8a96a4",
-  textMeta: "#5e6b78",
-  textDim:  "#3a444e",
+  formBg:   "#161e17",
+  borderLo: "#1d271f",
+  borderMd: "#273328",
+  borderHi: "#3a503d",
+  textHi:   "#e8e5e1",
+  textBody: "#a49a8a",
+  textMeta: "#786e5e",
+  textDim:  "#3a4e3d",
 } as const;
 
 const W = {
-  bg:      "#1c1f22",
-  text:    "#e8eef4",
-  textMid: "rgba(232,238,244,0.50)",
-  textLow: "rgba(232,238,244,0.26)",
+  bg:      "#1b231c",
+  text:    "#f0eeec",
+  textMid: "rgba(240,238,236,0.50)",
+  textLow: "rgba(240,238,236,0.26)",
   border:  "rgba(255,255,255,0.08)",
 } as const;
 
 const R = {
-  text:    "#e8eef4",
-  textMid: "rgba(232,238,244,0.52)",
-  textLow: "rgba(232,238,244,0.26)",
+  text:    "#f0eeec",
+  textMid: "rgba(240,238,236,0.52)",
+  textLow: "rgba(240,238,236,0.26)",
   border:  "rgba(255,255,255,0.08)",
   surf:    "rgba(255,255,255,0.05)",
 } as const;
@@ -37,13 +39,13 @@ const BC = "'Barlow', sans-serif";
 const BN = "'Barlow Condensed', sans-serif";
 
 // ── Dosing ─────────────────────────────────────────────────────────────────
-const WEIGHT_RANGES = [
+// Whole sachets by weight band; half only under 5kg where a full one exceeds the Boswellia range. 41kg+ → 4 is Mak's call (v8.3 stops at 3).
+export const WEIGHT_RANGES = [
   { min: 1,  max: 5,  sachets: 0.5 },
   { min: 6,  max: 10, sachets: 1   },
-  { min: 11, max: 20, sachets: 1.5 },
-  { min: 21, max: 30, sachets: 2   },
-  { min: 31, max: 40, sachets: 2.5 },
-  { min: 41, max: 60, sachets: 3   },
+  { min: 11, max: 25, sachets: 2   },
+  { min: 26, max: 40, sachets: 3   },
+  { min: 41, max: 60, sachets: 4   },
 ];
 const SIZE_LABELS = ["Toy", "Small", "Medium", "Large", "Giant"];
 const calcSachets = (w: number) =>
@@ -51,7 +53,7 @@ const calcSachets = (w: number) =>
 
 // ── Types ──────────────────────────────────────────────────────────────────
 type AgeGroup   = "puppy" | "adult" | "senior";
-type ProductKey = "omega" | "organ" | "gut";
+type ProductKey = "joint" | "vital" | "gut";
 type SymptomKey =
   | "stiffJoints" | "dullCoat"    | "lowAlertness"     | "lowEnergy"
   | "weakImmunity"| "looseStools" | "sensitiveStomach"  | "itchySkin"
@@ -59,32 +61,32 @@ type SymptomKey =
 
 // ── Onset timeline ─────────────────────────────────────────────────────────
 const ONSET: Record<ProductKey, Record<AgeGroup, [string, string]>> = {
-  omega: { puppy: ["2–3 wk", "4–6 wk"],  adult: ["3–4 wk", "6–8 wk"],  senior: ["4–6 wk",  "8–10 wk"] },
-  organ: { puppy: ["2–3 wk", "4–5 wk"],  adult: ["3–4 wk", "5–6 wk"],  senior: ["4–6 wk",  "7–8 wk"]  },
+  joint: { puppy: ["2–3 wk", "4–6 wk"],  adult: ["3–4 wk", "6–8 wk"],  senior: ["4–6 wk",  "8–10 wk"] },
+  vital: { puppy: ["2–3 wk", "4–5 wk"],  adult: ["3–4 wk", "5–6 wk"],  senior: ["4–6 wk",  "7–8 wk"]  },
   gut:   { puppy: ["1–2 wk", "3–4 wk"],  adult: ["2–3 wk", "4–5 wk"],  senior: ["3–4 wk",  "5–6 wk"]  },
 };
 
 // ── Symptom data ───────────────────────────────────────────────────────────
 interface SymptomData { label: string; scores: Partial<Record<ProductKey, number>>; ingredient: string; benefit: string; }
 const SYMPTOMS: Record<SymptomKey, SymptomData> = {
-  stiffJoints:      { label: "Stiff Joints",      scores: { omega: 3 },           ingredient: "Green-Lipped Mussel",     benefit: "joint mobility"       },
-  dullCoat:         { label: "Dull Coat",          scores: { omega: 3 },           ingredient: "omega-3 fatty acids",     benefit: "skin & coat health"   },
-  lowAlertness:     { label: "Low Alertness",      scores: { omega: 2, organ: 1 }, ingredient: "DHA + B vitamins",        benefit: "brain function"       },
-  lowEnergy:        { label: "Low Energy",         scores: { organ: 3 },           ingredient: "organ peptides",          benefit: "vitality & energy"    },
-  weakImmunity:     { label: "Weak Immunity",      scores: { organ: 3 },           ingredient: "organ micronutrients",    benefit: "immune support"       },
-  looseStools:      { label: "Loose Stools",       scores: { gut: 3 },             ingredient: "prebiotics & probiotics", benefit: "stool consistency"    },
+  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia + UC-II",       benefit: "joint mobility"       },
+  dullCoat:         { label: "Dull Coat",          scores: { joint: 3 },           ingredient: "omega-3 fatty acids",     benefit: "skin & coat health"   },
+  lowAlertness:     { label: "Low Alertness",      scores: { joint: 2, vital: 1 }, ingredient: "DHA + B vitamins",        benefit: "brain function"       },
+  lowEnergy:        { label: "Low Energy",         scores: { vital: 3 },           ingredient: "organ peptides",          benefit: "vitality & energy"    },
+  weakImmunity:     { label: "Weak Immunity",      scores: { vital: 3 },           ingredient: "organ micronutrients",    benefit: "immune support"       },
+  looseStools:      { label: "Loose Stools",       scores: { gut: 3 },             ingredient: "prebiotics & postbiotics", benefit: "stool consistency"    },
   sensitiveStomach: { label: "Sensitive Stomach",  scores: { gut: 3 },             ingredient: "gut lining support",      benefit: "digestive comfort"    },
-  itchySkin:        { label: "Itchy Skin",         scores: { omega: 2, gut: 1 },   ingredient: "EPA/DHA + gut flora",     benefit: "skin barrier health"  },
-  poorAppetite:     { label: "Poor Appetite",      scores: { organ: 3 },           ingredient: "organ peptides",          benefit: "appetite & digestion" },
-  gasBloating:      { label: "Gas & Bloating",     scores: { gut: 3 },             ingredient: "digestive enzymes",       benefit: "gut motility"         },
+  itchySkin:        { label: "Itchy Skin",         scores: { joint: 2, gut: 1 },   ingredient: "EPA/DHA + gut flora",     benefit: "skin barrier health"  },
+  poorAppetite:     { label: "Poor Appetite",      scores: { vital: 3 },           ingredient: "organ peptides",          benefit: "appetite & digestion" },
+  gasBloating:      { label: "Gas & Bloating",     scores: { gut: 3 },             ingredient: "ginger extract & psyllium", benefit: "gut motility"       },
 };
 
 // ── Product definitions ────────────────────────────────────────────────────
-interface ProductDef { name: string; system: string; tagline: string; image: string; url: string; hex: string; foundHex: string; rgb: string; }
+interface ProductDef { name: string; system: string; tagline: string; image: string; url: string; handle: ProductHandle; hex: string; foundHex: string; rgb: string; }
 const PRODUCTS: Record<ProductKey, ProductDef> = {
-  omega: { name: "Omega Balance+", system: "OMEGA SYSTEM", tagline: "Marine-derived omega topper with green-lipped mussel", image: omegaProduct, url: "https://amazon.in/biologica", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
-  organ: { name: "Organ Balance+", system: "ORGAN SYSTEM", tagline: "Dehydrated organ-based daily vitality topper",          image: organProduct, url: "https://amazon.in/biologica", hex: "#F0A8B8", foundHex: "#f28030", rgb: "240,168,184" },
-  gut:   { name: "Gut Balance+",   system: "GUT SYSTEM",   tagline: "100% vegetarian gut support and digestion topper",      image: gutProduct,   url: "https://amazon.in/biologica", hex: "#A0E0B0", foundHex: "#5ece2a", rgb: "160,224,176" },
+  joint: { name: "Joint Balance+", system: "JOINT SYSTEM", tagline: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3", image: jointProduct, url: "#buy", handle: "joint-balance", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
+  vital: { name: "Vital Balance+", system: "VITAL SYSTEM", tagline: "Dehydrated organ-based daily vitality topper",          image: vitalProduct, url: "#buy", handle: "vital-balance", hex: "#F0A8B8", foundHex: "#f28030", rgb: "240,168,184" },
+  gut:   { name: "Gut Balance+",   system: "GUT SYSTEM",   tagline: "100% vegetarian gut support and digestion topper",      image: gutProduct,   url: "#buy", handle: "gut-balance", hex: "#A0E0B0", foundHex: "#5ece2a", rgb: "160,224,176" },
 };
 
 // ── Recommendation engine ──────────────────────────────────────────────────
@@ -93,12 +95,12 @@ interface Recommendation { primary: ProductKey; primaryScore: number; secondary:
 
 function computeRec(selected: SymptomKey[], age: AgeGroup | null): Recommendation | null {
   if (!selected.length) return null;
-  const scores: Record<ProductKey, number> = { omega: 0, organ: 0, gut: 0 };
+  const scores: Record<ProductKey, number> = { joint: 0, vital: 0, gut: 0 };
   for (const sk of selected) {
     for (const [pk, s] of Object.entries(SYMPTOMS[sk].scores) as [ProductKey, number][]) scores[pk] += s;
   }
-  if (age === "senior") { scores.omega += 2; scores.organ += 1; }
-  if (age === "puppy")  { scores.organ += 1; }
+  if (age === "senior") { scores.joint += 2; scores.vital += 1; }
+  if (age === "puppy")  { scores.vital += 1; }
   const ranked = (Object.entries(scores) as [ProductKey, number][]).filter(([, s]) => s > 0).sort(([, a], [, b]) => b - a);
   if (!ranked.length) return null;
   const [[primary, primaryScore], ...rest] = ranked;
@@ -111,6 +113,8 @@ function computeRec(selected: SymptomKey[], age: AgeGroup | null): Recommendatio
 }
 
 // Returns full chip style — unified for selected + unselected, with spotlight glow
+const SCAN_STEPS = ["Reading symptoms", "Matching formula", "Dosing by weight"];
+
 function chipStyle(sk: SymptomKey, selected: boolean): React.CSSProperties {
   const top = (Object.entries(SYMPTOMS[sk].scores) as [ProductKey, number][])
     .sort(([, a], [, b]) => b - a)[0]?.[0];
@@ -122,7 +126,7 @@ function chipStyle(sk: SymptomKey, selected: boolean): React.CSSProperties {
     backgroundAttachment: "fixed",
     borderWidth:          "1px",
     borderColor:          selected && prod ? `rgba(${prod.rgb},0.5)` : "rgba(255,255,255,0.12)",
-    color:                selected && prod ? prod.hex : "rgba(232,238,244,0.55)",
+    color:                selected && prod ? prod.hex : "rgba(240,238,236,0.55)",
   };
 }
 
@@ -175,7 +179,9 @@ const DiagnosticTool = () => {
   const [weight,      setWeight]      = useState(12);
   const [weightInput, setWeightInput] = useState("12");
   const [symptoms,    setSymptoms]    = useState<Set<SymptomKey>>(new Set());
-  const [slideState,  setSlideState]  = useState<"input" | "result">("input");
+  const [slideState,  setSlideState]  = useState<"input" | "scanning" | "result">("input");
+  const [pickPack,    setPickPack]    = useState(false);
+  const { add: addToCart, busy: cartBusy } = useCart();
   const [isMobile,    setIsMobile]    = useState(() =>
     typeof window !== "undefined" && window.innerWidth < 1024
   );
@@ -191,8 +197,14 @@ const DiagnosticTool = () => {
   const displayName = dogName.trim();
   const canFind     = symptoms.size > 0;
 
-  const handleFind  = () => { if (rec) setSlideState("result"); };
-  const handleReset = () => setSlideState("input");
+  const SCAN_MS = 1150;
+  const handleFind  = () => {
+    if (!rec) return;
+    if (prefersReducedMotion) { setSlideState("result"); return; }
+    setSlideState("scanning");
+    window.setTimeout(() => setSlideState((st) => (st === "scanning" ? "result" : st)), SCAN_MS);
+  };
+  const handleReset = () => { setSlideState("input"); setPickPack(false); };
 
   // Track global cursor position for spotlight effects — no re-renders, pure CSS vars
   useEffect(() => {
@@ -211,9 +223,14 @@ const DiagnosticTool = () => {
     return () => window.removeEventListener("resize", check);
   }, []);
 
-  const p            = rec ? PRODUCTS[rec.primary] : PRODUCTS.omega;
+  const p            = rec ? PRODUCTS[rec.primary] : PRODUCTS.joint;
   const sachets      = calcSachets(weight);
   const sachetLabel  = Number.isInteger(sachets) ? sachets.toString() : sachets.toFixed(1);
+  // Pack logic: a month at this dose. Anything over one 30-box → recommend the 60.
+  const monthlyNeed  = sachets * 30;
+  const recPack: PackSize = monthlyNeed > 30 ? 60 : 30;
+  const daysPerPack  = Math.floor(recPack / sachets);
+  const boxesPerMonth = Math.ceil(monthlyNeed / recPack);
   const ageKey       = age ?? "adult";
   const [firstWk, fullWk] = rec ? ONSET[rec.primary][ageKey] : ["3–4 wk", "6–8 wk"];
   const primaryCount = rec ? rec.matched.filter((m) => m.product === rec.primary).length : 0;
@@ -240,7 +257,7 @@ const DiagnosticTool = () => {
     backgroundAttachment: "fixed",
     backgroundColor:      selected ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
     borderColor:          selected ? C.borderHi : "rgba(255,255,255,0.12)",
-    color:                selected ? C.textHi : "rgba(232,238,244,0.55)",
+    color:                selected ? C.textHi : "rgba(240,238,236,0.55)",
   });
 
   // ── Extracted rec panel content (shared by desktop slide + mobile fade) ──
@@ -268,25 +285,13 @@ const DiagnosticTool = () => {
         </div>
       </div>
 
-      {/* Daily dose */}
+      {/* Weight / days / box size grid */}
       <div style={{ padding: "22px 28px 20px", borderBottom: `1px solid ${R.border}`, flexShrink: 0 }}>
-        <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: R.textMid, marginBottom: "12px" }}>
-          DAILY DOSE{displayName ? ` FOR ${displayName.toUpperCase()}` : ""}
-        </div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: "12px", marginBottom: "18px" }}>
-          <span style={{ fontFamily: BN, fontSize: "64px", fontWeight: 900, lineHeight: 1, color: R.text, letterSpacing: "-0.02em" }}>
-            <AnimatedNumber value={sachets} />
-          </span>
-          <div style={{ paddingBottom: "4px" }}>
-            <div style={{ fontSize: "17px", fontWeight: 600, color: R.text, lineHeight: 1.1 }}>sachet{sachetLabel !== "1" ? "s" : ""}</div>
-            <div style={{ fontSize: "12px", color: R.textMid, marginTop: "3px" }}>per day · with food</div>
-          </div>
-        </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderRadius: "6px", overflow: "hidden", border: `1px solid ${R.border}` }}>
           {([
             { val: weight.toString(), unit: "kg",      sub: "body weight" },
-            { val: String(Math.floor(30 / sachets)),   unit: "days",     sub: "per box"   },
-            { val: "30",              unit: "sachets", sub: "box size"   },
+            { val: String(daysPerPack), unit: "days",    sub: "per pack"  },
+            { val: String(recPack),     unit: "sachets", sub: boxesPerMonth > 1 ? `pack · ${boxesPerMonth}/month` : "recommended pack" },
           ] as { val: string; unit: string; sub: string }[]).map((s, i) => (
             <div key={i} style={{ padding: "13px 14px", background: R.surf, borderLeft: i > 0 ? `1px solid ${R.border}` : undefined }}>
               <div style={{ display: "flex", alignItems: "baseline", gap: "3px" }}>
@@ -363,17 +368,15 @@ const DiagnosticTool = () => {
             </div>
           );
         })}
-        <a href={p.url} target="_blank" rel="noopener noreferrer"
-          style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "14px 28px", background: `rgba(${p.rgb},0.1)`, borderTop: `1px solid rgba(${p.rgb},0.2)`, textDecoration: "none" }}>
-          <span style={{ fontSize: "12px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: p.hex }}>View on Amazon India</span>
-          <ArrowRight style={{ width: "14px", height: "14px", color: p.hex, opacity: 0.6 }} />
-        </a>
+        <p style={{ padding: "14px 28px", fontSize: "10px", color: R.textMid, lineHeight: 1.6, opacity: 0.5 }}>
+          Always follow the product label and consult your vet, especially for puppies, seniors, or dogs on medication. This tool is not a substitute for veterinary guidance.
+        </p>
       </div>
     </>
   ) : null;
 
   return (
-    <section id="find-your-formula" style={{ background: "#0e1114", overflow: "hidden", scrollMarginTop: "72px" }}>
+    <section id="find-your-formula" style={{ background: "#0e140f", overflow: "hidden", scrollMarginTop: "72px" }}>
 
       {/* ── Three-column grid — responsive via .dt-grid class ── */}
       <div className="dt-grid">
@@ -383,14 +386,14 @@ const DiagnosticTool = () => {
 
           {/* Dog name */}
           <div style={{ marginBottom: "20px" }}>
-            <span className="block text-[9px] font-semibold tracking-[0.22em] uppercase mb-2" style={{ color: C.textMeta }}>DOG'S NAME</span>
+            <span className="block text-[9px] font-semibold tracking-[0.22em] uppercase mb-2" style={{ color: C.textBody }}>YOUR DOG'S NAME</span>
             <input
               type="text" value={dogName} onChange={(e) => setDogName(e.target.value)}
               placeholder="e.g. Buddy" maxLength={24}
-              className="w-full bg-transparent text-lg font-medium outline-none pb-2 border-b placeholder:opacity-25 transition-colors duration-200"
-              style={{ color: C.textHi, caretColor: C.textHi, borderColor: C.borderMd }}
-              onFocus={(e) => (e.target.style.borderColor = C.borderHi)}
-              onBlur={(e)  => (e.target.style.borderColor = C.borderMd)}
+              className="w-full bg-transparent text-2xl font-bold outline-none pb-2 border-b placeholder:opacity-45 transition-colors duration-200"
+              style={{ fontFamily: BC, color: C.textHi, caretColor: C.textHi, borderColor: C.borderHi }}
+              onFocus={(e) => (e.target.style.borderColor = C.textBody)}
+              onBlur={(e)  => (e.target.style.borderColor = C.borderHi)}
             />
           </div>
 
@@ -403,7 +406,7 @@ const DiagnosticTool = () => {
                   className="flex-1 py-2.5 text-center rounded border transition-all duration-200"
                   style={ageButtonStyle(age === a)}>
                   <div className="text-xs font-semibold">{a.charAt(0).toUpperCase() + a.slice(1)}</div>
-                  <div className="text-[10px] mt-0.5" style={{ color: age === a ? C.textBody : "rgba(232,238,244,0.32)" }}>
+                  <div className="text-[10px] mt-0.5" style={{ color: age === a ? C.textBody : "rgba(240,238,236,0.32)" }}>
                     {a === "puppy" ? "0–1 yr" : a === "adult" ? "1–7 yr" : "7+ yr"}
                   </div>
                 </button>
@@ -416,7 +419,7 @@ const DiagnosticTool = () => {
             <span className="block text-[9px] font-semibold tracking-[0.22em] uppercase mb-2" style={{ color: C.textMeta }}>BODY WEIGHT</span>
             <div className="flex items-baseline gap-2 mb-3">
               <input type="text" inputMode="numeric" value={weightInput}
-                onChange={handleWeightInput} onBlur={handleWeightBlur}
+                onChange={handleWeightInput}
                 className="text-3xl font-black bg-transparent outline-none w-14 text-center border-b transition-colors duration-150"
                 style={{ fontFamily: BC, color: C.textHi, borderColor: C.borderMd }}
                 onFocus={(e) => { e.target.select(); (e.target as HTMLInputElement).style.borderColor = C.borderHi; }}
@@ -443,10 +446,11 @@ const DiagnosticTool = () => {
             <div className="grid grid-cols-2 gap-1.5">
               {(Object.keys(SYMPTOMS) as SymptomKey[]).map((sk) => {
                 const sel = symptoms.has(sk);
+                const scanIdx = sel && slideState === "scanning" ? [...symptoms].indexOf(sk) : -1;
                 return (
                   <button key={sk} onClick={() => toggleSymptom(sk)}
                     className="px-2.5 py-2 text-left text-[12px] font-medium rounded border transition-all duration-150"
-                    style={chipStyle(sk, sel)}>
+                    style={{ ...chipStyle(sk, sel), ...(scanIdx >= 0 ? { animation: `dt-chip-scan 0.45s ease-out ${0.1 + scanIdx * 0.14}s both` } : {}) }}>
                     {SYMPTOMS[sk].label}
                   </button>
                 );
@@ -465,7 +469,7 @@ const DiagnosticTool = () => {
               )}
             </AnimatePresence>
             <button
-              onClick={handleFind} disabled={!canFind}
+              onClick={handleFind} disabled={!canFind || slideState === "scanning"}
               className="w-full flex items-center justify-center gap-2 py-3 rounded font-semibold text-sm tracking-wide transition-all duration-200"
               style={{
                 background: canFind ? "rgba(255,255,255,0.06)" : "rgba(255,255,255,0.02)",
@@ -481,6 +485,24 @@ const DiagnosticTool = () => {
 
         {/* ══════ CENTRE — HEADLINE ══════ */}
         <div className="dt-center" style={{ background: W.bg, display: "flex", flexDirection: "column", position: "relative" }}>
+
+          {/* ── Scan line — sweeps the column once while "scanning" ── */}
+          <AnimatePresence>
+            {slideState === "scanning" && (
+              <motion.div
+                aria-hidden
+                initial={{ top: "-4%", opacity: 0 }}
+                animate={{ top: "104%", opacity: [0, 1, 1, 0] }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.95, ease: [0.4, 0, 0.2, 1], opacity: { times: [0, 0.1, 0.85, 1] } }}
+                style={{
+                  position: "absolute", left: 0, right: 0, height: "2px", zIndex: 2, pointerEvents: "none",
+                  background: `linear-gradient(90deg, transparent, ${p.hex}, transparent)`,
+                  boxShadow: `0 0 18px 4px ${p.hex}55, 0 0 60px 20px ${p.hex}22`,
+                }}
+              />
+            )}
+          </AnimatePresence>
 
           {/* ── Product-colour bloom — fades in with transition ── */}
           <motion.div
@@ -558,9 +580,21 @@ const DiagnosticTool = () => {
 
             {/* Recommendation sub-label */}
             <div style={{ marginTop: "14px", minHeight: "16px" }}>
-              <AnimatePresence>
+              <AnimatePresence mode="wait">
+                {slideState === "scanning" && (
+                  <motion.div key="scan" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                    style={{ display: "flex", gap: "14px", fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase" }}>
+                    {SCAN_STEPS.map((step, i) => (
+                      <motion.span key={step}
+                        initial={{ color: W.textLow }} animate={{ color: [W.textLow, W.text, W.textMid] }}
+                        transition={{ delay: 0.05 + i * 0.34, duration: 0.3, times: [0, 0.4, 1] }}>
+                        {step}
+                      </motion.span>
+                    ))}
+                  </motion.div>
+                )}
                 {slideState === "result" && (
-                  <motion.span
+                  <motion.span key="rec"
                     initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                     transition={{ delay: 0.55, duration: 0.25 }}
                     style={{ display: "block", fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: W.textMid }}>
@@ -570,7 +604,69 @@ const DiagnosticTool = () => {
               </AnimatePresence>
             </div>
 
-            <div style={{ flex: 1 }} />
+            {/* Product hero — image dominates, dose beside it */}
+            <AnimatePresence>
+              {slideState === "result" && rec && (
+                <motion.div
+                  key="product-hero"
+                  initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 10 }}
+                  transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+                  style={{ flex: 1, display: "flex", alignItems: "center", gap: "20px", padding: "20px 0 16px" }}
+                >
+                  {/* Product tin — the hero */}
+                  <motion.img
+                    src={p.image}
+                    alt={p.name}
+                    initial={prefersReducedMotion ? false : { scale: 0.85, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.25 }}
+                    style={{
+                      flex: "0 0 auto",
+                      width: "clamp(180px, 42%, 300px)",
+                      height: "auto",
+                      objectFit: "contain",
+                      filter: `drop-shadow(0 32px 64px rgba(0,0,0,0.6)) drop-shadow(0 0 100px ${p.hex}18)`,
+                    }}
+                  />
+
+                  {/* Dose + reason — snug beside the image */}
+                  <motion.div
+                    initial={prefersReducedMotion ? false : { opacity: 0, x: 12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.45 }}
+                    style={{ display: "flex", flexDirection: "column", gap: "16px", minWidth: 0 }}
+                  >
+                    <div>
+                      <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.22em", textTransform: "uppercase", color: W.textLow, marginBottom: "8px" }}>
+                        DAILY DOSE{displayName ? ` FOR ${displayName.toUpperCase()}` : ""}
+                      </div>
+                      <div style={{ display: "flex", alignItems: "baseline", gap: "8px" }}>
+                        <span style={{ fontFamily: BN, fontSize: "clamp(48px, 4.5vw, 72px)", fontWeight: 900, lineHeight: 1, color: W.text, letterSpacing: "-0.02em" }}>
+                          <AnimatedNumber value={sachets} />
+                        </span>
+                        <div>
+                          <div style={{ fontSize: "clamp(14px, 1.2vw, 18px)", fontWeight: 600, color: W.text, lineHeight: 1.1 }}>sachet{sachetLabel !== "1" ? "s" : ""}</div>
+                          <div style={{ fontSize: "clamp(10px, 0.9vw, 13px)", color: W.textLow, marginTop: "3px" }}>per day · with food</div>
+                        </div>
+                      </div>
+                    </div>
+                    <p style={{ fontSize: "clamp(11px, 0.9vw, 13px)", color: W.textMid, maxWidth: "200px", lineHeight: 1.5 }}>
+                      Recommended for{" "}
+                      <span style={{ color: p.hex, fontWeight: 600 }}>
+                        {rec.matched
+                          .filter((m) => m.product === rec.primary)
+                          .map((m) => SYMPTOMS[m.key].label.toLowerCase())
+                          .join(" & ")}
+                      </span>
+                    </p>
+                  </motion.div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+
+            {slideState !== "result" && <div style={{ flex: 1 }} />}
 
             {/* Bottom summary + start over */}
             <AnimatePresence>
@@ -586,11 +682,63 @@ const DiagnosticTool = () => {
                       {symptoms.size > 0 && <span> · {symptoms.size} symptom{symptoms.size > 1 ? "s" : ""} analysed</span>}
                     </div>
                   </div>
-                  <button onClick={handleReset}
-                    style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: W.textLow, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-                    <RotateCcw style={{ width: "11px", height: "11px" }} />
-                    Start over
-                  </button>
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px", marginBottom: "0" }}>
+                    <button onClick={handleReset}
+                      style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "10px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: W.textLow, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
+                      <RotateCcw style={{ width: "11px", height: "11px" }} />
+                      Start over
+                    </button>
+                    {!pickPack && (
+                      <button onClick={() => setPickPack(true)}
+                        style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "10px 24px", background: p.hex, color: "#0e140f", fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "none", cursor: "pointer", borderRadius: "2px" }}>
+                        Buy now
+                        <ArrowRight style={{ width: "13px", height: "13px" }} />
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Pack picker — replaces Buy now, dose maths under each */}
+                  <AnimatePresence>
+                    {pickPack && (
+                      <motion.div
+                        initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+                        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                        style={{ marginTop: "14px" }}>
+                        <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.2em", textTransform: "uppercase", color: W.textMid, marginBottom: "8px" }}>
+                          Choose a pack · {sachetLabel}/day{displayName ? ` for ${displayName}` : ""}
+                        </div>
+                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
+                          {([[30, 1899], [60, 2999]] as [PackSize, number][]).map(([n, price]) => {
+                            const days = Math.floor(n / sachets);
+                            const best = n === recPack;
+                            return (
+                              <button key={n} disabled={cartBusy}
+                                onClick={() => addToCart(p.handle, n, { note: `${displayName ? displayName + " · " : ""}${weight}kg · ${sachetLabel} sachet${sachets === 1 ? "" : "s"}/day` })}
+                                style={{
+                                  textAlign: "left", padding: "10px 12px", borderRadius: "3px", cursor: cartBusy ? "wait" : "pointer",
+                                  background: best ? `rgba(${p.rgb},0.12)` : "rgba(255,255,255,0.04)",
+                                  border: `1px solid ${best ? p.hex : W.border}`, color: W.text, position: "relative",
+                                }}>
+                                {best && <span style={{ position: "absolute", top: "-7px", left: "10px", fontSize: "8px", fontWeight: 800, letterSpacing: "0.12em", padding: "2px 6px", borderRadius: "2px", background: p.hex, color: "#0e140f" }}>RECOMMENDED</span>}
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
+                                  <span style={{ fontSize: "13px", fontWeight: 700 }}>{n} sachets</span>
+                                  <span style={{ fontFamily: BN, fontSize: "15px", fontWeight: 800 }}>₹{price.toLocaleString("en-IN")}</span>
+                                </div>
+                                <div style={{ fontSize: "11px", color: best ? p.hex : W.textMid, marginTop: "2px" }}>
+                                  {days} days at this dose
+                                </div>
+                              </button>
+                            );
+                          })}
+                        </div>
+                        {boxesPerMonth > 1 && (
+                          <div style={{ marginTop: "8px", fontSize: "11px", color: W.textMid }}>
+                            {displayName || "Your dog"} needs {monthlyNeed} sachets a month — that's {boxesPerMonth} × 60.
+                          </div>
+                        )}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -609,7 +757,7 @@ const DiagnosticTool = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 16 }}
                 transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-                style={{ background: "#12161a", display: "flex", flexDirection: "column" }}
+                style={{ background: "#121a13", display: "flex", flexDirection: "column" }}
               >
                 {recPanelContent}
               </motion.div>
@@ -617,11 +765,11 @@ const DiagnosticTool = () => {
           </AnimatePresence>
         ) : (
           /* Desktop: absolute fill + slide in from right */
-          <div style={{ position: "relative", overflow: "hidden", background: "#12161a" }}>
+          <div style={{ position: "relative", overflow: "hidden", background: "#121a13" }}>
             <motion.div
-              style={{ position: "absolute", inset: 0, background: "#12161a", display: "flex", flexDirection: "column", overflowY: "auto" }}
+              style={{ position: "absolute", inset: 0, background: "#121a13", display: "flex", flexDirection: "column", overflowY: "auto" }}
               initial={{ x: "100%" }}
-              animate={{ x: slideState === "input" ? "100%" : "0%" }}
+              animate={{ x: slideState === "result" ? "0%" : "100%" }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
             >
               {recPanelContent}
@@ -630,13 +778,6 @@ const DiagnosticTool = () => {
         )}
 
       </div>{/* end dt-grid */}
-
-      {/* Disclaimer */}
-      <div className="dt-disclaimer">
-        <p style={{ fontSize: "10px", lineHeight: "1.6", color: "rgba(255,255,255,0.38)" }}>
-          Always follow the product label and consult your vet, especially for puppies, seniors, or dogs on medication. This tool is not a substitute for veterinary guidance.
-        </p>
-      </div>
 
     </section>
   );

@@ -25,19 +25,19 @@ const faqs = [
   },
   {
     q: "Where can I buy BioLogica?",
-    a: "You can purchase BioLogica toppers on Amazon India. For questions, reach our team via the contact details on our Amazon store page.",
+    a: "You can buy directly from this website, or find us at select veterinary clinics in Bengaluru.",
   },
   {
     q: "What is a dog food topper?",
     a: "A topper is a nutrient-dense addition mixed into your dog's regular food. It fills nutritional gaps without replacing their main meal — think of it as a daily vitamin in real-food form.",
   },
   {
-    q: "What is Green-Lipped Mussel (GLM) and why is it in Omega Balance+?",
-    a: "GLM is a New Zealand shellfish clinically proven to reduce joint inflammation, improve mobility, and support heart and brain health in dogs. It's one of the most bioavailable marine omega sources available.",
+    q: "Why did you remove Green-Lipped Mussel from Joint Balance+?",
+    a: "Green-Lipped Mussel (GLM) is a good ingredient, but the evidence for Boswellia and UC-II at standardised doses is stronger for joint inflammation in dogs. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, and UC-II has its own canine RCT showing improvement in pain and mobility at 40 mg per day. We would rather use two ingredients with clear dose-response data than one ingredient with broad but less precise evidence.",
   },
   {
-    q: "Are BioLogica products vet recommended?",
-    a: "Yes. All three BioLogica toppers — Omega Balance+, Organ Balance+, and Gut Balance+ — are vet recommended and formulated with ingredients backed by clinical research.",
+    q: "What is UC-II and how does it help joints?",
+    a: "UC-II is undenatured type-II collagen derived from chicken sternum cartilage. It works through a different mechanism from standard joint supplements: a small daily dose (40 mg) trains the immune system to stop attacking the dog's own cartilage. A published canine RCT showed significant improvement in pain, lameness and overall condition over 120 days at this dose.",
   },
   {
     q: "Can I give my dog multiple BioLogica products at the same time?",

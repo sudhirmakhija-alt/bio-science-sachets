@@ -2,8 +2,8 @@ import { motion } from "framer-motion";
 import { ShieldCheck, Award } from "lucide-react";
 
 const tags = [
-  "AAFCO dog profiles referenced",
-  "FEDIAF nutritional guidelines",
+  "Formulated to AAFCO standards",
+  "Formulated to FEDIAF standards",
   "WHO-GMP+ facilities",
   "FAMI-QS certified manufacturing",
 ];

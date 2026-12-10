@@ -1,98 +1,108 @@
 import { useState, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight } from "lucide-react";
-import organProduct from "@/assets/BLP_Organ_Balance_Catalog.png";
+import { ArrowRight, ShieldCheck, MapPin } from "lucide-react";
+import vitalProduct from "@/assets/BLP_Vital_Balance_Catalog.png";
 import gutProduct from "@/assets/BLP_Gut_Balance_Catalog.png";
-import omegaProduct from "@/assets/BLP_Omega_Balance_Catalog.png";
+import jointProduct from "@/assets/BLP_Joint_Balance_Catalog.png";
+import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
+import { WEIGHT_RANGES } from "@/components/DiagnosticTool";
+import { useCart } from "@/components/CartContext";
+import type { PackSize, ProductHandle } from "@/lib/shopify";
 
-type ProductColor = "omega" | "organ" | "gut";
+const fmtSachets = (n: number) => (n === 0.5 ? "½" : String(n));
+
+type ProductColor = "joint" | "vital" | "gut";
+
+interface PackOption {
+  sachets: number;
+  price: number;
+  perSachet: number;
+  recommended?: boolean;
+}
 
 interface Product {
   name: string;
+  handle: ProductHandle;
   badgeLabel: string;
   descriptor: string;
-  description: string;
   image: string;
   imageAlt: string;
   color: ProductColor;
   benefits: string[];
-  amazonUrl: string;
+  packs: PackOption[];
 }
 
 const products: Product[] = [
   {
-    name: "Omega Balance+",
-    badgeLabel: "OMEGA SYSTEM",
-    descriptor: "Marine-derived omega topper with green-lipped mussel",
-    description:
-      "Omega Balance+ is a marine-derived topper with green-lipped mussel (GLM) and omega fatty acids to support joint comfort, skin and coat health and overall cardiovascular and brain function in dogs.",
-    image: omegaProduct,
-    imageAlt: "BioLogica Omega Balance+ dog nutrition topper with Green-Lipped Mussel, 30 sachets",
-    color: "omega",
+    name: "Joint Balance+",
+    handle: "joint-balance",
+    badgeLabel: "JOINT SYSTEM",
+    descriptor: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3",
+    image: jointProduct,
+    imageAlt: "BioLogica Joint Balance+",
+    color: "joint",
     benefits: ["Joint Mobility", "Skin & Coat", "Brain & Heart"],
-    amazonUrl: "https://amazon.in/biologica",
-  },
-  {
-    name: "Organ Balance+",
-    badgeLabel: "ORGAN SYSTEM",
-    descriptor: "Dehydrated organ-based daily vitality topper",
-    description:
-      "Organ Balance+ is a dehydrated, organ-based topper that helps support overall vitality, natural micronutrient intake and immune function in dogs.",
-    image: organProduct,
-    imageAlt: "BioLogica Organ Balance+ dehydrated organ topper for dogs, 30 sachets",
-    color: "organ",
-    benefits: ["Vitality", "Energy", "Immunity"],
-    amazonUrl: "https://amazon.in/biologica",
+    packs: [
+      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
+      { sachets: 30, price: 1899, perSachet: 63.30 },
+    ],
   },
   {
     name: "Gut Balance+",
+    handle: "gut-balance",
     badgeLabel: "GUT SYSTEM",
     descriptor: "100% vegetarian gut support and digestion topper",
-    description:
-      "Gut Balance+ is a 100% vegetarian, gut-friendly topper formulated to support healthy digestion, stool consistency and gut lining integrity in dogs.",
     image: gutProduct,
-    imageAlt: "BioLogica Gut Balance+ vegetarian gut health topper for dogs, 30 sachets",
+    imageAlt: "BioLogica Gut Balance+",
     color: "gut",
     benefits: ["Digestion", "Stool Quality", "Gut Lining"],
-    amazonUrl: "https://amazon.in/biologica",
+    packs: [
+      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
+      { sachets: 30, price: 1899, perSachet: 63.30 },
+    ],
+  },
+  {
+    name: "Vital Balance+",
+    handle: "vital-balance",
+    badgeLabel: "VITAL SYSTEM",
+    descriptor: "Dehydrated organ-based daily vitality topper",
+    image: vitalProduct,
+    imageAlt: "BioLogica Vital Balance+",
+    color: "vital",
+    benefits: ["Vitality", "Energy", "Immunity"],
+    packs: [
+      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
+      { sachets: 30, price: 1899, perSachet: 63.30 },
+    ],
   },
 ];
 
-// Dark, rich image area backgrounds — product gets to be the hero
 const imageAreaBg: Record<ProductColor, string> = {
-  omega: "#2a5a7a", // dark powder blue — same family as pack
-  organ: "#7a2840", // dark blush rose  — same family as pack
-  gut:   "#2a6040", // dark sage green  — same family as pack
+  joint: "hsl(var(--joint))",
+  vital: "hsl(var(--vital))",
+  gut:   "hsl(var(--gut))",
 };
 
-// Product accent colors for badges, dots, and glow
 const accentHsl: Record<ProductColor, string> = {
-  omega: "hsl(var(--omega))",
-  organ: "hsl(var(--organ))",
+  joint: "hsl(var(--joint))",
+  vital: "hsl(var(--vital))",
   gut: "hsl(var(--gut))",
 };
 
-// Resolved hex values — pack colours, used in gradients where CSS var opacity syntax breaks
 const accentHex: Record<ProductColor, string> = {
-  omega: "#A8D8F0", // light powder blue
-  organ: "#F0A8B8", // light blush rose
-  gut:   "#A0E0B0", // light sage green
+  joint: "#A8D8F0",
+  vital: "#F0A8B8",
+  gut:   "#A0E0B0",
 };
 
-// ── Lamp effect ── simple pastel wash, pack colour fading top to bottom
-const LampEffect = ({
-  colorHex,
-  bgColor,
-  prefersReducedMotion,
-}: {
-  colorHex: string;
-  bgColor: string;
-  prefersReducedMotion: boolean | null;
-}) => (
-  <div className="absolute inset-0 pointer-events-none" style={{ zIndex: 2, overflow: "hidden" }}>
-    {/* lamp off — plain flat bg */}
-  </div>
-);
+const accentRgb: Record<ProductColor, string> = {
+  joint: "91,168,212",
+  vital: "212,104,120",
+  gut: "92,184,117",
+};
+
+const formatPrice = (n: number) =>
+  new Intl.NumberFormat("en-IN").format(n);
 
 const ProductCard = ({
   product,
@@ -103,7 +113,6 @@ const ProductCard = ({
   idx: number;
   prefersReducedMotion: boolean | null;
 }) => {
-  const cardRef = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const { scrollYProgress } = useScroll({
     target: imgRef,
@@ -111,105 +120,210 @@ const ProductCard = ({
   });
   const tinScale = useTransform(scrollYProgress, [0, 1], [1, 1.1]);
 
+  const [selectedPack, setSelectedPack] = useState(0);
+  const [subscribe, setSubscribe] = useState(false);
+  const { add, busy } = useCart();
+
+  const pack = product.packs[selectedPack];
+  const displayPrice = subscribe ? Math.round(pack.price * 0.95) : pack.price;
+  const displayPerSachet = subscribe ? +(pack.perSachet * 0.95).toFixed(2) : pack.perSachet;
+
   return (
-  <motion.div
-    ref={cardRef}
-    id={product.color}
-    data-product={product.color}
-    initial={prefersReducedMotion ? false : { opacity: 0, transform: "translateY(28px)" }}
-    whileInView={prefersReducedMotion ? undefined : { opacity: 1, transform: "translateY(0px)" }}
-    viewport={{ once: true, margin: "-60px" }}
-    transition={{
-      duration: 0.6,
-      ease: [0.16, 1, 0.3, 1],
-      delay: prefersReducedMotion ? 0 : idx * 0.1,
-    }}
-    className="group flex flex-col overflow-hidden rounded-2xl border border-border/20 card-lift"
-    style={{ boxShadow: "0 4px 32px rgba(0,0,0,0.07)" }}
-  >
-    {/* ── Image area ── */}
-    <div
-      className="relative flex items-end justify-center overflow-hidden"
-      style={{
-        background: imageAreaBg[product.color],
-        minHeight: "360px",
-        paddingTop: "32px",
-        paddingBottom: "0",
+    <motion.div
+      id={product.color}
+      data-product={product.color}
+      initial={prefersReducedMotion ? false : { opacity: 0, transform: "translateY(28px)" }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, transform: "translateY(0px)" }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{
+        duration: 0.6,
+        ease: [0.16, 1, 0.3, 1],
+        delay: prefersReducedMotion ? 0 : idx * 0.1,
       }}
+      className="group flex flex-col overflow-hidden rounded-2xl border border-border/20 card-lift"
+      style={{ boxShadow: "0 4px 32px rgba(0,0,0,0.07)" }}
     >
-      {/* Lamp — pastel pack colour wash, top to bottom */}
-      <LampEffect
-        colorHex={accentHex[product.color]}
-        bgColor={imageAreaBg[product.color]}
-        prefersReducedMotion={prefersReducedMotion}
-      />
-
-      <motion.img
-        ref={imgRef}
-        src={product.image}
-        alt={product.imageAlt}
-        className="relative z-10 object-contain"
+      {/* Image area */}
+      <div
+        className="relative flex items-end justify-center overflow-hidden"
         style={{
-          height: "300px",
-          filter: "drop-shadow(0 24px 32px rgba(0,0,0,0.35)) drop-shadow(0 8px 12px rgba(0,0,0,0.2))",
-          scale: prefersReducedMotion ? 1 : tinScale,
+          background: imageAreaBg[product.color],
+          minHeight: "320px",
+          paddingTop: "24px",
         }}
-      />
-    </div>
-
-    {/* ── Content area ── */}
-    <div className="flex flex-col flex-1 p-6 bg-background">
-
-      {/* Category */}
-      <span
-        className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-3 block"
-        style={{ color: accentHsl[product.color] }}
       >
-        {product.badgeLabel}
-      </span>
-
-      {/* Product name */}
-      <h3
-        className="text-2xl font-black text-foreground mb-1.5 leading-tight"
-      >
-        {product.name}
-      </h3>
-
-      {/* Descriptor */}
-      <p className="text-xs text-muted-foreground leading-relaxed mb-5">
-        {product.descriptor}
-      </p>
-
-      {/* Benefits — clean dot list, not pill tags */}
-      <div className="flex flex-col gap-2.5 mb-5">
-        {product.benefits.map((b) => (
-          <div key={b} className="flex items-center gap-2.5">
-            <span
-              className="w-1.5 h-1.5 rounded-full flex-shrink-0"
-              style={{ background: accentHsl[product.color] }}
-            />
-            <span className="text-xs font-medium text-foreground/75">{b}</span>
-          </div>
-        ))}
+        <motion.img
+          ref={imgRef}
+          src={product.image}
+          alt={product.imageAlt}
+          className="relative z-10 object-contain"
+          style={{
+            height: "280px",
+            filter: "drop-shadow(0 24px 32px rgba(0,0,0,0.35)) drop-shadow(0 8px 12px rgba(0,0,0,0.2))",
+            scale: prefersReducedMotion ? 1 : tinScale,
+          }}
+        />
       </div>
 
-      {/* Description */}
-      <p className="text-xs text-foreground/55 leading-relaxed flex-1 mb-6">
-        {product.description}
-      </p>
+      {/* Content area */}
+      <div className="flex flex-col flex-1 p-6 bg-background">
+        <span
+          className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-2 block"
+          style={{ color: accentHsl[product.color] }}
+        >
+          {product.badgeLabel}
+        </span>
 
-      {/* CTA */}
-      <a
-        href={product.amazonUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="btn-press w-full flex items-center justify-center gap-2 py-3 bg-foreground text-background text-xs font-semibold tracking-wide"
-      >
-        View on Amazon India
-        <ArrowRight className="w-3.5 h-3.5" />
-      </a>
-    </div>
-  </motion.div>
+        <h3 className="text-2xl font-black text-foreground mb-1.5 leading-tight">
+          {product.name}
+        </h3>
+
+        <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+          {product.descriptor}
+        </p>
+
+        <div className="flex flex-col gap-2 mb-5">
+          {product.benefits.map((b) => (
+            <div key={b} className="flex items-center gap-2.5">
+              <span
+                className="w-1.5 h-1.5 rounded-full flex-shrink-0"
+                style={{ background: accentHsl[product.color] }}
+              />
+              <span className="text-xs font-medium text-foreground/75">{b}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Divider */}
+        <div className="border-t border-border/40 mb-5" />
+
+        {/* Pack selector */}
+        <div className="flex gap-2 mb-4">
+          {product.packs.map((p, i) => {
+            const active = selectedPack === i;
+            return (
+              <button
+                key={p.sachets}
+                onClick={() => setSelectedPack(i)}
+                className="flex-1 relative rounded-lg border-2 p-3 text-left transition-all duration-200"
+                style={{
+                  borderColor: active ? accentHsl[product.color] : "hsl(var(--border))",
+                  background: active ? `rgba(${accentRgb[product.color]}, 0.06)` : "transparent",
+                }}
+              >
+                {p.recommended && (
+                  <span
+                    className="absolute -top-2.5 left-3 text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full text-white"
+                    style={{ background: accentHsl[product.color] }}
+                  >
+                    Best value
+                  </span>
+                )}
+                <span className="text-sm font-black text-foreground block leading-tight">
+                  {p.sachets} sachets
+                </span>
+                <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                  {formatPrice(p.perSachet)}/sachet
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Price */}
+        <div className="mb-3">
+          <div className="flex items-baseline gap-2">
+            <span className="text-2xl font-black text-foreground">
+              {formatPrice(displayPrice)}
+            </span>
+            {subscribe && (
+              <span className="text-xs text-muted-foreground line-through">
+                {formatPrice(pack.price)}
+              </span>
+            )}
+          </div>
+          <span className="text-[10px] text-muted-foreground">
+            {formatPrice(displayPerSachet)} per sachet
+            {subscribe && (
+              <span className="ml-1 font-semibold" style={{ color: accentHsl[product.color] }}>
+                5% off
+              </span>
+            )}
+            <span className="mx-1.5">·</span>
+            <Popover>
+              <PopoverTrigger asChild>
+                <button type="button" className="font-semibold underline underline-offset-2 hover:text-foreground transition-colors">
+                  Check dose by weight
+                </button>
+              </PopoverTrigger>
+              <PopoverContent align="start" sideOffset={8} className="w-60 p-3">
+                <div className="text-[9px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-2">Sachets per day · with food</div>
+                <table className="w-full text-[11px]">
+                  <thead>
+                    <tr className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                      <th className="text-left font-medium pb-1">Dog weight</th>
+                      <th className="text-right font-medium pb-1">Per day</th>
+                      <th className="text-right font-medium pb-1">60 lasts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {WEIGHT_RANGES.map((r) => (
+                      <tr key={r.min} className="border-t border-border/60">
+                        <td className="py-1 text-foreground">{r.min}–{r.max} kg</td>
+                        <td className="py-1 text-right font-bold" style={{ color: accentHsl[product.color] }}>{fmtSachets(r.sachets)}</td>
+                        <td className="py-1 text-right text-muted-foreground">{Math.floor(60 / r.sachets)} days</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <a href="#find-your-formula" className="mt-2.5 block text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-colors">
+                  Not sure which formula? Choose by symptom →
+                </a>
+              </PopoverContent>
+            </Popover>
+          </span>
+        </div>
+
+        {/* Subscribe toggle */}
+        <button
+          onClick={() => setSubscribe(!subscribe)}
+          className="w-full flex items-center gap-3 py-2.5 px-3 rounded-lg border mb-4 transition-all duration-200"
+          style={{
+            borderColor: subscribe ? accentHsl[product.color] : "hsl(var(--border))",
+            background: subscribe ? `rgba(${accentRgb[product.color]}, 0.06)` : "transparent",
+          }}
+        >
+          <div
+            className="w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all duration-200"
+            style={{
+              borderColor: subscribe ? accentHsl[product.color] : "hsl(var(--muted-foreground) / 0.3)",
+              background: subscribe ? accentHsl[product.color] : "transparent",
+            }}
+          >
+            {subscribe && (
+              <svg width="8" height="6" viewBox="0 0 10 8" fill="none" className="text-white">
+                <path d="M1 4L3.5 6.5L9 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            )}
+          </div>
+          <div className="text-left">
+            <span className="text-[11px] font-semibold text-foreground block">Deliver every month</span>
+            <span className="text-[9px] text-muted-foreground">5% off, cancel any time</span>
+          </div>
+        </button>
+
+        {/* Buy CTA — product colored */}
+        <button
+          disabled={busy}
+          onClick={() => add(product.handle, pack.sachets as PackSize, { subscribe })}
+          className="btn-press w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold tracking-wide text-white transition-colors mt-auto disabled:opacity-60"
+          style={{ background: accentHsl[product.color] }}
+        >
+          Buy now
+          <ArrowRight className="w-3.5 h-3.5" />
+        </button>
+      </div>
+    </motion.div>
   );
 };
 
@@ -219,7 +333,7 @@ const ProductCatalog = () => {
   const allLoaded = loadedCount >= products.length;
 
   return (
-    <section id="products" className="bg-background">
+    <section id="buy" className="bg-background">
       {/* Hidden preloaders */}
       <div className="sr-only" aria-hidden>
         {products.map((p) => (
@@ -253,25 +367,16 @@ const ProductCatalog = () => {
       </motion.div>
 
       {/* Cards grid */}
-      <div className="px-4 md:px-8 pb-20 max-w-[1400px] mx-auto">
+      <div className="px-4 md:px-8 max-w-[1400px] mx-auto">
         {!allLoaded ? (
-          // Skeleton placeholders while images load
-          <div
-            className="grid grid-cols-1 md:grid-cols-3 gap-5"
-            aria-busy="true"
-            aria-live="polite"
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" aria-busy="true" aria-live="polite">
             {products.map((p) => (
-              <div
-                key={`skeleton-${p.name}`}
-                className="rounded-2xl border border-border/20 overflow-hidden animate-pulse"
-              >
-                <div className="h-[360px] bg-muted" />
+              <div key={`skeleton-${p.name}`} className="rounded-2xl border border-border/20 overflow-hidden animate-pulse">
+                <div className="h-[320px] bg-muted" />
                 <div className="p-6 space-y-3">
                   <div className="h-3 w-24 bg-muted rounded" />
                   <div className="h-6 w-40 bg-muted rounded" />
                   <div className="h-3 w-full bg-muted rounded" />
-                  <div className="h-3 w-3/4 bg-muted rounded" />
                 </div>
               </div>
             ))}
@@ -289,6 +394,42 @@ const ProductCatalog = () => {
           </div>
         )}
       </div>
+
+      {/* Guarantee */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[1400px] mx-auto px-6 py-10 text-center"
+      >
+        <div className="flex items-center justify-center gap-2 mb-2">
+          <ShieldCheck className="w-5 h-5 text-foreground/40" />
+          <span className="text-sm font-semibold text-foreground">
+            60-Day Money-Back Guarantee
+          </span>
+        </div>
+        <p className="text-xs text-muted-foreground max-w-lg mx-auto leading-relaxed">
+          Complete the course as directed. If you are not satisfied, full refund. No questions.
+        </p>
+      </motion.div>
+
+      {/* Secondary CTAs */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className="max-w-[1400px] mx-auto px-6 pb-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+      >
+        <a
+          href="#for-vets"
+          className="btn-press flex items-center gap-2 px-6 py-3 border border-border rounded-lg text-sm font-semibold text-foreground hover:bg-muted/40 transition-colors"
+        >
+          <MapPin className="w-4 h-4 text-muted-foreground" />
+          Find a clinic near you
+        </a>
+      </motion.div>
     </section>
   );
 };

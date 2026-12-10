@@ -45,7 +45,7 @@ const AboutSection = () => {
             transition={{ delay: 0.1 }}>
             
             <div className="inline-flex items-center gap-2 px-3 py-1.5 border border-border rounded-sm mb-8">
-              <span className="w-2 h-2 rounded-full bg-omega" />
+              <span className="w-2 h-2 rounded-full bg-joint" />
               <span className="text-xs font-medium tracking-widest uppercase text-muted-foreground">
                 Clinical yet dog-parent friendly
               </span>

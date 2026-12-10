@@ -54,7 +54,7 @@ const detectStage = (): string => {
         const cardMid = cardRect.top + scrollTop + cardRect.height / 2;
         if (viewportMid >= cardMid - cardRect.height) {
           const product = cards[i].getAttribute("data-product");
-          if (product === "organ" || product === "gut" || product === "omega") {
+          if (product === "vital" || product === "gut" || product === "joint") {
             return product;
           }
         }

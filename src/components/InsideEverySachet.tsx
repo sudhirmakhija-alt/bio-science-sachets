@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { Layers, ShieldCheck, Target, type LucideIcon } from "lucide-react";
+import IngredientFigures from "@/components/IngredientFigures";
 
 interface Pillar {
   icon: LucideIcon;
@@ -13,7 +14,7 @@ const pillars: Pillar[] = [
     icon: Layers,
     title: "Microencapsulated",
     body:
-      "Unstable nutrients like Omega-3 and live cultures are individually encapsulated, protecting them from heat, moisture and oxidation until digested.",
+      "Unstable nutrients like Omega-3 are individually encapsulated, protecting them from heat, moisture and oxidation until digested.",
     stat: "94% nutrient retention",
   },
   {
@@ -32,13 +33,13 @@ const pillars: Pillar[] = [
   },
 ];
 
-const certifications = ["WHO-GMP+", "FAMI-QS", "AAFCO Guidelines", "FEDIAF Compliant"];
+const certifications = ["WHO-GMP+", "FAMI-QS", "AAFCO Standards", "FEDIAF Standards"];
 
 const InsideEverySachet = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-foreground text-background py-24 px-6 md:px-12">
+    <section className="bg-brand text-background py-24 px-6 md:px-12">
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <div className="text-center">
@@ -94,6 +95,8 @@ const InsideEverySachet = () => {
             ))}
           </div>
         </div>
+
+        <IngredientFigures />
       </div>
     </section>
   );

@@ -4,7 +4,7 @@ import { Star, Quote } from "lucide-react";
 const testimonials = [
   {
     quote:
-      "Remy was limping after his morning walks for months. Three weeks on Omega Balance+ and he's back to his normal self. I genuinely didn't expect results this fast.",
+      "Remy was limping after his morning walks for months. Three weeks on Joint Balance+ and he's back to his normal self. I genuinely didn't expect results this fast.",
     author: "Arjun S., Bangalore",
     dog: "Golden Retriever",
   },
@@ -16,7 +16,7 @@ const testimonials = [
   },
   {
     quote:
-      "The sachet format is the reason I actually use this every day. No scooping, no waste, no forgetting. Organ Balance+ has made a visible difference to Bruno's coat in about a month.",
+      "The sachet format is the reason I actually use this every day. No scooping, no waste, no forgetting. Vital Balance+ has made a visible difference to Bruno's coat in about a month.",
     author: "Rohan T., Delhi",
     dog: "Indie Dog",
   },

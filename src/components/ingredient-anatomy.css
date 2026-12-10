@@ -1,0 +1,85 @@
+/* Pack-opens-into-ingredients section, Science page. --ia-ground must match the ground baked into
+   src/assets/anatomy (scripts/anatomy/recolour.py) or the photo edges show. */
+.ia,.ia-picker-wrap{--ia-ground: #f5f7f2;}
+.ia{--ia-ink: hsl(var(--foreground));--ia-muted: hsl(var(--muted-foreground));--ia-accent: hsl(var(--brand));--ia-line: hsl(var(--brand));--ia-scan: #2f7d5b;--ia-display: "Barlow", system-ui, sans-serif;--ia-body: "Onest", system-ui, sans-serif;--ia-mono: "IBM Plex Mono", ui-monospace, monospace;position:relative;overflow-x:clip;color:var(--ia-ink);padding-block:clamp(8px,2vw,24px)}
+.ia-stage{display:flex;justify-content:center}
+.ia-frame{position:relative;width:min(100%,calc((100svh - 170px) * 1.792),1600px);container-type:inline-size;-webkit-user-select:none;user-select:none}
+.ia-photo{position:absolute;top:0;right:0;bottom:0;left:0;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 95%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 95%,transparent 100%),linear-gradient(to right,transparent 0,#000 6%,#000 94%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.ia-img{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;display:block;pointer-events:none;will-change:mask-image,opacity}
+.ia-labels{list-style:none;margin:0;padding:0}
+.ia-label{position:absolute;left:0;right:0;height:0;pointer-events:none}
+.ia-label-text{position:absolute;right:calc(65.6cqw + var(--ia-spread-l,0px));transform:translateY(-50%);text-align:right;white-space:nowrap}
+.ia-label-name{display:block;margin:0;font-family:var(--ia-display);font-weight:600;font-size:max(13px,1.12cqw);line-height:1.2;letter-spacing:-.005em;color:var(--ia-ink)}
+.ia-label-desc{position:absolute;top:calc(100% + max(4px,.35cqw));right:0;width:max(190px,22cqw);margin:0;white-space:normal;font-family:var(--ia-body);font-size:max(12px,.86cqw);line-height:1.4;color:var(--ia-muted);text-wrap:pretty}
+.ia-leader{position:absolute;top:0;left:35cqw;width:2.4cqw;height:1px;background:var(--ia-line);transform-origin:left center}
+.ia-scale{position:absolute;width:max(36px,3.2cqw);transform:translate(-50%);cursor:ns-resize;touch-action:none}
+.ia-rail,.ia-rail-fill{position:absolute;left:50%;top:0}
+.ia-rail-fill{margin-left:-.5px}
+.ia-rail{bottom:0;width:1px;background:color-mix(in srgb,var(--ia-ink) 22%,transparent)}
+.ia-rail:after{content:"";position:absolute;left:1px;top:0;bottom:0;width:max(4px,.35cqw);background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ia-ink) 22%,transparent) 0 1px,transparent 1px max(7px,.62cqw))}
+.ia-rail-fill{width:2px;background:var(--ia-accent);border-radius:2px}
+.ia-tick{position:absolute;left:50%;height:18px;margin-top:-9px;width:max(40px,3cqw);padding:0;border:0;background:none;cursor:pointer;color:color-mix(in srgb,var(--ia-ink) 45%,transparent);transition:color .3s ease}
+.ia-tick:before{content:"";position:absolute;left:0;top:9px;width:max(9px,.85cqw);height:1px;background:currentColor}
+.ia-tick-num{position:absolute;left:calc(max(9px,.85cqw) + max(5px,.4cqw));top:9.5px;transform:translateY(-50%);line-height:1;font-family:var(--ia-mono);font-weight:500;font-size:max(10px,.66cqw);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ia-tick.is-on{color:var(--ia-accent)}
+.ia-handle{position:absolute;width:max(30px,2.3cqw);height:max(30px,2.3cqw);transform:translate(-50%,-50%);cursor:grab;touch-action:none;outline:none;z-index:2}
+.ia-handle.is-dragging{cursor:grabbing}
+.ia-knob{position:absolute;top:0;right:0;bottom:0;left:0;display:grid;place-items:center;border-radius:50%;background:var(--ia-accent);color:hsl(var(--brand-foreground));box-shadow:0 0 0 max(3px,.25cqw) color-mix(in srgb,#ffffff 70%,transparent),0 6px 18px -4px color-mix(in srgb,var(--ia-accent) 55%,transparent);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.ia-knob svg{width:52%;height:52%}
+.ia-handle:hover .ia-knob,.ia-handle.is-dragging .ia-knob{transform:scale(1.08)}
+.ia-handle:focus-visible .ia-knob{outline:2px solid var(--ia-scan);outline-offset:4px}
+.ia-handle.is-idle .ia-knob:after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:50%;border:1.5px solid var(--ia-scan);animation:ia-pulse 2.2s cubic-bezier(.16,1,.3,1) infinite}
+@keyframes ia-pulse{0%{transform:scale(1);opacity:.7}
+to{transform:scale(2.1);opacity:0}
+}
+.ia-readout{position:absolute;left:calc(100% + max(8px,.6cqw));top:50%;transform:translateY(-50%);display:grid;pointer-events:none}
+.ia-readout-text{grid-area:1 / 1;white-space:nowrap;padding:4px 10px;border-radius:999px;font-family:var(--ia-mono);font-weight:500;font-size:max(10px,.7cqw);letter-spacing:.12em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:var(--ia-accent);background:color-mix(in srgb,#ffffff 55%,transparent);border:1px solid color-mix(in srgb,var(--ia-accent) 14%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+@container (max-width: 1100px){.ia-readout-value{display:none}
+}
+.ia-statement{position:absolute;left:calc(73.5cqw + var(--ia-spread-r,0px));width:24cqw;top:54%;transform:translateY(-50%);display:grid}
+.ia-statement>*,.ia-mobile>*{grid-area:1 / 1}
+.ia-kicker{display:flex;align-items:center;gap:.7em;margin:0 0 1cqw;font-family:var(--ia-body);font-weight:500;font-size:max(11px,.78cqw);letter-spacing:.14em;text-transform:uppercase;color:var(--ia-accent)}
+.ia-num{font-family:var(--ia-mono);font-variant-numeric:tabular-nums;padding-right:.7em;border-right:1px solid currentColor}
+.ia-headline{margin:0;font-family:var(--ia-display);font-weight:700;font-size:max(28px,3.1cqw);line-height:1.02;letter-spacing:-.025em;color:var(--ia-accent);text-wrap:balance}
+.ia-headline--outro{white-space:pre-line;font-size:max(24px,2.3cqw);margin-bottom:1.6cqw}
+.ia-lede{margin:1cqw 0 0;font-family:var(--ia-body);font-size:max(15px,1.15cqw);line-height:1.4;color:var(--ia-muted)}
+.ia-benefit{margin:0;font-family:var(--ia-display);font-weight:600;font-size:max(20px,2cqw);line-height:1.16;letter-spacing:-.018em;color:var(--ia-accent);text-wrap:balance}
+.ia-cta{display:inline-block;padding:.85em 1.5em;border-radius:999px;background:var(--ia-accent);color:hsl(var(--brand-foreground));font-family:var(--ia-display);font-weight:600;font-size:max(15px,1.05cqw);text-decoration:none;transition:transform .2s ease}
+.ia-cta:hover{transform:translateY(-1px)}
+.ia-cta:focus-visible{outline:2px solid var(--ia-accent);outline-offset:3px}
+.ia-mobile{display:none}
+@media (max-width: 719px){.ia{padding-block:0 32px}
+.ia-stage{position:relative;height:calc(260vw / 1.792 * .94 - 6vw);overflow:hidden}
+.ia-frame{position:absolute;left:50%;top:-6vw;width:260vw;transform:translate(-50%)}
+.ia-labels,.ia-statement,.ia-tick-num{display:none}
+.ia-handle{width:34px;height:34px}
+.ia-readout{left:auto;right:calc(100% + 8px)}
+.ia-readout-text{font-size:10px}
+.ia-mobile{display:grid;padding-inline:max(24px,env(safe-area-inset-left,0px)) max(24px,env(safe-area-inset-right,0px));text-align:center}
+.ia-mobile .ia-label-name{font-size:15px}
+.ia-mobile .ia-label-desc{position:static;width:auto;font-size:14px;margin:4px 0 18px}
+.ia-mobile .ia-kicker{justify-content:center;font-size:11px;margin-bottom:8px}
+.ia-mobile .ia-headline{font-size:30px}
+.ia-mobile .ia-headline--outro{font-size:26px;margin-bottom:16px}
+.ia-mobile .ia-lede{font-size:16px;margin-top:8px}
+.ia-mobile .ia-benefit{font-size:22px}
+}
+@media (prefers-reduced-motion: reduce){.ia-cta,.ia-knob,.ia-tick{transition:none}
+.ia-handle.is-idle .ia-knob:after{animation:none}
+}
+.ia-picker-wrap{--ia-accent: hsl(var(--brand));--ia-mono: "IBM Plex Mono", ui-monospace, monospace;background:var(--ia-ground)}
+.ia-picker{display:flex;justify-content:center;gap:2px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;padding:3px;border-radius:999px;background:color-mix(in srgb,var(--ia-accent) 8%,transparent);overflow-x:auto}
+.ia-picker-tab{border:0;background:none;padding:8px 18px;border-radius:999px;font-family:var(--ia-display);font-weight:600;font-size:13px;white-space:nowrap;color:var(--ia-accent);cursor:pointer;transition:background .25s ease,color .25s ease}
+.ia-picker-tab.is-on{background:var(--ia-accent);color:hsl(var(--brand-foreground))}
+.ia-picker-tab:focus-visible{outline:2px solid var(--ia-accent);outline-offset:2px}
+
+
+/* The readout pill already shows this number and would sit on top of it. */
+.ia-tick.is-current .ia-tick-num{visibility:hidden;}
+/* "Look inside" headline, left of the closed pack. */
+.ia-look-wrap{position:absolute;right:calc(65.6cqw + var(--ia-spread-r,0px));top:54%;transform:translateY(-50%);pointer-events:none;}
+.ia-look{margin:0;white-space:pre;font-family:var(--ia-display);font-weight:900;font-size:max(30px,4.4cqw);line-height:1.02;letter-spacing:-.03em;color:var(--ia-accent);}
+@media (max-width: 719px){
+  .ia-look-wrap{display:none;}
+  .ia-mobile .ia-look{font-size:34px;white-space:pre-line;}
+}

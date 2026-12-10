@@ -16,9 +16,9 @@ const STAGE_COLORS: Record<string, StageColors> = {
   hero:     { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.9,  lineOpacity: 0.35, glowNode: "#8090a0", glowOpacity: 0.5  },
   xray:     { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
   origin:   { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.7,  lineOpacity: 0.25, glowNode: "#8090a0", glowOpacity: 0.35 },
-  organ:    { node: "#e8a090", line: "#e8a090", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#d08070", glowOpacity: 0.5  },
+  vital:    { node: "#e8a090", line: "#e8a090", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#d08070", glowOpacity: 0.5  },
   gut:      { node: "#70c880", line: "#70c880", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#50b060", glowOpacity: 0.5  },
-  omega:    { node: "#80b8e0", line: "#80b8e0", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#6098c8", glowOpacity: 0.5  },
+  joint:    { node: "#80b8e0", line: "#80b8e0", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#6098c8", glowOpacity: 0.5  },
   dosing:   { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
   science:  { node: "#50b878", line: "#50b878", nodeOpacity: 0.95, lineOpacity: 0.45, glowNode: "#40a068", glowOpacity: 0.6  },
   products: { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
@@ -51,7 +51,7 @@ const SPAWN_INTERVAL_MIN = 4000;
 const SPAWN_INTERVAL_MAX = 6000;
 const TEMP_NODE_LIFE_MIN = 12;
 const TEMP_NODE_LIFE_MAX = 15;
-const LABELS = ["EPA", "DHA", "GLM", "MSM", "CFU"];
+const LABELS = ["EPA", "DHA", "AKBA", "UC-II", "CoQ10"];
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 

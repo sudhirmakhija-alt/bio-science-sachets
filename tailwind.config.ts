@@ -16,11 +16,18 @@ export default {
       fontFamily: {
         sans: ['Onest', 'system-ui', '-apple-system', 'sans-serif'],
         display: ['Barlow', 'system-ui', 'sans-serif'],
+        // Doses and spec values only. Never body copy, headings or prices.
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
+        brand: {
+          DEFAULT: "hsl(var(--brand))",
+          foreground: "hsl(var(--brand-foreground))",
+          raised: "hsl(var(--brand-raised))",
+        },
         background: "hsl(var(--background))",
         "background-subtle": "hsl(var(--background-subtle))",
         foreground: "hsl(var(--foreground))",
@@ -52,13 +59,13 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        omega: {
-          DEFAULT: "hsl(var(--omega))",
-          foreground: "hsl(var(--omega-foreground))",
+        joint: {
+          DEFAULT: "hsl(var(--joint))",
+          foreground: "hsl(var(--joint-foreground))",
         },
-        organ: {
-          DEFAULT: "hsl(var(--organ))",
-          foreground: "hsl(var(--organ-foreground))",
+        vital: {
+          DEFAULT: "hsl(var(--vital))",
+          foreground: "hsl(var(--vital-foreground))",
         },
         gut: {
           DEFAULT: "hsl(var(--gut))",

@@ -3,13 +3,13 @@ import { ShieldCheck, Factory, Sun, ArrowRight } from "lucide-react";
 import { useRef } from "react";
 import SpotlightCard from "@/components/SpotlightCard";
 
-import omegaBalance from "@/assets/BLP_Omega_Balance.png";
-import organBalance from "@/assets/BLP_Organ_Balance.png";
+import jointBalance from "@/assets/BLP_Joint_Balance.png";
+import vitalBalance from "@/assets/BLP_Vital_Balance.png";
 import gutBalance from "@/assets/BLP_Gut_Balance.png";
 
 const tins = [
-  { src: omegaBalance, alt: "BioLogica Omega Balance+ dog nutrition topper with Green-Lipped Mussel, 30 sachets", label: "OMEGA BALANCE+", labelLine1: "OMEGA", labelLine2: "BALANCE+", labelDelay: 0 },
-  { src: organBalance, alt: "BioLogica Organ Balance+ dehydrated organ topper for dogs, 30 sachets", label: "ORGAN BALANCE+", labelLine1: "ORGAN", labelLine2: "BALANCE+", labelDelay: 0.1 },
+  { src: jointBalance, alt: "BioLogica Joint Balance+ dog nutrition topper with Green-Lipped Mussel, 30 sachets", label: "JOINT BALANCE+", labelLine1: "JOINT", labelLine2: "BALANCE+", labelDelay: 0 },
+  { src: vitalBalance, alt: "BioLogica Vital Balance+ dehydrated organ topper for dogs, 30 sachets", label: "VITAL BALANCE+", labelLine1: "VITAL", labelLine2: "BALANCE+", labelDelay: 0.1 },
   { src: gutBalance, alt: "BioLogica Gut Balance+ vegetarian gut health topper for dogs, 30 sachets", label: "GUT BALANCE+", labelLine1: "GUT", labelLine2: "BALANCE+", labelDelay: 0.2 },
 ];
 
@@ -228,7 +228,7 @@ const HeroCopy = ({
                   className={`inline-block ${line.muted && !isPrecision ? "text-muted-foreground" : ""} ${i < line.words.length - 1 ? "mr-[0.25em]" : ""}`}
                   style={
                     isPrecision
-                      ? { color: "hsl(var(--omega))" }
+                      ? { color: "hsl(var(--joint))" }
                       : undefined
                   }
                   initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}

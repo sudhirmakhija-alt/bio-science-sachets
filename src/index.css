@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@700;800;900&family=Onest:wght@300;400;500;600;700;800&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -16,6 +14,11 @@
     --background: 36 30% 98%;
     --background-subtle: 36 20% 96%;
     --foreground: 30 8% 10%;
+
+    /* Deep Forest #1C2B1E: the brand colour. Dark section grounds and non-product buttons. */
+    --brand: 128 21% 14%;
+    --brand-foreground: 36 30% 98%;
+    --brand-raised: 128 17% 19%;  /* cards sitting on a Deep Forest section */
 
     --card: 0 0% 100%;
     --card-foreground: 240 6% 10%;
@@ -45,10 +48,10 @@
     --radius: 0.25rem;
 
     /* BioLogica Tier Accents — matched to pack colours */
-    --omega: 205 55% 60%;   /* powder blue  #5BA8D4 */
-    --omega-foreground: 0 0% 100%;
-    --organ: 348 52% 64%;   /* blush rose   #D46878 */
-    --organ-foreground: 0 0% 100%;
+    --joint: 205 55% 60%;   /* powder blue  #5BA8D4 */
+    --joint-foreground: 0 0% 100%;
+    --vital: 348 52% 64%;   /* blush rose   #D46878 */
+    --vital-foreground: 0 0% 100%;
     --gut: 136 40% 54%;     /* sage green   #5CB875 */
     --gut-foreground: 0 0% 100%;
 
@@ -103,13 +106,13 @@
     @apply px-5 py-12 md:px-12 md:py-20 lg:px-24 lg:py-24 xl:px-32;
   }
 
-  .tier-omega {
-    --tier-color: var(--omega);
-    --tier-foreground: var(--omega-foreground);
+  .tier-joint {
+    --tier-color: var(--joint);
+    --tier-foreground: var(--joint-foreground);
   }
-  .tier-organ {
-    --tier-color: var(--organ);
-    --tier-foreground: var(--organ-foreground);
+  .tier-vital {
+    --tier-color: var(--vital);
+    --tier-foreground: var(--vital-foreground);
   }
   .tier-gut {
     --tier-color: var(--gut);
@@ -284,7 +287,7 @@
 }
 
 .dt-center {
-  padding: clamp(80px, 9vh, 140px) 40px 44px 48px;
+  padding: clamp(80px, 9vh, 140px) 48px 44px 48px;
 }
 
 .dt-disclaimer {
@@ -323,3 +326,13 @@
     padding: 12px 20px;
   }
 }
+
+/* DiagnosticTool — selected chips flash in sequence while scanning */
+@keyframes dt-chip-scan {
+  0%   { box-shadow: 0 0 0 0 rgba(255,255,255,0); filter: brightness(1); }
+  40%  { box-shadow: 0 0 0 1px rgba(255,255,255,0.55), 0 0 14px rgba(255,255,255,0.18); filter: brightness(1.35); }
+  100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); filter: brightness(1); }
+}
+
+/* Ingredient figures: generated SVGs scale to their container */
+.ingredient-figure svg { width: 100%; height: auto; display: block; }

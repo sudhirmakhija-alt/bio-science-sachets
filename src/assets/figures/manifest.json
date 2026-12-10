@@ -1,0 +1,68 @@
+[
+ {
+  "product": "joint",
+  "key": "akba",
+  "chip": "Boswellia",
+  "leaf": true
+ },
+ {
+  "product": "joint",
+  "key": "gph",
+  "chip": "UC-II",
+  "leaf": false
+ },
+ {
+  "product": "joint",
+  "key": "epadha",
+  "chip": "EPA + DHA",
+  "leaf": false
+ },
+ {
+  "product": "joint",
+  "key": "astax",
+  "chip": "Astaxanthin",
+  "leaf": false
+ },
+ {
+  "product": "gut",
+  "key": "gingerol",
+  "chip": "Ginger",
+  "leaf": true
+ },
+ {
+  "product": "gut",
+  "key": "glutamine",
+  "chip": "L-Glutamine",
+  "leaf": false
+ },
+ {
+  "product": "gut",
+  "key": "inulin",
+  "chip": "Inulin",
+  "leaf": false
+ },
+ {
+  "product": "vital",
+  "key": "curcumin",
+  "chip": "Turmeric",
+  "leaf": true
+ },
+ {
+  "product": "vital",
+  "key": "piperine",
+  "chip": "Black pepper",
+  "leaf": true
+ },
+ {
+  "product": "vital",
+  "key": "taurine",
+  "chip": "Taurine",
+  "leaf": false
+ },
+ {
+  "product": "vital",
+  "key": "coq10",
+  "chip": "CoQ10",
+  "leaf": false
+ }
+]

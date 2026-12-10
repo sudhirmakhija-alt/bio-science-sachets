@@ -19,10 +19,10 @@ const SIZE_LABELS = [
   "Giant",
 ];
 
-type ProductKey = "omega" | "organ" | "gut";
+type ProductKey = "joint" | "vital" | "gut";
 const PRODUCTS: { key: ProductKey; label: string; name: string; activeClass: string }[] = [
-  { key: "omega", label: "Omega", name: "Omega Balance+", activeClass: "bg-omega text-omega-foreground border-transparent" },
-  { key: "organ", label: "Organ", name: "Organ Balance+", activeClass: "bg-organ text-organ-foreground border-transparent" },
+  { key: "joint", label: "Joint", name: "Joint Balance+", activeClass: "bg-joint text-joint-foreground border-transparent" },
+  { key: "vital", label: "Vital", name: "Vital Balance+", activeClass: "bg-vital text-vital-foreground border-transparent" },
   { key: "gut", label: "Gut", name: "Gut Balance+", activeClass: "bg-gut text-gut-foreground border-transparent" },
 ];
 
@@ -219,12 +219,10 @@ const DosingCalculator = () => {
               <div className="mt-4 border-t border-border" />
 
               <a
-                href="https://amazon.in/biologica"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#buy"
                 className="inline-flex items-center gap-2 text-sm font-semibold mt-4 text-foreground hover:gap-3 transition-all"
               >
-                Shop on Amazon
+                Buy now
                 <ArrowRight className="w-4 h-4" />
               </a>
             </motion.div>

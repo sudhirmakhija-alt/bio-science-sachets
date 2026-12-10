@@ -71,7 +71,7 @@ const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; h
   >
     <Link
       to={`/blog/${article.slug}`}
-      className={`relative flex flex-col overflow-hidden rounded-2xl bg-gray-900 text-left shadow-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 ${
+      className={`relative flex flex-col overflow-hidden rounded-2xl bg-brand-raised text-left shadow-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 ${
         hero ? "" : "h-[480px]"
       }`}
     >
@@ -85,7 +85,7 @@ const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; h
           style={{ objectPosition: article.imagePosition ?? (hero ? "center top" : "top") }}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-gray-900/80 via-gray-900/20 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-raised/80 via-brand-raised/20 to-transparent" />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
         <span className="inline-flex w-fit items-center rounded-full bg-gut/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gut">
@@ -112,7 +112,7 @@ const JournalSection = () => {
   const [hero, ...rest] = articles;
 
   return (
-    <section id="journal" className="-mt-px section-padding bg-gray-950">
+    <section id="journal" className="-mt-px section-padding bg-brand">
       <div className="mx-auto max-w-[1400px]">
         <motion.div
           initial={{ opacity: 0, transform: "translateY(20px)" }}

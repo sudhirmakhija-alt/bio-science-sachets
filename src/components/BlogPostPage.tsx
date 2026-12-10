@@ -74,12 +74,10 @@ const BlogPostPage = ({
               Ready to try BioLogica?
             </h2>
             <a
-              href="https://amazon.in/biologica"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-foreground text-background font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity"
+              href="/#buy"
+              className="mt-8 inline-flex items-center gap-2 px-8 py-4 bg-brand text-background font-semibold text-sm tracking-wide hover:opacity-90 transition-opacity"
             >
-              Shop on Amazon India
+              Buy now
               <ArrowRight className="w-4 h-4" />
             </a>
           </div>

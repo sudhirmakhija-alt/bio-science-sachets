@@ -1,11 +1,12 @@
+import { DARK } from "@/components/ProductShowcase";
 const items = [
   "WHO-GMP+ Certified",
   "FAMI-QS Approved",
-  "AAFCO Guidelines",
-  "FEDIAF Compliant",
+  "AAFCO Standards",
+  "FEDIAF Standards",
   "Microencapsulated",
   "Zero Oxidation",
-  "Veterinary-Grade",
+  "Dose-Transparent",
   "Sachet-Dosed Precision",
 ];
 
@@ -29,8 +30,8 @@ const CredentialsMarquee = () => {
   );
 
   return (
-    <div className="relative w-full bg-transparent pt-0 md:bg-white md:pt-14">
-      <div className="w-full bg-black py-3 overflow-hidden">
+    <div className={`relative w-full ${DARK ? "" : "bg-transparent pt-0 md:bg-white md:pt-14"}`}>
+      <div className="w-full bg-brand py-3 overflow-hidden">
         <div className="credentials-marquee-wrapper">
           <div className="credentials-marquee-track">
             {renderRow("a")}

@@ -59,7 +59,7 @@ const WhyNutritionSection = () => {
             
             {cards.map((card, i) =>
             <div key={card.label} className="border border-border p-6">
-                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-omega block mb-2">
+                <span className="text-xs font-semibold tracking-[0.2em] uppercase text-joint block mb-2">
                   {card.label}
                 </span>
                 <p className="text-sm text-foreground leading-relaxed">{card.text}</p>

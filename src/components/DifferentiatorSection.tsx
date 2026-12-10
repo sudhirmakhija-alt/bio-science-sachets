@@ -58,7 +58,7 @@ const DifferentiatorSection = () => {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { stat: "100%", label: "Vet-led formulation process" },
+              { stat: "4", label: "Non-overlapping anti-inflammatory pathways in Joint Balance+" },
               { stat: "30", label: "Precision sachets per pack" },
               { stat: "2", label: "Global quality certifications — WHO-GMP+ and FAMI-QS" },
               { stat: "0", label: "Artificial colours, flavours or unnecessary fillers" },
