@@ -1,50 +1,9 @@
-# BioLogica Products
+# Products (formulation v8.5, provisional)
 
-## Omega Balance+
+All three are 2 g single-dose sachets, given with food, dosed by body weight. Prices are provisional.
 
-**Marine-Derived Topper with GLM for Dogs**
+- **Joint Balance+**: fish oil omega-3 (at least 170 mg EPA+DHA per sachet), Boswellia 30% AKBA (260 mg), undenatured type II collagen (60 mg material), marine collagen and fish hydrolysate. 1 sachet up to 10 kg, 2 up to 25 kg, 3 up to 40 kg, 4 above. Contains fish and chicken-derived collagen.
+- **Gut Balance+**: L-glutamine, whey, inulin, postbiotic yeast, psyllium, ginger. 1 / 2 / 3 sachets by the same bands, maximum 3 a day. Contains milk.
+- **Vital Balance+**: dehydrated chicken liver, BCM-95 curcumin, taurine, CoQ10. 1 / 2 / 3 sachets by the same bands, maximum 3 a day. Contains chicken and egg.
 
-Key ingredient: Green-Lipped Mussel (GLM) — a New Zealand shellfish with the highest
-natural concentration of ETA, a rare omega fatty acid not found in fish oil.
-
-Benefits:
-
-- Reduces joint inflammation and improves mobility
-- Improves coat shine and skin health
-- Supports cardiovascular and cognitive function
-
-Format: 30 sachets | Vet Recommended
-
----
-
-## Organ Balance+
-
-**Dehydrated Organ-Based Topper for Dogs**
-
-Organs are nature's multivitamin. Liver, kidney, and heart contain 10–100x the nutrients
-of muscle meat, in a bioavailable form dogs absorb and use efficiently.
-
-Benefits:
-
-- Boosts immunity and sustained energy
-- Reduces chronic inflammation
-- Provides natural B vitamins, iron, zinc, and CoQ10
-
-Format: 30 sachets | Vet Recommended
-
----
-
-## Gut Balance+
-
-**100% Vegetarian Gut-Friendly Topper for Dogs**
-
-Built for dogs with nausea, loose stools, or recurring digestive discomfort.
-Plant-based ingredients that soothe, repair, and rebalance the gut.
-
-Benefits:
-
-- Reduces nausea and food sensitivity reactions
-- Improves stool consistency within days
-- Repairs gut lining and reduces permeability
-
-Format: 30 sachets | Vet Recommended
+For dogs over 40 kg on Gut or Vital, and for puppies, ask your vet first.

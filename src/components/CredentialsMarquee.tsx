@@ -1,11 +1,9 @@
 import { DARK } from "@/components/ProductShowcase";
 const items = [
-  "WHO-GMP+ Certified",
-  "FAMI-QS Approved",
-  "AAFCO Standards",
-  "FEDIAF Standards",
-  "Microencapsulated",
-  "Zero Oxidation",
+  "Made by LivLong Nutraceuticals",
+  "ISO 22000:2018 facility",
+  "Codex GMP assessed",
+  "Halal certified",
   "Dose-Transparent",
   "Sachet-Dosed Precision",
 ];

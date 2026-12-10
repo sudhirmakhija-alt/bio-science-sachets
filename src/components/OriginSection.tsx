@@ -14,7 +14,7 @@ const OriginSection = () => {
           className="relative">
 
           <img
-            alt="Cat, the dog who inspired BioLogica Pets veterinary nutrition"
+            alt="Cat, the dog who inspired BioLogica Pets"
             className="w-full"
             style={{ filter: 'grayscale(100%) contrast(1.1)' }}
             src={originDog}
@@ -44,22 +44,22 @@ const OriginSection = () => {
 
           <div className="space-y-6 text-muted-foreground leading-relaxed">
             <p className="text-lg font-light">
-              What started as a treat brand in 2021 — pivoted to clinical discipline when our founder's dog, ironically named Cat, needed consistent, vet-grade nutrition that no Indian product on the market could deliver.
+              What started as a treat brand in 2021 changed direction when our founder's dog, ironically named Cat, needed consistent, precisely dosed nutrition that we could not find in an Indian product.
             </p>
             <p>
               Opened bottles oxidised within weeks. Pump dispensers delivered inconsistent doses. "Natural" labels covered up industrial shortcuts. And efficacy was masked with labels that had zero transparency and dosing was nowhere close to being precise.
             </p>
             <p>
-              BioLogica Pets was built from a single premise: if pharmaceutical-grade human supplements come in individually sealed doses, why don't veterinary ones? India's first sachet-based canine nutrition system was born.
+              BioLogica Pets was built from a single premise: if human supplements come in individually sealed doses, why don't dog supplements? So we are making them as single-dose sachets, dosed by weight, with every ingredient and amount published.
             </p>
           </div>
 
           <div className="mt-10 pt-10 border-t border-border">
             <div className="grid grid-cols-3 gap-0">
               {[
-                { value: '30', label: 'Precision Sachets' },
-                { value: '<25°C', label: 'Storage Standard' },
-                { value: 'v5.2', label: 'Formulation' },
+                { value: '3', label: 'Formulas' },
+                { value: '2 g', label: 'Per Sachet' },
+                { value: '1–4', label: 'Sachets By Weight' },
               ].map((stat, idx) => (
                 <div
                   key={stat.label}

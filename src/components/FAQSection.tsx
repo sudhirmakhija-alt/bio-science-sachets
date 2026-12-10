@@ -8,44 +8,48 @@ import {
 
 const faqs = [
   {
-    q: "Can I use BioLogica toppers with my dog's current food?",
-    a: "Yes. BioLogica toppers are designed to mix easily with common feeding patterns in India, including kibble, home-cooked diets or a combination of both. They do not replace a complete and balanced diet but provide additional functional support on top of regular food.",
+    q: "Can I use BioLogica with my dog's current food?",
+    a: "Yes. Tear a sachet and stir it through a normal meal, whether that is kibble, home-cooked food or a mix. BioLogica is a supplement. It does not replace a complete and balanced diet.",
   },
   {
-    q: "Are these suitable for puppies or only adult dogs?",
-    a: "Most formulations are suitable for adult dogs. Use in puppies, pregnant or lactating dogs, or dogs with medical conditions should always be discussed with your veterinarian first, as growth and special conditions require tailored nutrient intakes.",
+    q: "Are these suitable for puppies?",
+    a: "Please ask your vet first. Puppies, pregnant or nursing dogs, and dogs on medication or with a medical condition need tailored advice. The doses on this site are for adult dogs unless your vet says otherwise.",
   },
   {
-    q: "How long should I use a topper before expecting results?",
-    a: "Digestive support products often show stool and comfort changes within 1 to 3 weeks. Joint and mobility support can take several weeks of consistent use. We recommend using the product daily for at least 6 to 8 weeks, alongside appropriate diet and exercise, before evaluating long-term impact.",
+    q: "How many sachets does my dog need?",
+    a: "It depends on weight. Joint Balance+: 1 sachet up to 10 kg, 2 up to 25 kg, 3 up to 40 kg, 4 above that. Gut Balance+ and Vital Balance+: 1, 2 and 3 for the same bands, with a maximum of 3 sachets a day. For dogs over 40 kg on Gut or Vital, ask your vet.",
   },
   {
-    q: "Are BioLogica products regulated or tested?",
-    a: "Our formulations are developed with reference to AAFCO and FEDIAF guidelines and manufactured in WHO-GMP+ and FAMI-QS compliant facilities with documented quality systems. We follow labelling and safety practices aligned with global pet nutrition norms and continuously review emerging research in pet nutraceuticals.",
+    q: "How long before I will see a difference?",
+    a: "We do not know yet, and we would rather say so. Our field evaluation with veterinarians has not started. Supplements generally need several weeks of daily use, and not every dog responds. If you do not see a change after about eight weeks, talk to your vet.",
   },
   {
-    q: "Where can I buy BioLogica?",
-    a: "You can buy directly from this website, or find us at select veterinary clinics in Bengaluru.",
+    q: "Who makes BioLogica?",
+    a: "LivLong Nutraceuticals Limited makes it in an ISO 22000:2018-certified facility (Bureau Veritas, UKAS-accredited, certificate IND.24.10579/FM/U) and has been assessed against Codex good manufacturing practice (attestation IND.26.1013/BA-GMP). It is also halal certified. Those certify the manufacturer's facility and systems, not our formulas.",
   },
   {
-    q: "What is a dog food topper?",
-    a: "A topper is a nutrient-dense addition mixed into your dog's regular food. It fills nutritional gaps without replacing their main meal — think of it as a daily vitamin in real-food form.",
+    q: "Is BioLogica regulated?",
+    a: "We are still confirming the regulatory position for dog supplements in India and will state it here when it is settled. Until then, treat BioLogica as a supplement that complements, and does not replace, veterinary care.",
   },
   {
-    q: "Why did you remove Green-Lipped Mussel from Joint Balance+?",
-    a: "Green-Lipped Mussel (GLM) is a good ingredient, but the evidence for Boswellia and UC-II at standardised doses is stronger for joint inflammation in dogs. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, and UC-II has its own canine RCT showing improvement in pain and mobility at 40 mg per day. We would rather use two ingredients with clear dose-response data than one ingredient with broad but less precise evidence.",
+    q: "What does the evaluation involve?",
+    a: "BJFE-01 is a small field evaluation in which veterinarians give BioLogica to their own patients and record how the dogs get on. It is not a clinical trial and has no placebo group. We will publish the protocol before it starts and the results in full afterwards.",
   },
   {
     q: "What is UC-II and how does it help joints?",
-    a: "UC-II is undenatured type-II collagen derived from chicken sternum cartilage. It works through a different mechanism from standard joint supplements: a small daily dose (40 mg) trains the immune system to stop attacking the dog's own cartilage. A published canine RCT showed significant improvement in pain, lameness and overall condition over 120 days at this dose.",
+    a: "UC-II is undenatured type II collagen. It works through a different mechanism from standard joint ingredients, which is why only a small amount is used. Joint Balance+ has about 3.3 mg of undenatured collagen per sachet, from 60 mg of the UC-II material.",
   },
   {
-    q: "Can I give my dog multiple BioLogica products at the same time?",
-    a: "Yes. The three products target different systems — joints and coat, immunity and energy, and gut health — and are designed to complement each other. Many dog parents use all three in rotation.",
+    q: "Can I give my dog more than one BioLogica product?",
+    a: "The three products cover different areas: joints, digestion and everyday vitality. Ask your vet before combining them, especially for small dogs or dogs with a medical condition.",
   },
   {
-    q: "Is Gut Balance+ safe for dogs with sensitive stomachs?",
-    a: "Yes — it's 100% vegetarian and specifically formulated for dogs with nausea, loose stools, or gut lining issues. The ingredients soothe rather than stress the digestive system.",
+    q: "Are there allergens?",
+    a: "Gut Balance+ contains milk. Joint Balance+ contains fish and chicken-derived collagen. Vital Balance+ contains chicken and egg. If your dog is allergic to any of these, do not use that product.",
+  },
+  {
+    q: "Where can I buy BioLogica?",
+    a: "We are not selling yet. Sign up to follow the evaluation and we will tell you when we are.",
   },
 ];
 

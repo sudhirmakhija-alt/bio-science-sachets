@@ -95,7 +95,7 @@ const PRODUCTS: Product[] = [
       { name: "Fish Oil (EPA + DHA)", description: "Concentrated marine omega‑3s in their long-chain EPA and DHA forms.", benefit: "Supports supple joints and a soft, glossy coat." },
       { name: "Boswellia Serrata", description: "An extract of Indian frankincense resin, standardised for boswellic acids (AKBA).", benefit: "Supports joint comfort and easy, willing movement." },
       { name: "Undenatured Type II Collagen", description: "Collagen kept in its native, undenatured form, given in a small daily amount.", benefit: "Helps maintain healthy joint cartilage." },
-      { name: "Rosemary & Natural Tocopherols", description: "Rosemary extract and mixed vitamin E, two plant-based antioxidants.", benefit: "Keep the omega‑3 oils fresh in every sealed sachet." },
+      { name: "Rosemary & Natural Tocopherols", description: "Rosemary extract and mixed vitamin E, two plant-based antioxidants.", benefit: "Natural antioxidants that help protect the omega‑3 oils." },
       { name: "Marine Collagen Peptides", description: "Collagen from fish, broken into small peptides that are easy to absorb.", benefit: "Supports tendons, ligaments, skin and coat." },
       { name: "Sardine & Anchovy Hydrolysate", description: "Whole-fish protein, pre-digested into small pieces, with its natural omega‑3s.", benefit: "A marine protein base that is gentle to digest and tastes of real fish." },
     ],
@@ -140,7 +140,7 @@ const PRODUCTS: Product[] = [
     ingredients: [
       { name: "Chicken Liver", description: "Whole dehydrated chicken liver, the base of every sachet.", benefit: "Nature's multivitamin: vitamin A, B12 and iron." },
       { name: "Curcumin Extract", description: "The active compound of turmeric, paired with black pepper to help absorption.", benefit: "Supports everyday wellness and easy movement." },
-      { name: "Taurine", description: "A pharmaceutical-grade amino acid.", benefit: "Supports normal heart function." },
+      { name: "Taurine", description: "An amino acid dogs need for normal heart function.", benefit: "Supports normal heart function." },
       { name: "CoQ10", description: "A natural co-factor that cells use to make energy.", benefit: "Supports energy and vitality, especially in older dogs." },
       { name: "Pumpkin Seed", description: "Ground pumpkin seed, rich in fibre and minerals.", benefit: "Supports healthy digestion." },
       { name: "Egg Yolk", description: "A natural source of choline and fat-soluble vitamins.", benefit: "Adds nutrition, and a taste dogs love." },

@@ -1,39 +1,8 @@
 # BioLogica Pets
 
-BioLogica is India's first sachet-based canine nutrition brand, founded to make premium, science-backed dog nutrition accessible and convenient.
+> Dog supplements in 2 g single-dose sachets, dosed by weight, with every ingredient and amount published. Bengaluru, India. Pre-launch.
 
-## Products
-
-- Omega Balance+: Marine-derived omega topper with Green-Lipped Mussel (GLM) for joint health, coat shine, and heart/brain function. 30 sachets. Vet recommended.
-
-- Organ Balance+: Dehydrated organ-based topper for immunity, energy, and natural multivitamins. 30 sachets. Vet recommended.
-
-- Gut Balance+: 100% vegetarian gut-friendly topper for nausea, stool consistency, and gut lining repair. 30 sachets. Vet recommended.
-
-## What BioLogica solves
-
-- Dogs with joint stiffness, dull coats, or low mobility
-
-- Dogs with weak immunity, low energy, or inflammation
-
-- Dogs with digestive issues, nausea, or inconsistent stools
-
-- Dog parents seeking vet-recommended, daily-use nutrition toppers
-
-## Brand facts
-
-- Format: Single-serve sachets (mess-free, precise dosing, travel-friendly)
-
-- Philosophy: Real food ingredients, no fillers, no synthetic additives
-
-- Target: Dog parents across India who want premium nutrition without guesswork
-
-## Contact
-
-Website: https://biologicapets.com
-
-Blog articles: /blog.md
-
-## Journal
-
-BioLogica publishes educational articles on canine nutrition at https://biologicapets.com/#journal — covering topics including Green-Lipped Mussel, organ nutrition, gut health, and how to choose the right topper for your dog.
+- Products: Joint Balance+, Gut Balance+, Vital Balance+ (formulation v8.5, provisional)
+- Made by LivLong Nutraceuticals Limited (ISO 22000:2018, Codex GMP assessed, halal certified)
+- No efficacy results are claimed. Field evaluation BJFE-01 has not started.
+- Details: /products.md, /faq.md, /about.md

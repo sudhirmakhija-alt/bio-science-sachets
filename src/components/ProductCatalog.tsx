@@ -1,11 +1,12 @@
 import { useState, useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, ShieldCheck, MapPin } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import vitalProduct from "@/assets/BLP_Vital_Balance_Catalog.png";
 import gutProduct from "@/assets/BLP_Gut_Balance_Catalog.png";
 import jointProduct from "@/assets/BLP_Joint_Balance_Catalog.png";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
-import { WEIGHT_RANGES } from "@/components/DiagnosticTool";
+import { TIERS, OVER_40_NOTE } from "@/data/formulation";
+import { PACKS, SUBSCRIBE_DISCOUNT, PRICING_PROVISIONAL, perSachet as perSachetOf, costPerDay, inr } from "@/data/pricing";
 import { useCart } from "@/components/CartContext";
 import type { PackSize, ProductHandle } from "@/lib/shopify";
 
@@ -32,48 +33,41 @@ interface Product {
   packs: PackOption[];
 }
 
+const PACK_OPTIONS: PackOption[] = PACKS.map((p) => ({ sachets: p.sachets, price: p.price, perSachet: +perSachetOf(p.price, p.sachets).toFixed(2), recommended: p.recommended }));
+
 const products: Product[] = [
   {
     name: "Joint Balance+",
     handle: "joint-balance",
     badgeLabel: "JOINT SYSTEM",
-    descriptor: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3",
+    descriptor: "Joint supplement with fish oil omega-3 (EPA+DHA), Boswellia and undenatured type II collagen",
     image: jointProduct,
     imageAlt: "BioLogica Joint Balance+",
     color: "joint",
-    benefits: ["Joint Mobility", "Skin & Coat", "Brain & Heart"],
-    packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
-    ],
+    benefits: ["Joint support", "Omega-3 (EPA+DHA)", "Boswellia + UC-II"],
+    packs: PACK_OPTIONS,
   },
   {
     name: "Gut Balance+",
     handle: "gut-balance",
     badgeLabel: "GUT SYSTEM",
-    descriptor: "100% vegetarian gut support and digestion topper",
+    descriptor: "Gut supplement with L-glutamine, prebiotic fibre and postbiotic yeast. Contains milk",
     image: gutProduct,
     imageAlt: "BioLogica Gut Balance+",
     color: "gut",
-    benefits: ["Digestion", "Stool Quality", "Gut Lining"],
-    packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
-    ],
+    benefits: ["Digestive support", "Prebiotic + postbiotic", "L-glutamine"],
+    packs: PACK_OPTIONS,
   },
   {
     name: "Vital Balance+",
     handle: "vital-balance",
     badgeLabel: "VITAL SYSTEM",
-    descriptor: "Dehydrated organ-based daily vitality topper",
+    descriptor: "Chicken liver based daily supplement with curcumin, taurine and CoQ10. Contains chicken and egg",
     image: vitalProduct,
     imageAlt: "BioLogica Vital Balance+",
     color: "vital",
-    benefits: ["Vitality", "Energy", "Immunity"],
-    packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
-    ],
+    benefits: ["Daily vitality support", "Organ-based nutrition", "Curcumin + CoQ10"],
+    packs: PACK_OPTIONS,
   },
 ];
 
@@ -125,8 +119,8 @@ const ProductCard = ({
   const { add, busy } = useCart();
 
   const pack = product.packs[selectedPack];
-  const displayPrice = subscribe ? Math.round(pack.price * 0.95) : pack.price;
-  const displayPerSachet = subscribe ? +(pack.perSachet * 0.95).toFixed(2) : pack.perSachet;
+  const displayPrice = subscribe ? Math.round(pack.price * (1 - SUBSCRIBE_DISCOUNT)) : pack.price;
+  const displayPerSachet = subscribe ? +(pack.perSachet * (1 - SUBSCRIBE_DISCOUNT)).toFixed(2) : pack.perSachet;
 
   return (
     <motion.div
@@ -263,19 +257,21 @@ const ProductCard = ({
                     <tr className="text-[9px] uppercase tracking-wider text-muted-foreground">
                       <th className="text-left font-medium pb-1">Dog weight</th>
                       <th className="text-right font-medium pb-1">Per day</th>
-                      <th className="text-right font-medium pb-1">60 lasts</th>
+                      <th className="text-right font-medium pb-1">Cost</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {WEIGHT_RANGES.map((r) => (
+                    {TIERS[product.color].map((r, i, arr) => (
                       <tr key={r.min} className="border-t border-border/60">
-                        <td className="py-1 text-foreground">{r.min}–{r.max} kg</td>
+                        <td className="py-1 text-foreground">{i === arr.length - 1 && r.sachets === 3 ? `${r.min}+ kg*` : i === arr.length - 1 ? `${r.min}+ kg` : `${r.min}–${r.max} kg`}</td>
                         <td className="py-1 text-right font-bold" style={{ color: accentHsl[product.color] }}>{fmtSachets(r.sachets)}</td>
-                        <td className="py-1 text-right text-muted-foreground">{Math.floor(60 / r.sachets)} days</td>
+                        <td className="py-1 text-right text-muted-foreground">{inr(costPerDay(r.sachets, pack))}/day</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                {product.color !== "joint" && <p className="text-[9px] text-muted-foreground mt-1.5">* {OVER_40_NOTE}</p>}
+                {PRICING_PROVISIONAL && <p className="text-[9px] text-muted-foreground mt-1">Launch prices are provisional.</p>}
                 <a href="#find-your-formula" className="mt-2.5 block text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-colors">
                   Not sure which formula? Choose by symptom →
                 </a>
@@ -359,10 +355,10 @@ const ProductCatalog = () => {
           The Range
         </span>
         <h2 className="text-3xl md:text-4xl font-black text-foreground mt-3">
-          Three systems. One daily routine.
+          Three formulas. Dosed by your dog's weight.
         </h2>
         <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
-          Each topper targets a specific area. Use one or combine all three.
+          Each one targets a specific area. Use one, or ask your vet about combining.
         </p>
       </motion.div>
 
@@ -395,41 +391,6 @@ const ProductCatalog = () => {
         )}
       </div>
 
-      {/* Guarantee */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-[1400px] mx-auto px-6 py-10 text-center"
-      >
-        <div className="flex items-center justify-center gap-2 mb-2">
-          <ShieldCheck className="w-5 h-5 text-foreground/40" />
-          <span className="text-sm font-semibold text-foreground">
-            60-Day Money-Back Guarantee
-          </span>
-        </div>
-        <p className="text-xs text-muted-foreground max-w-lg mx-auto leading-relaxed">
-          Complete the course as directed. If you are not satisfied, full refund. No questions.
-        </p>
-      </motion.div>
-
-      {/* Secondary CTAs */}
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-[1400px] mx-auto px-6 pb-20 flex flex-col sm:flex-row items-center justify-center gap-4"
-      >
-        <a
-          href="#for-vets"
-          className="btn-press flex items-center gap-2 px-6 py-3 border border-border rounded-lg text-sm font-semibold text-foreground hover:bg-muted/40 transition-colors"
-        >
-          <MapPin className="w-4 h-4 text-muted-foreground" />
-          Find a clinic near you
-        </a>
-      </motion.div>
     </section>
   );
 };

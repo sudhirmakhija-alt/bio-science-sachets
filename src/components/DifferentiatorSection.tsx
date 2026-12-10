@@ -1,11 +1,11 @@
 import { motion } from "framer-motion";
 
 const bullets = [
-  { bold: "Dog-specific science:", text: "formulas designed for dogs, not adapted from human supplements" },
-  { bold: "Standards-driven:", text: "nutrient levels planned with reference to AAFCO and FEDIAF guidelines" },
+  { bold: "Dog-specific:", text: "formulas designed for dogs, not adapted from human supplements" },
+  { bold: "Published doses:", text: "every ingredient and its amount per sachet, listed" },
   { bold: "Indian context:", text: "built for Indian diets, lifestyles and climates" },
-  { bold: "Certified manufacturing:", text: "WHO-GMP+ and FAMI-QS animal nutrition facilities" },
-  { bold: "Clean-label:", text: "no artificial colours or flavours, no unnecessary fillers" },
+  { bold: "Named manufacturer:", text: "made by LivLong Nutraceuticals Limited in an ISO 22000:2018-certified facility" },
+  { bold: "Plain label:", text: "no artificial colours or flavours listed in the formulation" },
 ];
 
 const DifferentiatorSection = () => {
@@ -34,7 +34,7 @@ const DifferentiatorSection = () => {
             viewport={{ once: true }}
           >
             <p className="text-base text-muted-foreground leading-relaxed mb-8">
-              There are many supplements on the shelf. BioLogica focuses on being precise, transparent and clinically grounded.
+              There are many supplements on the shelf. BioLogica focuses on being precise and transparent about what is in the sachet and why.
             </p>
 
             <ul className="space-y-4">
@@ -58,10 +58,10 @@ const DifferentiatorSection = () => {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { stat: "4", label: "Non-overlapping anti-inflammatory pathways in Joint Balance+" },
-              { stat: "30", label: "Precision sachets per pack" },
-              { stat: "2", label: "Global quality certifications — WHO-GMP+ and FAMI-QS" },
-              { stat: "0", label: "Artificial colours, flavours or unnecessary fillers" },
+              { stat: "2 g", label: "One sachet. Dosed by weight, 1 to 4 a day" },
+              { stat: "3", label: "Products: joint, gut and vital" },
+              { stat: "ISO 22000", label: "Certified food safety system at the manufacturer" },
+              { stat: "100%", label: "Of ingredients and amounts published per sachet" },
             ].map((card) => (
               <div
                 key={card.stat + card.label}

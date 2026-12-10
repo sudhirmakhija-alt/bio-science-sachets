@@ -8,7 +8,7 @@ import CinematicHero from "@/components/CinematicHero";
 import ProductShowcase from "@/components/ProductShowcase";
 import CredentialsMarquee from "@/components/CredentialsMarquee";
 import ProblemSection from "@/components/ProblemSection";
-import ProofSnapshot from "@/components/ProofSnapshot";
+import OriginSection from "@/components/OriginSection";
 import ProductCatalog from "@/components/ProductCatalog";
 import DiagnosticTool from "@/components/DiagnosticTool";
 import FAQSection from "@/components/FAQSection";
@@ -57,11 +57,11 @@ const Index = () => {
       <Navbar />
       <CinematicHero />
       <main id="hero-content" className="relative z-[2]">
-        <ProductShowcase />
-        <CredentialsMarquee />
-        <ProblemSection />
-        <ProofSnapshot />
         <DiagnosticTool />
+        <OriginSection />
+        <CredentialsMarquee />
+        <ProductShowcase />
+        <ProblemSection />
         <ProductCatalog />
         <FAQSection />
         <Footer />

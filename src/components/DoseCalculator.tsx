@@ -1,27 +1,29 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { WEIGHT_RANGES } from "@/components/DiagnosticTool";
+import { sachetsFor, JOINT_PER_SACHET, UNDER_5KG_NOTE } from "@/data/formulation";
+import { EVALUATION } from "@/data/evaluation";
 
-// Joint Balance+ per 2 g sachet (v8.3). Ranges are the published canine therapeutic ranges.
-const PER_SACHET = { boswellia: 260, akba: 78, ucii: 40 };
+// Joint Balance+ per 2 g sachet (v8.5, provisional). Ranges are the canine study ranges we compare against.
+const PER_SACHET = { boswellia: JOINT_PER_SACHET.boswelliaMg, akba: JOINT_PER_SACHET.akbaMg, epaDha: JOINT_PER_SACHET.epaDhaMg, ucii: JOINT_PER_SACHET.uc2MaterialMg };
 const ACTIVES = [
   { key: "boswellia", label: "Boswellia extract", lo: 5, hi: 40, unit: "mg/kg" },
   { key: "akba", label: "AKBA (the active fraction)", lo: 5, hi: 10, unit: "mg/kg" },
 ] as const;
 
+// Expectations, not results. No outcome numbers until BJFE-01 reports.
 const TIMELINE = [
-  { when: "Week 1 to 2", what: "Settling in. Tear, stir through dinner, done. 29 of 32 dogs in our evaluation ate it happily from day one." },
-  { when: "Week 3 to 4", what: "First changes. Getting up after rest, then stairs. 21 of 32 owners saw it here." },
-  { when: "By week 4", what: "27 of 32 dogs improved on a validated pain index. 24 of 32 owners said their dog was moving better." },
-  { when: "Week 6 to 8", what: "Full effect for an adult dog. Seniors take a little longer. Keep going." },
+  { when: "Week 1 to 2", what: "Settling in. Tear a sachet, stir it through a meal, done. Most dogs take it with food." },
+  { when: "Week 3 to 4", what: "Keep going. Supplements like this are given daily for several weeks before anyone judges them." },
+  { when: "Week 6 to 8", what: "A fair point to assess. Note how your dog gets up after rest, and on stairs and walks. Seniors may take longer." },
+  { when: "Any time", what: "If your dog seems worse, stop and call your vet. If you see no change by about week 8, talk to your vet about what to do next." },
 ];
 
-const sachetsFor = (w: number) => (WEIGHT_RANGES.find((r) => w >= r.min && w <= r.max) ?? WEIGHT_RANGES[WEIGHT_RANGES.length - 1]).sachets;
+const sachetsForJoint = (w: number) => sachetsFor("joint", w);
 const fmt = (n: number) => (n === 0.5 ? "half a" : String(n));
 
 const DoseCalculator = () => {
   const [kg, setKg] = useState(20);
-  const sachets = sachetsFor(kg);
+  const sachets = sachetsForJoint(kg);
 
   return (
     <div className="border border-border rounded-lg overflow-hidden">
@@ -70,10 +72,15 @@ const DoseCalculator = () => {
               );
             })}
             <div className="flex justify-between text-xs pt-1">
-              <span className="font-semibold text-foreground">UC-II</span>
-              <span className="tabular-nums font-bold text-gut">{PER_SACHET.ucii * sachets} mg a day</span>
+              <span className="font-semibold text-foreground">EPA + DHA (minimum)</span>
+              <span className="tabular-nums font-bold text-foreground">{PER_SACHET.epaDha * sachets} mg a day · {((PER_SACHET.epaDha * sachets) / kg).toFixed(1)} mg/kg</span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">UC-II works through the immune system, so the dog studies use a flat 40 mg regardless of weight.</p>
+            <div className="flex justify-between text-xs">
+              <span className="font-semibold text-foreground">UC-II material</span>
+              <span className="tabular-nums font-bold text-foreground">{PER_SACHET.ucii * sachets} mg a day</span>
+            </div>
+            <p className="text-[11px] text-muted-foreground leading-relaxed">UC-II works through the immune system rather than by weight, so the amount is small. We show omega-3 as the amount in the sachet and do not compare it to a studied range.</p>
+            {kg < 5 && <p className="text-[11px] font-semibold text-vital">{UNDER_5KG_NOTE}</p>}
           </div>
         </div>
 
@@ -89,7 +96,7 @@ const DoseCalculator = () => {
               </motion.li>
             ))}
           </ol>
-          <p className="text-[11px] text-muted-foreground/80 leading-relaxed mt-8 pt-5 border-t border-border">From our 68-dog field evaluation and the onset windows we give in the formula finder. Every dog is different. If yours is not moving better by week 6, talk to your vet.</p>
+          <p className="text-[11px] text-muted-foreground/80 leading-relaxed mt-8 pt-5 border-t border-border">These are expectations, not results: our field evaluation ({EVALUATION.code}) has not started. Every dog is different. If yours is not moving better by week 8, talk to your vet.</p>
         </div>
       </div>
     </div>

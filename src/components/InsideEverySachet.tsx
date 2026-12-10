@@ -12,28 +12,26 @@ interface Pillar {
 const pillars: Pillar[] = [
   {
     icon: Layers,
-    title: "Microencapsulated",
+    title: "Every ingredient, every amount",
     body:
-      "Unstable nutrients like Omega-3 are individually encapsulated, protecting them from heat, moisture and oxidation until digested.",
-    stat: "94% nutrient retention",
+      "We publish the full ingredient list with the amount of each in milligrams, so your vet can check it against what they would recommend.",
+    stat: "Full per-sachet list published",
   },
   {
     icon: ShieldCheck,
-    title: "Zero Oxidation",
+    title: "Single-dose sachets",
     body:
-      "Single-dose sachets mean the product is never opened and re-exposed. No rancid fats. No degraded actives. Every sachet is as fresh as the day it was sealed.",
-    stat: "Single-use sealed format",
+      "Each 2 g sachet is opened once and used once. Nothing sits open in a tub for weeks being re-exposed to air and moisture.",
+    stat: "Sealed single-use format",
   },
   {
     icon: Target,
-    title: "Precision Dosing",
+    title: "Dosed by weight",
     body:
-      "Mathematically calculated sachet weights remove dosing guesswork. No scoops, no spills, no under or over-supplementing. Consistent results, every day.",
+      "Whole sachets by your dog's weight band. No scoops, no guessing. Our shelf-life testing is under way and we will publish the result.",
     stat: "Exact weight per sachet",
   },
 ];
-
-const certifications = ["WHO-GMP+", "FAMI-QS", "AAFCO Standards", "FEDIAF Standards"];
 
 const InsideEverySachet = () => {
   const prefersReducedMotion = useReducedMotion();
@@ -77,23 +75,6 @@ const InsideEverySachet = () => {
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* Certifications row */}
-        <div className="mt-16 flex flex-col items-center">
-          <span className="text-xs text-background/30 mb-4">
-            Manufactured & formulated to:
-          </span>
-          <div className="flex flex-wrap justify-center gap-3">
-            {certifications.map((c) => (
-              <span
-                key={c}
-                className="border border-background/20 text-background/50 text-xs tracking-widest uppercase px-4 py-2 rounded-full"
-              >
-                {c}
-              </span>
-            ))}
-          </div>
         </div>
 
         <IngredientFigures />

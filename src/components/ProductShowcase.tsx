@@ -6,9 +6,9 @@ import vitalBalance from "@/assets/showcase/vital.webp";
 import gutBalance from "@/assets/showcase/gut.webp";
 
 const tins = [
-  { src: jointBalance, alt: "BioLogica Joint Balance+", label: "JOINT BALANCE+", tagline: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3", flood: "#d6e9f4" },
-  { src: vitalBalance, alt: "BioLogica Vital Balance+", label: "VITAL BALANCE+", tagline: "Dehydrated organ-based daily vitality topper", flood: "#f5d3da" },
-  { src: gutBalance, alt: "BioLogica Gut Balance+", label: "GUT BALANCE+", tagline: "100% vegetarian gut support and digestion topper", flood: "#d3ecd8" },
+  { src: jointBalance, alt: "BioLogica Joint Balance+", label: "JOINT BALANCE+", tagline: "Joint supplement with fish oil omega-3, Boswellia and undenatured type II collagen", flood: "#d6e9f4" },
+  { src: vitalBalance, alt: "BioLogica Vital Balance+", label: "VITAL BALANCE+", tagline: "Chicken liver based daily supplement with curcumin, taurine and CoQ10", flood: "#f5d3da" },
+  { src: gutBalance, alt: "BioLogica Gut Balance+", label: "GUT BALANCE+", tagline: "Gut supplement with L-glutamine, prebiotic fibre and postbiotic yeast", flood: "#d3ecd8" },
 ];
 const BASE_BG = "#f8f7f4";
 const FOREST = "#1C2B1E"; // --brand

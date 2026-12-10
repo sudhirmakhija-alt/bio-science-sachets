@@ -1,16 +1,3 @@
+# PREVIEW BUILD. Replace with the production robots.txt at go-live.
 User-agent: *
-Allow: /
-
-User-agent: GPTBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: GoogleExtended
-Allow: /
-
-Sitemap: https://biologicapets.com/sitemap.xml
+Disallow: /

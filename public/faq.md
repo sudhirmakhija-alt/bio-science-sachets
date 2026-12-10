@@ -1,33 +1,9 @@
-# BioLogica Pets — Frequently Asked Questions
+# FAQ
 
-**What is a dog food topper?**
+**Who makes BioLogica?** LivLong Nutraceuticals Limited, in an ISO 22000:2018-certified facility (certificate IND.24.10579/FM/U), assessed against Codex GMP (IND.26.1013/BA-GMP). Halal certified. These certify the manufacturer, not our formulas.
 
-A topper is a nutrient-dense addition mixed into your dog's regular food. It fills nutritional gaps without replacing their main meal.
+**Does it work?** We do not claim results yet. Our field evaluation with veterinarians (BJFE-01) has not started. We will publish the protocol first and the results in full.
 
-**How are BioLogica sachets different from regular dog supplements?**
+**Is it safe for puppies?** Ask your vet first.
 
-BioLogica uses whole-food ingredients in single-serve sachets — precise, mess-free, and far better absorbed than synthetic alternatives.
-
-**Are BioLogica products vet recommended?**
-
-Yes. All three toppers are vet recommended and formulated with clinically researched ingredients.
-
-**Can I give my dog multiple BioLogica products?**
-
-Yes. The three products target different systems and are designed to complement each other.
-
-**What is Green-Lipped Mussel and why is it in Omega Balance+?**
-
-GLM is a New Zealand shellfish clinically proven to reduce joint inflammation, improve mobility, and support heart and brain health in dogs.
-
-**Is Gut Balance+ safe for dogs with sensitive stomachs?**
-
-Yes — 100% vegetarian, specifically formulated for dogs with nausea, loose stools, or gut lining issues.
-
-**How do I use the sachets?**
-
-Tear open one sachet and mix into your dog's food once daily. No measuring, no mess.
-
-**Where can I buy BioLogica products?**
-
-Pre-order at https://biologicapets.com — join the early access list for a founder discount.
+**Can I buy it?** Not yet.

@@ -16,7 +16,7 @@ const problems = [
   {
     number: "03",
     title: "Bottles that oxidise",
-    body: "Omega-3 oils degrade every time the bottle opens. A pump dispenser delivers less potency with every use. By week three, what’s left is not what the label says.",
+    body: "Omega-3 oils degrade with air and time. A tub opened every day is re-exposed every day. Single-dose sachets are opened once.",
   },
 ];
 
@@ -79,7 +79,7 @@ const ProblemSection = () => {
           className="border-t border-border pt-10"
         >
           <p className="text-base text-foreground leading-relaxed max-w-3xl">
-            We publish milligrams per kilogram of dog, against the doses used in published canine trials. Then we tested it on real dogs in real homes and published that too.
+            We publish milligrams per kilogram of dog, against the doses used in published canine trials. Our field evaluation with veterinarians is about to start. We will publish that too, whatever it shows.
           </p>
         </motion.div>
       </div>

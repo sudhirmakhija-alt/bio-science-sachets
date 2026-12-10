@@ -73,7 +73,7 @@ const PRODUCTS: Product[] = [
       { week: 0, title: "Day one", body: "The first daily sachet, sprinkled on a normal meal.\nThe ingredients start building up from here." },
       { week: 1, title: "Building up", body: "With every daily sachet, omega‑" + "3s, boswellia\nand collagen begin to build up in the body." },
       { week: 2, title: "Hips", body: "Supports the hips, where a dog\ncarries much of its weight." },
-      { week: 3, title: "Knees and coat", body: "Supports the knees on walks and stairs.\nMany owners notice a glossier coat around now." },
+      { week: 3, title: "Knees and coat", body: "Supports the knees on walks and stairs.\nOmega-3s also support skin and coat." },
       { week: 4, title: "Shoulders and elbows", body: "Supports shoulders and elbows,\nfor easier getting up and lying down." },
       { week: 5, title: "Wrists and hocks", body: "Supports wrists and hocks\nthrough longer walks and play." },
       { week: 6, label: "Weeks 6–8", title: "Every major joint", body: "By six to eight weeks, every major joint\nis supported for comfortable, willing movement." },
@@ -135,7 +135,7 @@ const PRODUCTS: Product[] = [
       { week: 2, title: "Digestion", body: "Pumpkin seed fibre supports\nhealthy, comfortable digestion." },
       { week: 3, title: "Energy", body: "CoQ10 helps cells make energy, supporting\nthe big muscles of the shoulders and back." },
       { week: 4, title: "Easy movement", body: "Curcumin supports everyday wellness\nand easy movement in the back legs." },
-      { week: 5, label: "Weeks 6–8", title: "Everyday vitality", body: "By six to eight weeks, many owners notice\nmore energy on walks, especially in older dogs." },
+      { week: 5, label: "Weeks 6–8", title: "Everyday vitality", body: "Daily use over six to eight weeks supports\neveryday vitality. Every dog is different." },
     ],
   },
 ];

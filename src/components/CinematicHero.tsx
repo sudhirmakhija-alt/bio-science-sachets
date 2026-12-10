@@ -1,14 +1,13 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, useSpring, useMotionValue, useTransform } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 import originDog from "@/assets/origin-dog.png";
 
 const taglines = [
-  { word: "Science-Backed", color: "hsl(205, 55%, 60%)" },   // joint blue
-  { word: "Vet-Approved", color: "hsl(348, 52%, 64%)" },     // vital rose
+  { word: "Transparent", color: "hsl(205, 55%, 60%)" }, // joint blue
+  { word: "Dog-Specific", color: "hsl(348, 52%, 64%)" },     // vital rose
   { word: "Precise-Dosed", color: "hsl(136, 40%, 54%)" },    // gut green
-  { word: "Evidence-Based", color: "hsl(0, 0%, 62%)" },      // light grey
+  { word: "Sachet-Sealed", color: "hsl(0, 0%, 62%)" },       // light grey
 ];
 
 const CYCLE_MS = 3200;
@@ -48,8 +47,7 @@ const CinematicHero = () => {
     return () => clearInterval(id);
   }, []);
 
-  const nav = useNavigate();
-  const scrollDown = () => nav("/results");
+  const scrollDown = () => document.getElementById("find-your-formula")?.scrollIntoView({ behavior: "smooth" });
 
   const currentColor = taglines[active].color;
 
@@ -110,7 +108,7 @@ const CinematicHero = () => {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
         >
-          Canine nutrition, dosed by weight, tested on real dogs
+          Dog supplements, dosed by weight
         </motion.p>
 
         {/* Cycling emphasis word — this is the ONLY thing that moves */}
@@ -207,7 +205,7 @@ const CinematicHero = () => {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         >
-          See the results
+          Find your dog's formula
           <motion.span
             className="inline-block"
             animate={{ y: [0, 3, 0] }}

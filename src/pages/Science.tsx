@@ -4,10 +4,8 @@ import Navbar from "@/components/Navbar";
 import IngredientAnatomy from "@/components/IngredientAnatomy";
 import DifferentiatorSection from "@/components/DifferentiatorSection";
 import WhereItWorks from "@/components/WhereItWorks";
-import ScienceGrid from "@/components/ScienceGrid";
-import StandardsSection from "@/components/StandardsSection";
+import Manufacturing from "@/components/Manufacturing";
 import InsideEverySachet from "@/components/InsideEverySachet";
-import JournalSection from "@/components/JournalSection";
 import VetSection from "@/components/VetSection";
 import Footer from "@/components/Footer";
 
@@ -25,10 +23,8 @@ const Science = () => {
         <IngredientAnatomy />
         <WhereItWorks />
         <DifferentiatorSection />
-        <StandardsSection />
-        <ScienceGrid />
+        <Manufacturing />
         <InsideEverySachet />
-        <JournalSection />
         <VetSection />
         <Footer />
       </main>

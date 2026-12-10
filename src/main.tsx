@@ -19,5 +19,7 @@ import "@fontsource/barlow-condensed/900.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./index.css";
+import { initAnalytics } from "./lib/analytics";
 
+initAnalytics();
 createRoot(document.getElementById("root")!).render(<App />);

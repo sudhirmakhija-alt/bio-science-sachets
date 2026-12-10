@@ -27,7 +27,6 @@ const Footer = () => {
     { label: "Science", hash: "science" },
     { label: "Dosing", hash: "find-your-formula" },
     { label: "About", href: "/about" },
-    { label: "Blog", hash: "journal" },
     { label: "Reviews", hash: "reviews" },
   ];
 
@@ -38,7 +37,7 @@ const Footer = () => {
           <div className="max-w-md">
             <img src={logoWhite} alt="BioLogica Pets — Advanced Nutrition for Pets" className="h-12 w-auto mb-2" />
             <p className="text-xs text-background/30 mt-2">
-              Veterinary-grade sachet nutrition for dogs. Bangalore, India.
+              Dog supplements in single-dose sachets. Bengaluru, India.
             </p>
             <p className="text-background/50 text-sm leading-relaxed mt-4 pr-[40px]">
               Clinical daily nutrition support for Indian dogs. Based in India.
@@ -82,15 +81,12 @@ const Footer = () => {
               Buy now
               <ArrowRight className="w-4 h-4" />
             </a>
-            <p className="text-xs text-background/40">
-              Also available at select veterinary clinics
-            </p>
           </div>
         </div>
 
         <div className="pt-8 border-t border-background/10">
           <p className="text-xs text-background/30 leading-relaxed max-w-3xl">
-            Formulations reference AAFCO and FEDIAF dog nutrition guidelines. Manufactured in WHO-GMP+ and FAMI-QS certified facilities. BioLogica products are intended to complement, not replace, veterinary care and a balanced diet.
+            Made by LivLong Nutraceuticals Limited in an ISO 22000:2018-certified facility (Bureau Veritas, UKAS-accredited, certificate IND.24.10579/FM/U) and assessed against Codex good manufacturing practice (attestation IND.26.1013/BA-GMP). Halal certified. BioLogica is a supplement for dogs. It complements, and does not replace, veterinary care and a balanced diet. Puppies, pregnant or nursing dogs and dogs on medication: ask your vet first.
           </p>
         </div>
       </div>

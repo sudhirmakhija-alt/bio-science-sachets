@@ -3,6 +3,9 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useCart } from "@/components/CartContext";
 import type { ProductHandle, PackSize } from "@/lib/shopify";
 import { ArrowRight, RotateCcw } from "lucide-react";
+import { sachetsFor, OVER_40_NOTE, UNDER_5KG_NOTE } from "@/data/formulation";
+import { PACKS, PRICING_PROVISIONAL, costPerDay, inr } from "@/data/pricing";
+import { track } from "@/lib/analytics";
 import jointProduct from "@/assets/BLP_Joint_Balance.png";
 import vitalProduct from "@/assets/BLP_Vital_Balance.png";
 import gutProduct   from "@/assets/BLP_Gut_Balance.png";
@@ -39,17 +42,9 @@ const BC = "'Barlow', sans-serif";
 const BN = "'Barlow Condensed', sans-serif";
 
 // ── Dosing ─────────────────────────────────────────────────────────────────
-// Whole sachets by weight band; half only under 5kg where a full one exceeds the Boswellia range. 41kg+ → 4 is Mak's call (v8.3 stops at 3).
-export const WEIGHT_RANGES = [
-  { min: 1,  max: 5,  sachets: 0.5 },
-  { min: 6,  max: 10, sachets: 1   },
-  { min: 11, max: 25, sachets: 2   },
-  { min: 26, max: 40, sachets: 3   },
-  { min: 41, max: 60, sachets: 4   },
-];
+// Tiers live in src/data/formulation.ts (v8.5, provisional) and are per product:
+// Joint goes to 4 sachets above 40 kg; Gut and Vital cap at 3.
 const SIZE_LABELS = ["Toy", "Small", "Medium", "Large", "Giant"];
-const calcSachets = (w: number) =>
-  (WEIGHT_RANGES.find((r) => w >= r.min && w <= r.max) ?? WEIGHT_RANGES[WEIGHT_RANGES.length - 1]).sachets;
 
 // ── Types ──────────────────────────────────────────────────────────────────
 type AgeGroup   = "puppy" | "adult" | "senior";
@@ -59,34 +54,27 @@ type SymptomKey =
   | "weakImmunity"| "looseStools" | "sensitiveStomach"  | "itchySkin"
   | "poorAppetite"| "gasBloating";
 
-// ── Onset timeline ─────────────────────────────────────────────────────────
-const ONSET: Record<ProductKey, Record<AgeGroup, [string, string]>> = {
-  joint: { puppy: ["2–3 wk", "4–6 wk"],  adult: ["3–4 wk", "6–8 wk"],  senior: ["4–6 wk",  "8–10 wk"] },
-  vital: { puppy: ["2–3 wk", "4–5 wk"],  adult: ["3–4 wk", "5–6 wk"],  senior: ["4–6 wk",  "7–8 wk"]  },
-  gut:   { puppy: ["1–2 wk", "3–4 wk"],  adult: ["2–3 wk", "4–5 wk"],  senior: ["3–4 wk",  "5–6 wk"]  },
-};
-
 // ── Symptom data ───────────────────────────────────────────────────────────
 interface SymptomData { label: string; scores: Partial<Record<ProductKey, number>>; ingredient: string; benefit: string; }
 const SYMPTOMS: Record<SymptomKey, SymptomData> = {
-  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia + UC-II",       benefit: "joint mobility"       },
-  dullCoat:         { label: "Dull Coat",          scores: { joint: 3 },           ingredient: "omega-3 fatty acids",     benefit: "skin & coat health"   },
-  lowAlertness:     { label: "Low Alertness",      scores: { joint: 2, vital: 1 }, ingredient: "DHA + B vitamins",        benefit: "brain function"       },
-  lowEnergy:        { label: "Low Energy",         scores: { vital: 3 },           ingredient: "organ peptides",          benefit: "vitality & energy"    },
-  weakImmunity:     { label: "Weak Immunity",      scores: { vital: 3 },           ingredient: "organ micronutrients",    benefit: "immune support"       },
-  looseStools:      { label: "Loose Stools",       scores: { gut: 3 },             ingredient: "prebiotics & postbiotics", benefit: "stool consistency"    },
-  sensitiveStomach: { label: "Sensitive Stomach",  scores: { gut: 3 },             ingredient: "gut lining support",      benefit: "digestive comfort"    },
-  itchySkin:        { label: "Itchy Skin",         scores: { joint: 2, gut: 1 },   ingredient: "EPA/DHA + gut flora",     benefit: "skin barrier health"  },
-  poorAppetite:     { label: "Poor Appetite",      scores: { vital: 3 },           ingredient: "organ peptides",          benefit: "appetite & digestion" },
-  gasBloating:      { label: "Gas & Bloating",     scores: { gut: 3 },             ingredient: "ginger extract & psyllium", benefit: "gut motility"       },
+  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia, UC-II, EPA+DHA", benefit: "joint comfort"       },
+  dullCoat:         { label: "Dull Coat",          scores: { joint: 3 },           ingredient: "fish oil omega-3 (EPA+DHA)", benefit: "skin & coat support"   },
+  lowAlertness:     { label: "Low Alertness",      scores: { joint: 2, vital: 1 }, ingredient: "omega-3 and organ nutrients", benefit: "everyday vitality"       },
+  lowEnergy:        { label: "Low Energy",         scores: { vital: 3 },           ingredient: "chicken liver, CoQ10, taurine", benefit: "everyday vitality"    },
+  weakImmunity:     { label: "Weak Immunity",      scores: { vital: 3 },           ingredient: "organ nutrients (vitamin A, B12, zinc)", benefit: "general wellbeing"       },
+  looseStools:      { label: "Loose Stools",       scores: { gut: 3 },             ingredient: "inulin, psyllium, postbiotic yeast", benefit: "digestive support"    },
+  sensitiveStomach: { label: "Sensitive Stomach",  scores: { gut: 3 },             ingredient: "L-glutamine and prebiotic fibre", benefit: "digestive comfort"    },
+  itchySkin:        { label: "Itchy Skin",         scores: { joint: 2, gut: 1 },   ingredient: "omega-3 (EPA+DHA) and gut support", benefit: "skin & coat support"  },
+  poorAppetite:     { label: "Poor Appetite",      scores: { vital: 3 },           ingredient: "chicken liver and egg yolk", benefit: "a tasty, nutrient-dense add-in" },
+  gasBloating:      { label: "Gas & Bloating",     scores: { gut: 3 },             ingredient: "ginger and psyllium", benefit: "digestive comfort"       },
 };
 
 // ── Product definitions ────────────────────────────────────────────────────
 interface ProductDef { name: string; system: string; tagline: string; image: string; url: string; handle: ProductHandle; hex: string; foundHex: string; rgb: string; }
 const PRODUCTS: Record<ProductKey, ProductDef> = {
-  joint: { name: "Joint Balance+", system: "JOINT SYSTEM", tagline: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3", image: jointProduct, url: "#buy", handle: "joint-balance", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
-  vital: { name: "Vital Balance+", system: "VITAL SYSTEM", tagline: "Dehydrated organ-based daily vitality topper",          image: vitalProduct, url: "#buy", handle: "vital-balance", hex: "#F0A8B8", foundHex: "#f28030", rgb: "240,168,184" },
-  gut:   { name: "Gut Balance+",   system: "GUT SYSTEM",   tagline: "100% vegetarian gut support and digestion topper",      image: gutProduct,   url: "#buy", handle: "gut-balance", hex: "#A0E0B0", foundHex: "#5ece2a", rgb: "160,224,176" },
+  joint: { name: "Joint Balance+", system: "JOINT SYSTEM", tagline: "Joint supplement: fish oil omega-3, Boswellia and undenatured type II collagen", image: jointProduct, url: "#buy", handle: "joint-balance", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
+  vital: { name: "Vital Balance+", system: "VITAL SYSTEM", tagline: "Chicken liver based daily supplement with curcumin, taurine and CoQ10",          image: vitalProduct, url: "#buy", handle: "vital-balance", hex: "#F0A8B8", foundHex: "#f28030", rgb: "240,168,184" },
+  gut:   { name: "Gut Balance+",   system: "GUT SYSTEM",   tagline: "Gut supplement: L-glutamine, prebiotic fibre and postbiotic yeast",      image: gutProduct,   url: "#buy", handle: "gut-balance", hex: "#A0E0B0", foundHex: "#5ece2a", rgb: "160,224,176" },
 };
 
 // ── Recommendation engine ──────────────────────────────────────────────────
@@ -186,8 +174,10 @@ const DiagnosticTool = () => {
     typeof window !== "undefined" && window.innerWidth < 1024
   );
 
-  const toggleSymptom = (sk: SymptomKey) =>
-    setSymptoms((prev) => { const next = new Set(prev); next.has(sk) ? next.delete(sk) : next.add(sk); return next; });
+  const toggleSymptom = (sk: SymptomKey) => {
+    if (symptoms.size === 0) track("finder_started");
+    setSymptoms((prev) => { const next = new Set(prev); if (next.has(sk)) next.delete(sk); else next.add(sk); return next; });
+  };
 
   const handleSlider      = (e: React.ChangeEvent<HTMLInputElement>) => { const v = parseInt(e.target.value, 10); setWeight(v); setWeightInput(String(v)); };
   const handleWeightInput = (e: React.ChangeEvent<HTMLInputElement>) => { const raw = e.target.value.replace(/[^0-9]/g, ""); setWeightInput(raw); const n = parseInt(raw, 10); if (!isNaN(n)) setWeight(Math.min(60, Math.max(1, n))); };
@@ -200,6 +190,7 @@ const DiagnosticTool = () => {
   const SCAN_MS = 1150;
   const handleFind  = () => {
     if (!rec) return;
+    track("finder_completed", { product: rec.primary, weight, age: age ?? "unknown" });
     if (prefersReducedMotion) { setSlideState("result"); return; }
     setSlideState("scanning");
     window.setTimeout(() => setSlideState((st) => (st === "scanning" ? "result" : st)), SCAN_MS);
@@ -224,7 +215,7 @@ const DiagnosticTool = () => {
   }, []);
 
   const p            = rec ? PRODUCTS[rec.primary] : PRODUCTS.joint;
-  const sachets      = calcSachets(weight);
+  const sachets      = sachetsFor(rec ? rec.primary : "joint", weight);
   const sachetLabel  = Number.isInteger(sachets) ? sachets.toString() : sachets.toFixed(1);
   // Pack logic: a month at this dose. Anything over one 30-box → recommend the 60.
   const monthlyNeed  = sachets * 30;
@@ -232,8 +223,7 @@ const DiagnosticTool = () => {
   const daysPerPack  = Math.floor(recPack / sachets);
   const boxesPerMonth = Math.ceil(monthlyNeed / recPack);
   const ageKey       = age ?? "adult";
-  const [firstWk, fullWk] = rec ? ONSET[rec.primary][ageKey] : ["3–4 wk", "6–8 wk"];
-  const primaryCount = rec ? rec.matched.filter((m) => m.product === rec.primary).length : 0;
+    const primaryCount = rec ? rec.matched.filter((m) => m.product === rec.primary).length : 0;
   const confLabel    = rec
     ? primaryCount === rec.matched.length
       ? `All ${rec.matched.length} symptom${rec.matched.length > 1 ? "s" : ""} point here`
@@ -304,6 +294,17 @@ const DiagnosticTool = () => {
         </div>
       </div>
 
+      {/* Dose notes: cost, puppies, size caps */}
+      <div style={{ padding: "14px 28px", borderBottom: `1px solid ${R.border}`, flexShrink: 0, fontSize: "12px", color: R.textMid, lineHeight: 1.55 }}>
+        <div style={{ color: R.text, fontWeight: 600 }}>
+          {sachetLabel} sachet{sachets === 1 ? "" : "s"} a day · about {inr(costPerDay(sachets, { price: PACKS.find((x) => x.sachets === recPack)!.price, sachets: recPack }))} a day, {inr(costPerDay(sachets, { price: PACKS.find((x) => x.sachets === recPack)!.price, sachets: recPack }) * 30)} a month
+        </div>
+        {PRICING_PROVISIONAL && <div>Launch pricing is provisional.</div>}
+        {age === "puppy" && <div style={{ color: p.hex }}>Puppies: please ask your vet before starting.</div>}
+        {rec && rec.primary !== "joint" && weight > 40 && <div style={{ color: p.hex }}>{OVER_40_NOTE}</div>}
+        {weight < 5 && <div style={{ color: p.hex }}>{UNDER_5KG_NOTE}</div>}
+      </div>
+
       {/* Ingredient connections */}
       <div style={{ padding: "16px 28px 12px", borderBottom: `1px solid ${R.border}`, flexShrink: 0 }}>
         <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: R.textMid, marginBottom: "10px" }}>INGREDIENT CONNECTIONS</div>
@@ -327,12 +328,12 @@ const DiagnosticTool = () => {
       {/* Expected onset */}
       <div style={{ padding: "16px 28px", borderBottom: `1px solid ${R.border}`, flexShrink: 0 }}>
         <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: R.textMid, marginBottom: "10px" }}>
-          EXPECTED ONSET — {ageKey.toUpperCase()} DOG
+          WHAT TO EXPECT
         </div>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: "8px" }}>
           {[
-            { label: "FIRST CHANGES", wk: firstWk },
-            { label: "FULL EFFECT",   wk: fullWk  },
+            { label: "ASSESS AFTER", wk: "6–8 wk" },
+            { label: "NO CHANGE?",   wk: "ASK VET" },
             null,
           ].map((cell, i) => (
             <div key={i} style={{ background: R.surf, borderRadius: "5px", padding: "11px 12px" }}>
@@ -342,7 +343,7 @@ const DiagnosticTool = () => {
                   <div style={{ fontFamily: BN, fontSize: "26px", fontWeight: 900, color: R.text, lineHeight: 1, letterSpacing: "0.06em" }}>{cell.wk}</div>
                 </>
               ) : (
-                <div style={{ fontSize: "11px", fontStyle: "italic", color: R.textMid, lineHeight: "1.6" }}>Daily use required. Seniors may take longer.</div>
+                <div style={{ fontSize: "11px", fontStyle: "italic", color: R.textMid, lineHeight: "1.6" }}>Give daily with food. Not every dog responds.</div>
               )}
             </div>
           ))}
@@ -689,7 +690,7 @@ const DiagnosticTool = () => {
                       Start over
                     </button>
                     {!pickPack && (
-                      <button onClick={() => setPickPack(true)}
+                      <button onClick={() => { track("pack_selected", { product: p.handle }); setPickPack(true); }}
                         style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "10px 24px", background: p.hex, color: "#0e140f", fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", border: "none", cursor: "pointer", borderRadius: "2px" }}>
                         Buy now
                         <ArrowRight style={{ width: "13px", height: "13px" }} />
@@ -708,12 +709,12 @@ const DiagnosticTool = () => {
                           Choose a pack · {sachetLabel}/day{displayName ? ` for ${displayName}` : ""}
                         </div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                          {([[30, 1899], [60, 2999]] as [PackSize, number][]).map(([n, price]) => {
+                          {([...PACKS].sort((x, y) => x.sachets - y.sachets).map((pk) => [pk.sachets as PackSize, pk.price]) as [PackSize, number][]).map(([n, price]) => {
                             const days = Math.floor(n / sachets);
                             const best = n === recPack;
                             return (
                               <button key={n} disabled={cartBusy}
-                                onClick={() => addToCart(p.handle, n, { note: `${displayName ? displayName + " · " : ""}${weight}kg · ${sachetLabel} sachet${sachets === 1 ? "" : "s"}/day` })}
+                                onClick={() => { track("add_to_cart", { product: p.handle, pack: n, weight, sachets_per_day: sachets }); addToCart(p.handle, n, { note: `${displayName ? displayName + " · " : ""}${weight}kg · ${sachetLabel} sachet${sachets === 1 ? "" : "s"}/day` }); }}
                                 style={{
                                   textAlign: "left", padding: "10px 12px", borderRadius: "3px", cursor: cartBusy ? "wait" : "pointer",
                                   background: best ? `rgba(${p.rgb},0.12)` : "rgba(255,255,255,0.04)",

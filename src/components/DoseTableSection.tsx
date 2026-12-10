@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import DoseCalculator from "@/components/DoseCalculator";
+import { JOINT_PER_SACHET } from "@/data/formulation";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -12,38 +13,40 @@ interface DoseRow {
   inRange25: boolean;
 }
 
+const J = JOINT_PER_SACHET;
+const kg = (mg: number, w: number) => `${(mg / w).toFixed(1)} mg/kg`;
 const rows: DoseRow[] = [
   {
     active: "Boswellia extract",
     range: "5–40 mg/kg/day",
-    dose10: "26.0 mg/kg",
-    dose25: "20.8 mg/kg",
+    dose10: kg(J.boswelliaMg * 1, 10),
+    dose25: kg(J.boswelliaMg * 2, 25),
     inRange10: true,
     inRange25: true,
   },
   {
     active: "AKBA (standardised fraction)",
     range: "5–10 mg/kg/day",
-    dose10: "7.8 mg/kg",
-    dose25: "6.2 mg/kg",
+    dose10: kg(J.akbaMg * 1, 10),
+    dose25: kg(J.akbaMg * 2, 25),
     inRange10: true,
     inRange25: true,
   },
   {
-    active: "UC-II",
-    range: "40 mg/day flat dose",
-    dose10: "40 mg",
-    dose25: "80 mg",
-    inRange10: true,
-    inRange25: true,
+    active: "UC-II material (about 5.5% undenatured)",
+    range: "Not compared by weight",
+    dose10: `${J.uc2MaterialMg} mg`,
+    dose25: `${J.uc2MaterialMg * 2} mg`,
+    inRange10: false,
+    inRange25: false,
   },
   {
-    active: "EPA + DHA",
-    range: "50–220 mg/kg/day",
-    dose10: "240 mg total",
-    dose25: "480 mg total",
-    inRange10: true,
-    inRange25: true,
+    active: "EPA + DHA (minimum)",
+    range: "Not compared",
+    dose10: `${J.epaDhaMg} mg (${kg(J.epaDhaMg, 10)})`,
+    dose25: `${J.epaDhaMg * 2} mg (${kg(J.epaDhaMg * 2, 25)})`,
+    inRange10: false,
+    inRange25: false,
   },
 ];
 
@@ -65,10 +68,10 @@ const DoseTableSection = () => {
             Dose transparency
           </span>
           <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
-            The arithmetic behind the results.
+            The arithmetic, in the open.
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed mt-4 max-w-2xl">
-            For a 10 kg and a 25 kg dog, against the published canine therapeutic range.
+            Joint Balance+ for a 10 kg and a 25 kg dog, against the canine study ranges we compare against. Provisional formulation v8.5.
           </p>
         </motion.div>
 
@@ -91,7 +94,7 @@ const DoseTableSection = () => {
                   Active
                 </th>
                 <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
-                  Published canine range
+                  Study range
                 </th>
                 <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
                   10 kg dog, 1 sachet

@@ -1,11 +1,8 @@
 import { useEffect } from "react";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import Navbar from "@/components/Navbar";
-import EvaluationSection from "@/components/EvaluationSection";
-import BeforeAfterSection from "@/components/BeforeAfterSection";
-import OwnerQuotesSection from "@/components/OwnerQuotesSection";
+import EvaluationInProgress from "@/components/EvaluationInProgress";
 import DoseTableSection from "@/components/DoseTableSection";
-import ComparisonSection from "@/components/ComparisonSection";
 import Footer from "@/components/Footer";
 
 const Results = () => {
@@ -19,11 +16,8 @@ const Results = () => {
     <>
       <Navbar />
       <main className="pt-16">
-        <EvaluationSection />
-        <BeforeAfterSection />
-        <OwnerQuotesSection />
+        <EvaluationInProgress />
         <DoseTableSection />
-        <ComparisonSection />
         <Footer />
       </main>
     </>
