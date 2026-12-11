@@ -4,7 +4,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 
 const BANNED = [
-  [/vet[- ]formulated|developed by vet|vet[- ]recommended|vet[- ]approved|veterinary[- ]grade|vet[- ]grade|clinical[- ]grade/i, "unsupported vet/clinical claim"],
+  [/vet[- ]formulated|developed by vet|vet[- ]approved|veterinary[- ]grade|vet[- ]grade|clinical[- ]grade/i, "unsupported vet/clinical claim"],
   [/WHO-GMP|FAMI-QS|FDA[- ]registered/i, "certification we do not hold"],
   [/green[- ]lipped|mussel|\bGLM\b/i, "GLM is not in v8.5"],
   [/india.s first/i, "'India's first' is unverified"],
@@ -26,6 +26,18 @@ const walk = (p) => {
   });
 };
 ROOTS.forEach(walk);
+// Free-text "vet recommended" outside the endorsement data/component is still banned.
+const walkRec = (p) => { const st = statSync(p); if (st.isDirectory()) return readdirSync(p).forEach((f) => walkRec(join(p, f)));
+  if (SKIP.has(extname(p).toLowerCase()) || p.endsWith("endorsement.ts") || p.endsWith("VetEndorsement.tsx")) return;
+  readFileSync(p, "utf8").split("\n").forEach((l, i) => { if (/vet[- ]recommended/i.test(l)) hits.push(`${p}:${i + 1}  [use src/data/endorsement.ts]  ${l.trim().slice(0, 100)}`); }); };
+ROOTS.forEach(walkRec);
+
+// Endorsement gate: "vet recommended" wording is allowed only via src/data/endorsement.ts.
+const en = readFileSync("src/data/endorsement.ts", "utf8");
+if (/status:\s*"template"/.test(en)) {
+  const m = "src/data/endorsement.ts  [vet endorsement is a template: no signed letter entered]";
+  if (process.env.LAUNCH === "1") hits.push(m); else console.warn("\nWARNING: " + m + "\n");
+}
 
 // Launch gate: the site is a TEMPLATE until real BJFE-01 numbers are entered.
 // Normal builds only warn. Set LAUNCH=1 (production deploy) to make it a hard failure.
