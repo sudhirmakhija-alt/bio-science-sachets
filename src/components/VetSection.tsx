@@ -29,12 +29,12 @@ const formulations: FormulationProduct[] = [
     system: "JOINT",
     color: "joint",
     ingredients: [
-      { name: "Sardine/anchovy hydrolysate", amount: "749 mg" },
-      { name: "Fish oil EPA+DHA", amount: "400 mg" },
+      { name: "Sardine/anchovy hydrolysate", amount: "298 mg" },
+      { name: "Fish oil powder (170 mg EPA+DHA)", amount: "1,000 mg" },
       { name: "Marine collagen peptide", amount: "300 mg" },
       { name: "Boswellia Serrata NLT 30% AKBA", amount: "260 mg" },
       { name: "Undenatured Type II Collagen", amount: "60 mg" },
-      { name: "Astaxanthin", amount: "2 mg" },
+      { name: "Astaxanthin (10% extract)", amount: "10 mg" },
     ],
   },
   {
