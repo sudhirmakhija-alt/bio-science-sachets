@@ -30,20 +30,12 @@ const rows: DoseRow[] = [
     inRange25: true,
   },
   {
-    active: "UC-II",
-    range: "40 mg/day flat dose",
-    dose10: "40 mg",
-    dose25: "80 mg",
-    inRange10: true,
-    inRange25: true,
-  },
-  {
     active: "EPA + DHA",
     range: "50–220 mg/kg/day",
-    dose10: "240 mg total",
-    dose25: "480 mg total",
-    inRange10: true,
-    inRange25: true,
+    dose10: "17 mg/kg (170 mg)",
+    dose25: "13.6 mg/kg (340 mg)",
+    inRange10: false,
+    inRange25: false,
   },
 ];
 

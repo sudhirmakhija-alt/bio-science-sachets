@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { WEIGHT_RANGES } from "@/components/DiagnosticTool";
 
 // Joint Balance+ per 2 g sachet (v8.3). Ranges are the published canine therapeutic ranges.
-const PER_SACHET = { boswellia: 260, akba: 78, ucii: 40 };
+const PER_SACHET = { boswellia: 260, akba: 78, collagen2: 60 };
 const ACTIVES = [
   { key: "boswellia", label: "Boswellia extract", lo: 5, hi: 40, unit: "mg/kg" },
   { key: "akba", label: "AKBA (the active fraction)", lo: 5, hi: 10, unit: "mg/kg" },
@@ -70,10 +70,10 @@ const DoseCalculator = () => {
               );
             })}
             <div className="flex justify-between text-xs pt-1">
-              <span className="font-semibold text-foreground">UC-II</span>
-              <span className="tabular-nums font-bold text-gut">{PER_SACHET.ucii * sachets} mg a day</span>
+              <span className="font-semibold text-foreground">Undenatured type II collagen</span>
+              <span className="tabular-nums font-bold text-gut">{PER_SACHET.collagen2 * sachets} mg a day</span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">UC-II works through the immune system, so the dog studies use a flat 40 mg regardless of weight.</p>
+            <p className="text-[11px] text-muted-foreground leading-relaxed">A small, fixed amount in every sachet. It is not dosed by body weight, so we show the amount only.</p>
           </div>
         </div>
 

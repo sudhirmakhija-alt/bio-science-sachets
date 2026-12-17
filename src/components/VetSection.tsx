@@ -33,7 +33,7 @@ const formulations: FormulationProduct[] = [
       { name: "Fish oil EPA+DHA", amount: "400 mg" },
       { name: "Marine collagen peptide", amount: "300 mg" },
       { name: "Boswellia Serrata NLT 30% AKBA", amount: "260 mg" },
-      { name: "UC-II", amount: "40 mg" },
+      { name: "Undenatured Type II Collagen", amount: "60 mg" },
       { name: "Astaxanthin", amount: "2 mg" },
     ],
   },

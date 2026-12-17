@@ -33,11 +33,11 @@ const faqs = [
   },
   {
     q: "Why did you remove Green-Lipped Mussel from Joint Balance+?",
-    a: "Green-Lipped Mussel (GLM) is a good ingredient, but the evidence for Boswellia and UC-II at standardised doses is stronger for joint inflammation in dogs. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, and UC-II has its own canine RCT showing improvement in pain and mobility at 40 mg per day. We would rather use two ingredients with clear dose-response data than one ingredient with broad but less precise evidence.",
+    a: "Green-Lipped Mussel (GLM) is a good ingredient, but a 2 g sachet cannot carry enough of it to matter. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, at a dose that fits in a sachet. We paired it with undenatured type II collagen, which is used in small daily amounts, and kept the marine omega-3. We would rather use ingredients that work at the amount a sachet can hold than one that cannot.",
   },
   {
-    q: "What is UC-II and how does it help joints?",
-    a: "UC-II is undenatured type-II collagen derived from chicken sternum cartilage. It works through a different mechanism from standard joint supplements: a small daily dose (40 mg) trains the immune system to stop attacking the dog's own cartilage. A published canine RCT showed significant improvement in pain, lameness and overall condition over 120 days at this dose.",
+    q: "What is undenatured type II collagen and how does it help joints?",
+    a: "Undenatured type II collagen comes from chicken sternum cartilage. It is processed gently so the collagen keeps its natural structure. Unlike regular collagen, it is not used as a building block. It is given in small amounts and is thought to work through the immune tissue of the gut, helping to maintain healthy joint cartilage. Each Joint Balance+ sachet has 60 mg, alongside Boswellia and marine omega-3.",
   },
   {
     q: "Can I give my dog multiple BioLogica products at the same time?",

@@ -69,7 +69,7 @@ const ONSET: Record<ProductKey, Record<AgeGroup, [string, string]>> = {
 // ── Symptom data ───────────────────────────────────────────────────────────
 interface SymptomData { label: string; scores: Partial<Record<ProductKey, number>>; ingredient: string; benefit: string; }
 const SYMPTOMS: Record<SymptomKey, SymptomData> = {
-  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia + UC-II",       benefit: "joint mobility"       },
+  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia + undenatured type II collagen", benefit: "joint mobility"       },
   dullCoat:         { label: "Dull Coat",          scores: { joint: 3 },           ingredient: "omega-3 fatty acids",     benefit: "skin & coat health"   },
   lowAlertness:     { label: "Low Alertness",      scores: { joint: 2, vital: 1 }, ingredient: "DHA + B vitamins",        benefit: "brain function"       },
   lowEnergy:        { label: "Low Energy",         scores: { vital: 3 },           ingredient: "organ peptides",          benefit: "vitality & energy"    },
@@ -84,7 +84,7 @@ const SYMPTOMS: Record<SymptomKey, SymptomData> = {
 // ── Product definitions ────────────────────────────────────────────────────
 interface ProductDef { name: string; system: string; tagline: string; image: string; url: string; handle: ProductHandle; hex: string; foundHex: string; rgb: string; }
 const PRODUCTS: Record<ProductKey, ProductDef> = {
-  joint: { name: "Joint Balance+", system: "JOINT SYSTEM", tagline: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3", image: jointProduct, url: "#buy", handle: "joint-balance", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
+  joint: { name: "Joint Balance+", system: "JOINT SYSTEM", tagline: "Anti-inflammatory joint topper with Boswellia, undenatured type II collagen and omega-3", image: jointProduct, url: "#buy", handle: "joint-balance", hex: "#A8D8F0", foundHex: "#0dd6c8", rgb: "168,216,240" },
   vital: { name: "Vital Balance+", system: "VITAL SYSTEM", tagline: "Dehydrated organ-based daily vitality topper",          image: vitalProduct, url: "#buy", handle: "vital-balance", hex: "#F0A8B8", foundHex: "#f28030", rgb: "240,168,184" },
   gut:   { name: "Gut Balance+",   system: "GUT SYSTEM",   tagline: "100% vegetarian gut support and digestion topper",      image: gutProduct,   url: "#buy", handle: "gut-balance", hex: "#A0E0B0", foundHex: "#5ece2a", rgb: "160,224,176" },
 };
