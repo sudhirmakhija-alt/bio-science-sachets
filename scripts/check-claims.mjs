@@ -12,6 +12,8 @@ const BANNED = [
   [/\btoppers?\b/i, "category is supplement, not topper"],
   [/0% oxid|zero oxid|nitrogen[- ]flush/i, "oxidation/flush claim not supported (no flushing; shelf life untested)"],
   [/AAFCO|FEDIAF/i, "standards claim not verified for these products"],
+  [/\bUC-?II\b/i, "UC-II is Lonza's trademark: write 'undenatured type II collagen'"],
+  [/240 ?mg (of )?EPA|EPA ?\+ ?DHA[^.]{0,20}240/i, "Joint Balance+ claim is at least 170 mg EPA+DHA"],
 ];
 const ROOTS = ["src", "index.html", "public"];
 const SKIP = new Set([".png", ".jpg", ".jpeg", ".webp", ".svg", ".ico", ".woff", ".woff2", ".ttf", ".glb", ".css"]);
