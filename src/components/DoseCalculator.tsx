@@ -4,7 +4,7 @@ import { sachetsFor, JOINT_PER_SACHET, UNDER_5KG_NOTE } from "@/data/formulation
 import { EVALUATION } from "@/data/evaluation";
 
 // Joint Balance+ per 2 g sachet (v8.5, provisional). Ranges are the canine study ranges we compare against.
-const PER_SACHET = { boswellia: JOINT_PER_SACHET.boswelliaMg, akba: JOINT_PER_SACHET.akbaMg, epaDha: JOINT_PER_SACHET.epaDhaMg, ucii: JOINT_PER_SACHET.uc2MaterialMg };
+const PER_SACHET = { boswellia: JOINT_PER_SACHET.boswelliaMg, akba: JOINT_PER_SACHET.akbaMg, epaDha: JOINT_PER_SACHET.epaDhaMg, collagen2: JOINT_PER_SACHET.uc2MaterialMg };
 const ACTIVES = [
   { key: "boswellia", label: "Boswellia extract", lo: 5, hi: 40, unit: "mg/kg" },
   { key: "akba", label: "AKBA (the active fraction)", lo: 5, hi: 10, unit: "mg/kg" },
@@ -77,10 +77,10 @@ const DoseCalculator = () => {
               <span className="tabular-nums font-bold text-foreground">{PER_SACHET.epaDha * sachets} mg a day · {((PER_SACHET.epaDha * sachets) / kg).toFixed(1)} mg/kg</span>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="font-semibold text-foreground">UC-II material</span>
-              <span className="tabular-nums font-bold text-foreground">{PER_SACHET.ucii * sachets} mg a day</span>
+              <span className="font-semibold text-foreground">Undenatured type II collagen</span>
+              <span className="tabular-nums font-bold text-foreground">{PER_SACHET.collagen2 * sachets} mg a day</span>
             </div>
-            <p className="text-[11px] text-muted-foreground leading-relaxed">UC-II works through the immune system rather than by weight, so the amount is small. We show omega-3 as the amount in the sachet and do not compare it to a studied range.</p>
+            <p className="text-[11px] text-muted-foreground leading-relaxed">Undenatured type II collagen is a small, fixed amount in every sachet. It is not dosed by body weight, so we show the amount only. We show omega-3 as the amount in the sachet and do not compare it to a studied range.</p>
             {kg < 5 && <p className="text-[11px] font-semibold text-vital">{UNDER_5KG_NOTE}</p>}
           </div>
         </div>

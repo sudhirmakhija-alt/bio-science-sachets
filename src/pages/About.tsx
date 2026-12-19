@@ -79,7 +79,7 @@ const About = () => {
               {[
                 { h: `Fish oil omega-3, at least ${JOINT_PER_SACHET.epaDhaMg} mg EPA+DHA a sachet`, b: "EPA and DHA are the long-chain marine omega-3s. This is the minimum we guarantee per sachet, and the figure our label uses." },
                 { h: `Boswellia serrata, 30 percent AKBA, ${JOINT_PER_SACHET.boswelliaMg} mg a sachet`, b: `Standardised so you know how much of the active fraction you are getting: ${JOINT_PER_SACHET.akbaMg} mg AKBA per sachet.` },
-                { h: `Undenatured type II collagen (UC-II), ${JOINT_PER_SACHET.uc2MaterialMg} mg of material a sachet`, b: `That material supplies about ${JOINT_PER_SACHET.uc2UndenaturedMg} mg of undenatured collagen. It is a different mechanism from the other two, which is why the amount is small.` },
+                { h: `Undenatured type II collagen, ${JOINT_PER_SACHET.uc2MaterialMg} mg a sachet`, b: `That material supplies about ${JOINT_PER_SACHET.uc2UndenaturedMg} mg of undenatured collagen. It is a different mechanism from the other two, which is why the amount is small.` },
                 { h: "Marine collagen and fish hydrolysate", b: "A fish-based protein base alongside the actives. Contains fish and chicken-derived collagen, so it is not suitable for dogs allergic to either." },
               ].map((c, i) => (
                 <motion.div key={c.h} {...reveal} transition={{ delay: i * 0.08 }} className="border border-background/15 rounded-lg p-6">

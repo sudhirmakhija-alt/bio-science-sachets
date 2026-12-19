@@ -44,7 +44,7 @@ const products: Product[] = [
     image: jointProduct,
     imageAlt: "BioLogica Joint Balance+",
     color: "joint",
-    benefits: ["Joint support", "Omega-3 (EPA+DHA)", "Boswellia + UC-II"],
+    benefits: ["Joint support", "Omega-3 (EPA+DHA)", "Boswellia + undenatured type II collagen"],
     packs: PACK_OPTIONS,
   },
   {

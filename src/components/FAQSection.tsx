@@ -36,8 +36,8 @@ const faqs = [
     a: "BJFE-01 is a field evaluation in which owners scored their dogs at day 0 and week 4 and sent video or photos at both. It is not a clinical trial: no placebo group, no randomisation, and owners knew what their dog was taking. The full results are on the Results page.",
   },
   {
-    q: "What is UC-II and how does it help joints?",
-    a: "UC-II is undenatured type II collagen. It works through a different mechanism from standard joint ingredients, which is why only a small amount is used. Joint Balance+ has about 3.3 mg of undenatured collagen per sachet, from 60 mg of the UC-II material.",
+    q: "What is undenatured type II collagen and how does it help joints?",
+    a: "Undenatured type II collagen is collagen kept in its natural, undenatured form. It works through a different mechanism from standard joint ingredients, which is why only a small amount is used. Joint Balance+ has 60 mg per sachet, which supplies about 3.3 mg of undenatured collagen.",
   },
   {
     q: "Can I give my dog more than one BioLogica product?",

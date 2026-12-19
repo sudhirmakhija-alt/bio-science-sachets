@@ -38,7 +38,7 @@ const gql = async (query, variables) => {
 };
 
 const PRODUCTS = [
-  { title: "Joint Balance+", handle: "joint-balance", sku: "BLP-JOINT", desc: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3. 2g sachets, dosed by body weight." },
+  { title: "Joint Balance+", handle: "joint-balance", sku: "BLP-JOINT", desc: "Anti-inflammatory joint topper with Boswellia, undenatured type II collagen and omega-3. 2g sachets, dosed by body weight." },
   { title: "Gut Balance+",   handle: "gut-balance",   sku: "BLP-GUT",   desc: "100% vegetarian gut support and digestion topper. 2g sachets, dosed by body weight." },
   { title: "Vital Balance+", handle: "vital-balance", sku: "BLP-VITAL", desc: "Dehydrated organ-based daily vitality topper. 2g sachets, dosed by body weight." },
 ];

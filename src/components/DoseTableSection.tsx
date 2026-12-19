@@ -33,7 +33,7 @@ const rows: DoseRow[] = [
     inRange25: true,
   },
   {
-    active: "UC-II material (about 5.5% undenatured)",
+    active: "Undenatured type II collagen (about 5.5% undenatured)",
     range: "Not compared by weight",
     dose10: `${J.uc2MaterialMg} mg`,
     dose25: `${J.uc2MaterialMg * 2} mg`,

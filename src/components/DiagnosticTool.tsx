@@ -57,7 +57,7 @@ type SymptomKey =
 // ── Symptom data ───────────────────────────────────────────────────────────
 interface SymptomData { label: string; scores: Partial<Record<ProductKey, number>>; ingredient: string; benefit: string; }
 const SYMPTOMS: Record<SymptomKey, SymptomData> = {
-  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia, UC-II, EPA+DHA", benefit: "joint comfort"       },
+  stiffJoints:      { label: "Stiff Joints",      scores: { joint: 3 },           ingredient: "Boswellia, undenatured type II collagen, EPA+DHA", benefit: "joint comfort"       },
   dullCoat:         { label: "Dull Coat",          scores: { joint: 3 },           ingredient: "fish oil omega-3 (EPA+DHA)", benefit: "skin & coat support"   },
   lowAlertness:     { label: "Low Alertness",      scores: { joint: 2, vital: 1 }, ingredient: "omega-3 and organ nutrients", benefit: "everyday vitality"       },
   lowEnergy:        { label: "Low Energy",         scores: { vital: 3 },           ingredient: "chicken liver, CoQ10, taurine", benefit: "everyday vitality"    },
