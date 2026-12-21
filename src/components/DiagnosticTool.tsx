@@ -169,6 +169,7 @@ const DiagnosticTool = () => {
   const [symptoms,    setSymptoms]    = useState<Set<SymptomKey>>(new Set());
   const [slideState,  setSlideState]  = useState<"input" | "scanning" | "result">("input");
   const [pickPack,    setPickPack]    = useState(false);
+  const [showAllConnections, setShowAllConnections] = useState(false);
   const { add: addToCart, busy: cartBusy } = useCart();
   const [isMobile,    setIsMobile]    = useState(() =>
     typeof window !== "undefined" && window.innerWidth < 1024
@@ -195,7 +196,7 @@ const DiagnosticTool = () => {
     setSlideState("scanning");
     window.setTimeout(() => setSlideState((st) => (st === "scanning" ? "result" : st)), SCAN_MS);
   };
-  const handleReset = () => { setSlideState("input"); setPickPack(false); };
+  const handleReset = () => { setSlideState("input"); setPickPack(false); setShowAllConnections(false); };
 
   // Track global cursor position for spotlight effects — no re-renders, pure CSS vars
   useEffect(() => {
@@ -275,6 +276,27 @@ const DiagnosticTool = () => {
         </div>
       </div>
 
+      {/* Also consider — directly under the main pick so it is never below the fold */}
+      <div style={{ flexShrink: 0 }}>
+    {rec.secondary.slice(0, 2).map((secKey, idx) => {
+      const sp = PRODUCTS[secKey];
+      return (
+        <div key={secKey} style={{ padding: "12px 28px", background: `rgba(${sp.rgb},0.07)`, borderTop: `1px solid rgba(${sp.rgb},0.18)`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: sp.hex, flexShrink: 0 }} />
+            <div>
+              <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: sp.hex, opacity: 0.7 }}>
+                {idx === 0 ? "Also Consider" : "Or Consider"}
+              </div>
+              <div style={{ fontFamily: BN, fontSize: "18px", fontWeight: 800, color: sp.hex, lineHeight: 1 }}>{sp.name}</div>
+            </div>
+          </div>
+          <img src={sp.image} alt={sp.name} style={{ width: "44px", height: "44px", objectFit: "contain", opacity: 0.9 }} />
+        </div>
+      );
+    })}
+      </div>
+
       {/* Weight / days / box size grid */}
       <div style={{ padding: "22px 28px 20px", borderBottom: `1px solid ${R.border}`, flexShrink: 0 }}>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", borderRadius: "6px", overflow: "hidden", border: `1px solid ${R.border}` }}>
@@ -308,7 +330,7 @@ const DiagnosticTool = () => {
       {/* Ingredient connections */}
       <div style={{ padding: "16px 28px 12px", borderBottom: `1px solid ${R.border}`, flexShrink: 0 }}>
         <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.20em", textTransform: "uppercase", color: R.textMid, marginBottom: "10px" }}>INGREDIENT CONNECTIONS</div>
-        {rec.matched.map((m) => {
+        {(showAllConnections ? rec.matched : rec.matched.slice(0, 3)).map((m) => {
           const mp = PRODUCTS[m.product];
           return (
             <div key={m.key} style={{ display: "flex", gap: "10px", padding: "7px 0", borderBottom: `1px solid ${R.border}` }}>
@@ -323,6 +345,16 @@ const DiagnosticTool = () => {
             </div>
           );
         })}
+        {rec.matched.length > 3 && (
+          <button
+            type="button"
+            onClick={() => setShowAllConnections((v) => !v)}
+            aria-expanded={showAllConnections}
+            style={{ marginTop: "8px", padding: 0, background: "none", border: "none", cursor: "pointer", fontSize: "11px", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", color: p.hex }}
+          >
+            {showAllConnections ? "Show less" : `+${rec.matched.length - 3} more`}
+          </button>
+        )}
       </div>
 
       {/* Expected onset */}
@@ -352,23 +384,6 @@ const DiagnosticTool = () => {
 
       {/* Also consider + CTA */}
       <div style={{ marginTop: "auto" }}>
-        {rec.secondary.slice(0, 2).map((secKey, idx) => {
-          const sp = PRODUCTS[secKey];
-          return (
-            <div key={secKey} style={{ padding: "12px 28px", background: `rgba(${sp.rgb},0.07)`, borderTop: `1px solid rgba(${sp.rgb},0.18)`, display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: sp.hex, flexShrink: 0 }} />
-                <div>
-                  <div style={{ fontSize: "9px", fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase", color: sp.hex, opacity: 0.7 }}>
-                    {idx === 0 ? "Also Consider" : "Or Consider"}
-                  </div>
-                  <div style={{ fontFamily: BN, fontSize: "18px", fontWeight: 800, color: sp.hex, lineHeight: 1 }}>{sp.name}</div>
-                </div>
-              </div>
-              <img src={sp.image} alt={sp.name} style={{ width: "44px", height: "44px", objectFit: "contain", opacity: 0.9 }} />
-            </div>
-          );
-        })}
         <p style={{ padding: "14px 28px", fontSize: "10px", color: R.textMid, lineHeight: 1.6, opacity: 0.5 }}>
           Always follow the product label and consult your vet, especially for puppies, seniors, or dogs on medication. This tool is not a substitute for veterinary guidance.
         </p>
@@ -765,10 +780,12 @@ const DiagnosticTool = () => {
             )}
           </AnimatePresence>
         ) : (
-          /* Desktop: absolute fill + slide in from right */
+          /* Desktop: in-flow while showing results so the grid row grows to fit (no hidden inner scroll); parked absolute while off-screen */
           <div style={{ position: "relative", overflow: "hidden", background: "#121a13" }}>
             <motion.div
-              style={{ position: "absolute", inset: 0, background: "#121a13", display: "flex", flexDirection: "column", overflowY: "auto" }}
+              style={slideState === "result"
+                ? { position: "relative", background: "#121a13", display: "flex", flexDirection: "column", minHeight: "100%" }
+                : { position: "absolute", inset: 0, background: "#121a13", display: "flex", flexDirection: "column", overflow: "hidden" }}
               initial={{ x: "100%" }}
               animate={{ x: slideState === "result" ? "0%" : "100%" }}
               transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
