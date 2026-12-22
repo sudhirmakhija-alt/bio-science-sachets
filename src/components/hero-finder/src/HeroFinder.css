@@ -1257,6 +1257,17 @@
   .hf-stage {
     padding: 20px 20px 24px;
   }
+  /* Phone order: headline, matched symptoms, dose, pack with Buy, then "When to expect results". */
+  .hf-area-intro { order: 1; }
+  .hf-area-ing { order: 2; }
+  .hf-area-dose { order: 3; }
+  .hf-area-pack { order: 4; }
+  .hf-area-buy { order: 5; }
+  .hf-area-onset { order: 6; }
+  /* The "N of your dog's symptoms point here" line lives on the symptom box ("3 of 6 matched") on phones. */
+  .hf-why {
+    display: none;
+  }
   .hf-area-intro {
     margin-top: 0;
   }
