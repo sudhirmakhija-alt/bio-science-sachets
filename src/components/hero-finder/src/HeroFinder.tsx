@@ -1,6 +1,6 @@
 import { MotionConfig, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import type { ProductKey } from "./data";
+import { rank, type ProductKey } from "./data";
 import Intake, { type Dog } from "./Intake";
 import Result, { type BuyProps } from "./Result";
 import { useFitZoom } from "./useFitZoom";
@@ -31,7 +31,9 @@ const DEFAULT_DOG: Dog = {
 };
 
 /** Slide between the two screens: fast, with a light sweep over the top. */
-const SLIDE = { duration: 0.58, ease: [0.76, 0, 0.24, 1] as const };
+const SLIDE = { duration: 0.85, ease: [0.76, 0, 0.24, 1] as const };
+/** The incoming screen trails the curtain slightly. */
+const ENTER_DELAY = 0.1;
 
 type Step = "intake" | "result";
 
@@ -55,7 +57,7 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packIm
     if (!desktop && rootRef.current) window.scrollTo({ top: rootRef.current.getBoundingClientRect().top + window.scrollY - NAVBAR_H });
     setView({ cur: next, prev: view.cur, dir: next === "result" ? 1 : -1, id: view.id + 1 });
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setView((v) => ({ ...v, prev: null })), SLIDE.duration * 1000 + 60);
+    timer.current = window.setTimeout(() => setView((v) => ({ ...v, prev: null })), (SLIDE.duration + ENTER_DELAY) * 1000 + 80);
   };
 
   const layers: Step[] = view.prev ? [view.prev, view.cur] : [view.cur];
@@ -71,11 +73,11 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packIm
             return (
               <motion.div
                 key={step}
-                className="hf-layer"
+                className={`hf-layer${step === "result" && view.dir > 0 && view.id > 0 ? " hf-reveal" : ""}`}
                 style={{ zoom }}
                 initial={view.prev && !isPrev ? { x: enterX } : false}
-                animate={{ x: isPrev ? exitX : "0%" }}
-                transition={SLIDE}
+                animate={isPrev ? { x: exitX, scale: 0.92, opacity: 0.3 } : { x: "0%", scale: 1, opacity: 1 }}
+                transition={isPrev ? SLIDE : { ...SLIDE, delay: view.prev ? ENTER_DELAY : 0 }}
                 aria-hidden={isPrev || undefined}
               >
                 {step === "intake" ? (
@@ -97,19 +99,21 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packIm
           })}
           {view.prev && (
             <>
+              {/* Curtain in the winning formula's colour leads the slide. */}
+              <motion.div
+                key={`ct-${view.id}`}
+                className="hf-curtain"
+                style={{ background: view.dir > 0 ? rank(dog.symptoms, dog.age)[0]?.product.bg ?? "#1c1a17" : "#1c1a17" }}
+                initial={{ x: view.dir > 0 ? "73%" : "-108%" }}
+                animate={{ x: view.dir > 0 ? "-108%" : "73%" }}
+                transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+              />
               <motion.div
                 key={`sh-${view.id}`}
                 className="hf-shimmer"
                 initial={{ x: view.dir > 0 ? "-110%" : "110%" }}
                 animate={{ x: view.dir > 0 ? "110%" : "-110%" }}
-                transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
-              />
-              <motion.div
-                key={`shb-${view.id}`}
-                className="hf-shimmer hf-shimmer-b"
-                initial={{ x: view.dir > 0 ? "-110%" : "110%" }}
-                animate={{ x: view.dir > 0 ? "110%" : "-110%" }}
-                transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
+                transition={{ duration: 0.9, delay: 0.2, ease: [0.4, 0, 0.2, 1] }}
               />
             </>
           )}
