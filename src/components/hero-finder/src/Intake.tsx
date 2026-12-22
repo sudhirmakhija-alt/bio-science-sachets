@@ -132,7 +132,12 @@ export default function Intake({
               );
             })}
           </div>
-          <div className="hf-packs">
+          {/* Phones: the row as a whole triggers the fly-in. Each pack starts off to the side, so it must not
+              wait to be "in view" itself, or the side packs never appear. */}
+          <motion.div
+            className="hf-packs"
+            {...(packsRise ? { initial: "away", whileInView: "home", viewport: { once: true, margin: "0px 0px -60px 0px" } } : {})}
+          >
             {PRODUCT_ORDER.map((k, i) => (
               <motion.div
                 key={k}
@@ -141,11 +146,14 @@ export default function Intake({
                 transition={spring}
                 {...(packsRise
                   ? {
-                      // Phones: the packs fly in (left from the left, middle from below, right from the right) and settle, without locking the page.
-                      initial: { opacity: 0, x: [-90, 0, 90][i], y: [40, 80, 40][i], rotate: [-12, 0, 12][i], scale: 0.85 },
-                      whileInView: { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 },
-                      viewport: { once: true, margin: "-60px" },
-                      transition: { type: "spring", stiffness: 140, damping: 16, delay: i * 0.08 },
+                      // Left pack from the left, middle from below, right from the right; all three settle in one row.
+                      variants: {
+                        away: { opacity: 0, x: [-90, 0, 90][i], y: [40, 80, 40][i], rotate: [-12, 0, 12][i], scale: 0.85 },
+                        home: {
+                          opacity: 1, x: 0, y: 0, rotate: 0, scale: 1,
+                          transition: { type: "spring", stiffness: 140, damping: 16, delay: i * 0.08 },
+                        },
+                      },
                     }
                   : {})}
               >
@@ -155,7 +163,7 @@ export default function Intake({
                 <div>{PRODUCTS[k].name}</div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </section>
       </div>
 

@@ -1168,13 +1168,21 @@
     display: flex;
     flex-direction: column;
     padding: 24px 20px 28px;
+    overflow-x: clip; /* packs flying in from the sides never make the page scroll sideways */
   }
   .hf-intake-right {
     display: contents;
   }
   .hf-packs {
     order: -1;
+    width: 100%;
+    justify-content: space-around;
     margin: 0 0 24px;
+  }
+  .hf-pack-mini {
+    width: auto;
+    flex: 1 1 0;
+    min-width: 0;
   }
   .hf-pack-mini {
     font-size: 13px;
