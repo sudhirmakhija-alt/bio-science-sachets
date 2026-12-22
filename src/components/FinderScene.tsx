@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
+import { animate, useReducedMotion } from "framer-motion";
 import FindYourFormula from "@/components/FindYourFormula";
 import { useMediaQuery } from "@/components/hero-finder/src/useMediaQuery";
 import type { ProductKey } from "@/components/hero-finder/src";
@@ -22,8 +22,8 @@ const P_LANDED = 0.48;
 const SWAP_FROM = 0.5, SWAP_LEN = 0.1;
 /** The finder fades in only after the packs have landed. */
 const FINDER_FROM = 0.5, FINDER_LEN = 0.12;
-/** The heading rises gently into place, no spring. */
-const HEAD_FROM_P = 0.54, HEAD_LEN = 0.14, HEAD_RISE = 16;
+/** The heading waits at this scale until the page locks on the finder, then grows to full size. */
+const HEAD_FROM = 0.5;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -57,6 +57,8 @@ const PinnedScene = () => {
   const finderRef = useRef<HTMLDivElement>(null);
   const packRefs = useRef<(HTMLImageElement | null)[]>([]);
   const targets = useRef<Target[]>([]);
+  const lockedRef = useRef(false);
+  const headAnim = useRef<{ stop: () => void } | null>(null);
 
   /** Progress through the pinned runway. Negative while the scene is still scrolling in (packs enter then). */
   const computeP = useCallback(() => {
@@ -115,12 +117,30 @@ const PinnedScene = () => {
     finderRef.current?.querySelectorAll<HTMLElement>(".hf-pack-mini .hf-tub").forEach((n) => {
       n.style.opacity = String(swap);
     });
-    // Heading: full size, fades and rises a little into place.
+    // Heading: half size until the page locks on the finder (after the packs have settled),
+    // then it grows to full size, as before. Scrolling back up shrinks it again, ready to replay.
     const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
     if (h) {
-      const g = easeOut(clamp((p - HEAD_FROM_P) / HEAD_LEN));
-      h.style.opacity = String(g);
-      h.style.transform = g >= 1 ? "none" : `translate3d(0, ${(1 - g) * HEAD_RISE}px, 0)`;
+      h.style.transformOrigin = "0 50%";
+      const isLocked = p >= P_LOCK - 0.005;
+      if (isLocked !== lockedRef.current) {
+        lockedRef.current = isLocked;
+        headAnim.current?.stop();
+        if (isLocked) {
+          headAnim.current = animate(0, 1, {
+            type: "spring", stiffness: 190, damping: 9, mass: 0.9,
+            onUpdate: (v) => (h.style.transform = `scale(${lerp(HEAD_FROM, 1, v)})`),
+            onComplete: () => (h.style.transform = "none"),
+          });
+        } else {
+          headAnim.current = animate(1, 0, {
+            duration: 0.3, ease: "easeOut",
+            onUpdate: (v) => (h.style.transform = `scale(${lerp(HEAD_FROM, 1, v)})`),
+          });
+        }
+      } else if (!isLocked && !headAnim.current) {
+        h.style.transform = `scale(${HEAD_FROM})`;
+      }
     }
   };
 
