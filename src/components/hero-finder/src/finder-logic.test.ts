@@ -37,3 +37,11 @@ describe("intro line and pills use the same counts", () => {
     expect(whyLines(r[0], 0, "Cat", 5)[0]).toBe("Three of Cat's five symptoms point here:");
   });
 });
+
+import { packsPerMonthParts } from "./data";
+describe("pack parts", () => {
+  it("splits counts", () => {
+    expect(packsPerMonthParts(3)).toEqual([{ count: "one", size: "60-sachet" }, { count: "one", size: "30-sachet" }]);
+    expect(packsPerMonthParts(4)).toEqual([{ count: "two", size: "60-sachet" }]);
+  });
+});

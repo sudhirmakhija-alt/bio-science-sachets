@@ -192,7 +192,19 @@ export function doseFor(weightKg: number, product: ProductKey): DoseBand {
   return table.find((b) => weightKg <= b.upToKg) ?? table[table.length - 1];
 }
 
+const WORDS_PACK = ["zero", "one", "two", "three", "four", "five"];
+
 /** Which packs cover a 30 day month, e.g. "one 60-sachet pack" (60s first, then a 30 for any rest). */
+export function packsPerMonthParts(sachetsPerDay: number): { count: string; size: string }[] {
+  const need = sachetsPerDay * 30;
+  let sixties = Math.floor(need / 60);
+  let thirties = Math.ceil((need - sixties * 60) / 30);
+  if (thirties === 2) { sixties += 1; thirties = 0; }
+  const out: { count: string; size: string }[] = [];
+  if (sixties) out.push({ count: WORDS_PACK[sixties] ?? String(sixties), size: "60-sachet" });
+  if (thirties) out.push({ count: WORDS_PACK[thirties] ?? String(thirties), size: "30-sachet" });
+  return out;
+}
 export function packsPerMonth(sachetsPerDay: number): string {
   const need = sachetsPerDay * 30;
   let sixties = Math.floor(need / 60);
@@ -205,7 +217,6 @@ export function packsPerMonth(sachetsPerDay: number): string {
   const plural = parts.length === 1 && (sixties > 1 || thirties > 1);
   return `${parts.join(" and ")} pack${plural ? "s" : ""}`;
 }
-const WORDS_PACK = ["zero", "one", "two", "three", "four", "five"];
 
 /** Sachets needed for a 30 day month. */
 export function sachetsPerMonth(sachetsPerDay: number): number {
