@@ -1114,6 +1114,17 @@
   );
   mix-blend-mode: soft-light;
 }
+/* Formula switch on desktop: the same sweep, kept inside the coloured stage so the black band stays put. */
+.hf-stage {
+  position: relative;
+}
+.hf-sweep-clip {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  overflow: hidden;
+  pointer-events: none;
+}
 .hf-curtain {
   position: absolute;
   top: -2%;

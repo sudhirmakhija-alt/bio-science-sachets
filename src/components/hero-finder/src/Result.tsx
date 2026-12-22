@@ -17,6 +17,8 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
   const total = dog.symptoms.length;
   const ranked = useMemo(() => rank(dog.symptoms, dog.age), [dog.symptoms, dog.age]);
   const [active, setActive] = useState(0);
+  /** Desktop: switching formulas replays the colour sweep from the symptoms-to-result change, in the new formula's colour. */
+  const [sweep, setSweep] = useState<{ id: number; dir: number; bg: string } | null>(null);
   const mobile = useMediaQuery("(max-width: 959px)");
   const r = ranked[Math.min(active, ranked.length - 1)];
   const p = r.product;
@@ -41,7 +43,10 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
             type="button"
             className={`hf-tab${on ? " is-on" : ""}`}
             aria-pressed={on}
-            onClick={() => setActive(i)}
+            onClick={() => {
+              if (i !== active && !mobile) setSweep((s) => ({ id: (s?.id ?? 0) + 1, dir: i > active ? 1 : -1, bg: x.product.bg }));
+              setActive(i);
+            }}
             whileTap={{ scale: 0.97 }}
           >
             {on && <motion.span layoutId="hf-tab-pill" className="hf-tab-bg" style={{ background: x.product.bg }} transition={spring} />}
@@ -78,6 +83,18 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
   return (
     <div className="hf-result">
       <motion.div className="hf-stage" animate={{ backgroundColor: p.bg }} initial={false} transition={{ duration: 0.5, ease }}>
+        {sweep && (
+          <div className="hf-sweep-clip" aria-hidden="true">
+            <motion.div
+              key={sweep.id}
+              className="hf-curtain"
+              style={{ background: sweep.bg }}
+              initial={{ x: sweep.dir > 0 ? "73%" : "-108%" }}
+              animate={{ x: sweep.dir > 0 ? "-108%" : "73%" }}
+              transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1] }}
+            />
+          </div>
+        )}
         <div className="hf-stage-in">
 
           <div className="hf-area-intro">
