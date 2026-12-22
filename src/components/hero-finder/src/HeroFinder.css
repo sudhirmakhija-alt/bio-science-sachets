@@ -1283,11 +1283,12 @@
     margin-top: 0;
   }
   .hf-lead {
+    margin-top: 10px;
     font-size: 18px;
     line-height: 22px;
   }
   .hf-h-res {
-    margin-top: 4px !important;
+    margin-top: 6px !important;
     font-size: 40px;
     line-height: 40px;
   }
@@ -1306,7 +1307,7 @@
     margin-top: 16px;
   }
   .hf-dose {
-    margin-top: 20px;
+    margin-top: 24px;
     padding: 16px 20px 18px;
   }
   .hf-dose-line {
@@ -1327,7 +1328,7 @@
   }
   .hf-ing-card {
     align-self: start; /* hugs its lines; nothing stretches it */
-    margin-top: 12px;
+    margin-top: 28px;
     padding: 16px 20px;
   }
   .hf-cover {
