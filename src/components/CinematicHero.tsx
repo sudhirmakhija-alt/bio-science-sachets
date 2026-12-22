@@ -118,7 +118,7 @@ const CinematicHero = () => {
           <AnimatePresence mode="wait">
             <motion.span
               key={active}
-              className="block text-[2.2rem] md:text-[3.5rem] lg:text-[4.2rem] font-black tracking-[-0.03em] leading-[1]"
+              className="block font-display text-[2.2rem] md:text-[3.5rem] lg:text-[4.2rem] font-black tracking-normal leading-[1]"
               style={{ color: currentColor }}
               initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
               animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
@@ -132,42 +132,15 @@ const CinematicHero = () => {
 
         {/* Constant headline — color wipes letter by letter */}
         <motion.h1
-          className="relative text-[1.8rem] md:text-[3rem] lg:text-[3.6rem] font-black tracking-[-0.03em] leading-[1.1] mb-8"
+          className="relative text-[1.8rem] md:text-[3rem] lg:text-[3.6rem] font-black tracking-[-0.03em] leading-[1.1] mb-8 text-foreground"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         >
-          {"Dosed for the Dog.".split("").map((char, i) => (
-            <motion.span
-              key={`a-${i}`}
-              className="inline-block"
-              style={{ color: char === " " ? undefined : currentColor }}
-              animate={{ color: currentColor }}
-              transition={{
-                duration: 0.3,
-                delay: i * 0.03,
-                ease: "easeOut",
-              }}
-            >
-              {char === " " ? " " : char}
-            </motion.span>
-          ))}
+          {/* Black, per Mak (22 Dec 2026). Only the cycling word above changes colour. */}
+          Dosed for the Dog.
           <br />
-          {"Not the Owner.".split("").map((char, i) => (
-            <motion.span
-              key={`b-${i}`}
-              className="inline-block"
-              style={{ color: char === " " ? undefined : currentColor }}
-              animate={{ color: currentColor }}
-              transition={{
-                duration: 0.3,
-                delay: (i + 19) * 0.03,
-                ease: "easeOut",
-              }}
-            >
-              {char === " " ? " " : char}
-            </motion.span>
-          ))}
+          Not the Owner.
         </motion.h1>
 
         {/* Progress bar */}
