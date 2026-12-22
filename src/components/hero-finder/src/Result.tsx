@@ -135,13 +135,18 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
                   <span className="hf-dose-row">Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single{"\u00a0daily\u00a0meal."}</span>
                   <span className="hf-dose-row">
                     That's{" "}
-                    {packsPerMonthParts(dose.sachetsPerDay).map((pk, i) => (
+                    {packsPerMonthParts(dose.sachetsPerDay).map((pk, i, all) => (
                       <span key={pk.size}>
-                        {i > 0 && " and "}
-                        <b>{pk.count}</b> {pk.size}
+                        {i > 0 && (
+                          <>
+                            <br />
+                            and{" "}
+                          </>
+                        )}
+                        <b>{pk.count}</b> {pk.size} {all.length === 1 && pk.count !== "one" ? "packs" : "pack"}
+                        {i === all.length - 1 && "\u00a0a\u00a0month."}
                       </span>
-                    ))}{" "}
-                    {(() => { const pp = packsPerMonthParts(dose.sachetsPerDay); return pp.length === 1 && pp[0].count !== "one" ? "packs" : "pack"; })()}{"\u00a0a\u00a0month."}
+                    ))}
                   </span>
                 </>
               ) : (
