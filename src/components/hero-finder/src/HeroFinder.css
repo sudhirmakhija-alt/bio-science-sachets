@@ -467,8 +467,8 @@
 .hf-h-res {
   margin-top: 6px !important;
   font-weight: 900;
-  font-size: 60px;
-  line-height: 55px;
+  font-size: 68px;
+  line-height: 62px;
 }
 .hf-why {
   margin-top: 20px !important;
@@ -515,7 +515,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 10px;
+  margin-top: 8px;
   font-weight: 900;
   font-size: 28px;
   line-height: 32px;
@@ -524,7 +524,7 @@
   font-size: 22px;
 }
 .hf-dose-small {
-  margin-top: 10px !important;
+  margin-top: 8px !important;
   font-size: 17px;
   line-height: 24px;
   font-weight: 500;
@@ -534,7 +534,7 @@
   display: block;
 }
 .hf-dose-row + .hf-dose-row {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 .hf-cost {
   margin-top: 10px !important;
@@ -858,8 +858,8 @@
   }
   .hf-h-res {
     margin-top: 8px !important;
-    font-size: 64px;
-    line-height: 60px;
+    font-size: 72px;
+    line-height: 68px;
   }
   .hf-why {
     margin-top: 24px !important;
@@ -876,7 +876,7 @@
     align-self: end;
     min-height: 200px;
     margin-top: 32px;
-    padding: 16px 32px;
+    padding: 12px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -941,6 +941,21 @@
     margin-top: 6px;
     font-size: 16px;
     line-height: 24px;
+  }
+  /* Four symptom lines fit in the space of three, so the stage never grows (fixed-size rule). */
+  .hf-ings-dense {
+    margin-top: 14px;
+  }
+  .hf-ings-dense .hf-ing {
+    padding: 7px 0;
+  }
+  .hf-ings-dense .hf-ing h3 {
+    font-size: 18px;
+  }
+  .hf-ings-dense .hf-ing span {
+    margin-top: 2px;
+    font-size: 15px;
+    line-height: 20px;
   }
   .hf-area-onset {
     grid-area: onset;

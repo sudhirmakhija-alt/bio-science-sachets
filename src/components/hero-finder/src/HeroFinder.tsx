@@ -1,6 +1,6 @@
 import { MotionConfig, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { doseFor, rank, type ProductKey } from "./data";
+import { rank, type ProductKey } from "./data";
 import Intake, { type Dog } from "./Intake";
 import Result, { type BuyProps } from "./Result";
 import { useFitZoom } from "./useFitZoom";
@@ -10,11 +10,12 @@ import "./HeroFinder.css";
 /** Natural desktop heights (px) of each step; used to fit the step to the window. */
 /** Site navbar (h-16) the section is scrolled to sit flush below it. */
 const NAVBAR_H = 64;
-const NATURAL_H = { intake: 892, result: 892 };
-/** The result screen is laid out for up to 3 symptom lines; each extra line adds about this much height. */
-const RESULT_LINE_H = 76;
-/** Extra height of the dose box when its pack line wraps. */
-const DOSE_WRAP_H = 48;
+/**
+ * One fixed stage height for the finder and every result panel. Mak's rule (22 Dec 2026): once the
+ * packs settle, the screen size never changes, whatever the product or symptom count. Long content
+ * is made more compact instead (see .hf-ings-dense), never scaled per panel.
+ */
+export const STAGE_H = 892;
 
 export interface HeroFinderProps extends BuyProps {
   /** Starting values for the form. */
@@ -48,13 +49,7 @@ type Step = "intake" | "result";
 export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packImages, hidePacks }: HeroFinderProps) {
   const [dog, setDog] = useState<Dog>({ ...DEFAULT_DOG, ...defaultDog });
   const desktop = useMediaQuery("(min-width: 960px)");
-  const zoom = useFitZoom(NATURAL_H.intake, desktop, 0.5, NAVBAR_H);
-  // Scale the result by its real height, so the bottom band stays on screen however many symptom lines a card lists.
-  const ranked = rank(dog.symptoms, dog.age);
-  const maxLines = Math.max(3, ...ranked.map((r) => r.matched.length));
-  // At 3 sachets a day the dose box's pack line wraps to two lines and the box grows.
-  const doseWraps = ranked.some((r) => doseFor(dog.weight, r.product.key).sachetsPerDay === 3);
-  const resultZoom = useFitZoom(NATURAL_H.result + (maxLines - 3) * RESULT_LINE_H + (doseWraps ? DOSE_WRAP_H : 0), desktop, 0.5, NAVBAR_H);
+  const zoom = useFitZoom(STAGE_H, desktop, 0.5, NAVBAR_H);
   const rootRef = useRef<HTMLElement>(null);
 
   // Both screens stay mounted while they slide past each other, so shared-layout pills never get stuck exiting.
@@ -84,7 +79,7 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packIm
               <motion.div
                 key={step}
                 className={`hf-layer${step === "result" && view.dir > 0 && view.id > 0 ? " hf-reveal" : ""}`}
-                style={{ zoom: step === "result" ? resultZoom : zoom }}
+                style={{ zoom }}
                 initial={view.prev && !isPrev ? { x: enterX } : false}
                 animate={isPrev ? { x: exitX, scale: 0.92, opacity: 0.3 } : { x: "0%", scale: 1, opacity: 1 }}
                 transition={isPrev ? SLIDE : { ...SLIDE, delay: view.prev ? ENTER_DELAY : 0 }}

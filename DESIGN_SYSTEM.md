@@ -144,6 +144,11 @@ body 22 / caption 15 / kicker 13, on a 1920×1080 canvas with a 120px margin and
   each carrying a border. 3-up product grids use `gap-6`.
 - Alternate grounds band by band: ivory → subtle → ivory → **one dark section** → ivory.
   Exactly one `--foreground` section per page. It is the emphasis device; two of them and neither lands.
+- **Finder: the screen size never changes (Mak, 22 Dec 2026).** From the moment the packs settle into the
+  finder, the stage keeps one fixed size and scale through the intake and every result panel (Joint, Gut,
+  Vital, any number of symptoms). Nothing scales per panel or per symptom count. When a card has more to
+  show, make that card more compact (tighter list spacing); never grow or shrink the stage. The black band
+  at the bottom must stay fully on screen. Guarded by a test in `hero-finder/src/finder-logic.test.ts`.
 
 ---
 

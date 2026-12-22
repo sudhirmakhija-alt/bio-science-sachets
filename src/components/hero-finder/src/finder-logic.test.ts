@@ -55,3 +55,28 @@ describe("cost per day uses the packs we tell them to buy", () => {
     expect(costPerDay(4, "joint")).toBe(213); // 2 x 3199
   });
 });
+
+import { readFileSync } from "node:fs";
+import { STAGE_H } from "./HeroFinder";
+import { PRODUCT_ORDER } from "./data";
+
+describe("fixed stage size (Mak's rule, 22 Dec 2026)", () => {
+  const src = readFileSync(`${process.cwd()}/src/components/hero-finder/src/HeroFinder.tsx`, "utf8");
+  it("scales the finder and every result panel by one fixed height", () => {
+    expect(STAGE_H).toBe(892);
+    expect(src.match(/useFitZoom\(/g)).toHaveLength(1);
+    expect(src).toContain("useFitZoom(STAGE_H,");
+    expect(src).toContain("style={{ zoom }}");
+  });
+  it("never ties the scale to the product or symptom count", () => {
+    expect(src).not.toMatch(/matched\.length|resultZoom|maxLines/);
+    expect(PRODUCT_ORDER.length).toBe(3);
+  });
+  it("gives the longest card (4 symptom lines) the compact list instead of a bigger stage", () => {
+    const all = SYMPTOMS.map((s) => s.label);
+    const longest = Math.max(...rank(all, "Adult").map((x) => x.matched.length));
+    expect(longest).toBeLessThanOrEqual(4);
+    const res = readFileSync(`${process.cwd()}/src/components/hero-finder/src/Result.tsx`, "utf8");
+    expect(res).toContain('r.matched.length > 3 ? " hf-ings-dense"');
+  });
+});

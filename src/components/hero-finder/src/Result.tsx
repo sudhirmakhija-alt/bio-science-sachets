@@ -179,7 +179,7 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
                 Edit symptoms
               </motion.button>
             </div>
-            <div className="hf-ings">
+            <div className={`hf-ings${r.matched.length > 3 ? " hf-ings-dense" : ""}`}>
               {(r.matched.length
                 ? r.matched.map((sym) => ({ name: SYMPTOM_LINES[sym] ?? sym, sub: sym }))
                 : p.ingredients
