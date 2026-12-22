@@ -580,7 +580,6 @@
   font-weight: 900;
   font-size: 20px;
   line-height: 1.12;
-  -webkit-text-stroke: 0.4px currentColor;
 }
 .hf-ing span {
   display: block;
