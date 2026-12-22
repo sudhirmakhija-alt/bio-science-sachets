@@ -37,9 +37,8 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     tint: "#DCEBF5",
     pack: jointPack,
     ingredients: [
-      { name: "Boswellia + Native Type II Collagen", sub: "Stiff joints · Joint mobility" },
-      { name: "Omega-3 fatty acids", sub: "Dull coat · Skin and Coat health" },
-      { name: "DHA + B vitamins", sub: "Low alertness · Brain function" },
+      { name: "Boswellia + Native Type II Collagen", sub: "Joint mobility" },
+      { name: "Omega-3 (EPA + DHA) from fish oil", sub: "Skin and coat" },
     ],
   },
   gut: {
@@ -51,8 +50,8 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     tint: "#DDEFE1",
     pack: gutPack,
     ingredients: [
-      { name: "Prebiotics + probiotics", sub: "Loose stools · stool consistency" },
-      { name: "Gut lining support", sub: "Sensitive stomach · digestive comfort" },
+      { name: "Psyllium husk + inulin", sub: "Stool consistency" },
+      { name: "L-glutamine + ginger", sub: "Digestive comfort" },
     ],
   },
   vital: {
@@ -63,7 +62,10 @@ export const PRODUCTS: Record<ProductKey, Product> = {
     bg: "#F0A8B8",
     tint: "#F6DDE2",
     pack: vitalPack,
-    ingredients: [{ name: "Organ peptides", sub: "Poor appetite · appetite and digestion" }],
+    ingredients: [
+      { name: "Chicken liver + CoQ10", sub: "Energy" },
+      { name: "Curcumin + zinc", sub: "Immunity" },
+    ],
   },
 };
 
@@ -89,6 +91,24 @@ const SYMPTOM_SCORES: { label: string; scores: Scores }[] = [
   { label: "Poor appetite", scores: { vital: 3 } },
   { label: "Gas and bloating", scores: { gut: 3 } },
 ];
+
+/**
+ * Each picked symptom belongs to one formula only (its accent, the highest score), so the
+ * result never counts a symptom twice. The line names the ingredient in that formula
+ * (formula v8.5) that covers it.
+ */
+export const SYMPTOM_LINES: Record<string, string> = {
+  "Stiff joints": "Boswellia + Native Type II Collagen",
+  "Dull coat": "Omega-3 (EPA + DHA) from fish oil",
+  "Low alertness": "DHA from fish oil",
+  "Itchy skin": "Omega-3 (EPA + DHA) from fish oil",
+  "Low energy": "Chicken liver, CoQ10 + taurine",
+  "Weak immunity": "Curcumin (BCM-95) + zinc",
+  "Poor appetite": "Chicken liver",
+  "Loose stools": "Psyllium husk + inulin",
+  "Sensitive stomach": "L-glutamine + ginger",
+  "Gas and bloating": "Postbiotic yeast + ginger",
+};
 
 export const SYMPTOMS: { label: string; accent: Accent; scores: Scores }[] = SYMPTOM_SCORES.map((s) => ({
   ...s,
@@ -205,7 +225,8 @@ export function rank(selected: string[], age: AgeGroup): Ranked[] {
   const chosen = SYMPTOMS.filter((s) => selected.includes(s.label));
   const ranked = PRODUCT_ORDER.map((key, i) => {
     let score = chosen.reduce((n, s) => n + (s.scores[key] ?? 0), 0);
-    const matched = chosen.filter((s) => (s.scores[key] ?? 0) > 0).map((s) => s.label);
+    // A symptom is matched only by the formula it belongs to (its accent), so counts add up.
+    const matched = chosen.filter((s) => s.accent === key).map((s) => s.label);
     if (age === "Senior" && key === "joint") score += 2;
     if (age === "Senior" && key === "vital") score += 1;
     if (age === "Puppy" && key === "vital") score += 1;

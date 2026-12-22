@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { BADGES, DISCLAIMER, LEADS, cap, costPerDay, doseFor, onsetFor, rank, sachetsPerMonth, whyLines, word, type ProductKey } from "./data";
+import { BADGES, DISCLAIMER, LEADS, cap, costPerDay, doseFor, onsetFor, rank, SYMPTOM_LINES, sachetsPerMonth, whyLines, word, type ProductKey } from "./data";
 import type { Dog } from "./Intake";
 import { useMediaQuery } from "./useMediaQuery";
 
@@ -161,9 +161,12 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
               </motion.button>
             </div>
             <div className="hf-ings">
-              {p.ingredients.map((ing, i) => (
+              {(r.matched.length
+                ? r.matched.map((sym) => ({ name: SYMPTOM_LINES[sym] ?? sym, sub: sym }))
+                : p.ingredients
+              ).map((ing, i) => (
                 <motion.div
-                  key={p.key + ing.name}
+                  key={p.key + ing.sub + ing.name}
                   className="hf-ing"
                   initial={{ opacity: 0, y: 12 }}
                   animate={{ opacity: 1, y: 0 }}
