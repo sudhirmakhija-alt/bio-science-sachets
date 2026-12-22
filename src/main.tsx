@@ -23,6 +23,12 @@ import "./index.css";
 // A refresh always starts at the top of the page (unless the link points to a section), so the
 // pack and finder scroll sequence plays from the beginning. The browser must not restore the old position.
 if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+// A refresh drops any #section left in the address bar (e.g. #buy from an older menu click),
+// because the home page scrolls to that section on load. Links from other pages keep their #section.
+const navEntry = performance.getEntriesByType?.("navigation")[0] as PerformanceNavigationTiming | undefined;
+if (navEntry?.type === "reload" && window.location.hash) {
+  window.history.replaceState(null, "", window.location.pathname + window.location.search);
+}
 if (!window.location.hash) window.scrollTo(0, 0);
 
 createRoot(document.getElementById("root")!).render(<App />);

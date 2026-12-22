@@ -11,7 +11,7 @@ const Footer = () => {
     if (location.pathname === "/") {
       const el = document.getElementById(hash);
       if (el) el.scrollIntoView({ behavior: "smooth" });
-      window.history.replaceState(null, "", `/#${hash}`);
+      // No #hash in the address bar, so a refresh goes back to the top of the page.
     } else {
       navigate(`/#${hash}`);
     }
