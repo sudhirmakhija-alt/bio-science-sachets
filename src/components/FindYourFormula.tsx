@@ -28,7 +28,7 @@ const FindYourFormula = () => {
   };
 
   return (
-    <section id="find-your-formula" style={{ scrollMarginTop: "72px" }}>
+    <section id="find-your-formula" style={{ scrollMarginTop: "64px" }}>
       <HeroFinder
         defaultDog={{ name: "", age: "Adult", symptoms: [] }}
         onFind={(dog) => {

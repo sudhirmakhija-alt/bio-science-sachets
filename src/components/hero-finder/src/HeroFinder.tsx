@@ -8,8 +8,8 @@ import { useMediaQuery } from "./useMediaQuery";
 import "./HeroFinder.css";
 
 /** Natural desktop heights (px) of each step; used to fit the step to the window. */
-/** Site navbar (h-16) plus a little air: the section is scrolled to sit right below it. */
-const NAVBAR_H = 72;
+/** Site navbar (h-16) the section is scrolled to sit flush below it. */
+const NAVBAR_H = 64;
 const NATURAL_H = { intake: 892, result: 892 };
 
 export interface HeroFinderProps extends BuyProps {

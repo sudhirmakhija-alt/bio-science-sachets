@@ -12,7 +12,7 @@ export function useFitZoom(naturalHeight: number, enabled: boolean, min = 0.5, o
       setZoom(1);
       return;
     }
-    const fit = () => setZoom(Math.min(1, Math.max(min, Math.floor(((window.innerHeight - offset) / naturalHeight) * 100) / 100)));
+    const fit = () => setZoom(Math.min(1, Math.max(min, Math.floor(((window.innerHeight - offset) / naturalHeight) * 1000) / 1000)));
     fit();
     window.addEventListener("resize", fit);
     return () => window.removeEventListener("resize", fit);
