@@ -15,7 +15,7 @@ const NAVBAR_H = 64;
  * packs settle, the screen size never changes, whatever the product or symptom count. Long content
  * is made more compact instead (see .hf-ings-dense), never scaled per panel.
  */
-export const STAGE_H = 892;
+export const STAGE_H = 960; // tallest result (two-pack dose line, senior, 4 symptoms, 3 formulas) plus a margin; keep in step with HeroFinder.css
 
 export interface HeroFinderProps extends BuyProps {
   /** Starting values for the form. */

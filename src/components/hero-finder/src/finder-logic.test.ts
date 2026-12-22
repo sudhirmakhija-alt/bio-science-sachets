@@ -63,7 +63,11 @@ import { PRODUCT_ORDER } from "./data";
 describe("fixed stage size (Mak's rule, 22 Dec 2026)", () => {
   const src = readFileSync(`${process.cwd()}/src/components/hero-finder/src/HeroFinder.tsx`, "utf8");
   it("scales the finder and every result panel by one fixed height", () => {
-    expect(STAGE_H).toBe(892);
+    expect(STAGE_H).toBe(960);
+    const css = readFileSync(`${process.cwd()}/src/components/hero-finder/src/HeroFinder.css`, "utf8");
+    // Intake and result panels use the same fixed height as the zoom.
+    expect(css).toContain("min-height: 960px; /* = STAGE_H");
+    expect(css).toContain("height: 960px; /* fixed, = STAGE_H");
     expect(src.match(/useFitZoom\(/g)).toHaveLength(1);
     expect(src).toContain("useFitZoom(STAGE_H,");
     expect(src).toContain("style={{ zoom }}");
