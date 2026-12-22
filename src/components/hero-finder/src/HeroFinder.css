@@ -1016,3 +1016,42 @@
     transition: none !important;
   }
 }
+
+/* ---------- scene integration ---------- */
+/* While the site's scroll scene is still flying the packs in, the real ones stay invisible. */
+.hf-hide-packs .hf-pack-mini .hf-tub {
+  opacity: 0;
+}
+.hf-pack-mini .hf-tub img {
+  object-fit: contain;
+}
+/* Intake and result sit in one grid cell and slide past each other. */
+.hf-slider {
+  position: relative;
+  display: grid;
+  overflow: clip;
+}
+.hf-layer {
+  grid-area: 1 / 1;
+  min-width: 0;
+  will-change: transform;
+}
+.hf-shimmer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  background: linear-gradient(
+    100deg,
+    rgba(255, 255, 255, 0) 30%,
+    rgba(255, 255, 255, 0.35) 44%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.35) 56%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  mix-blend-mode: soft-light;
+}
+.hf-shimmer-b {
+  mix-blend-mode: normal;
+  opacity: 0.45;
+}

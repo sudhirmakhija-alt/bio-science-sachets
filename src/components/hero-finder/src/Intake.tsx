@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { AGES, NEUTRAL, PRODUCTS, PRODUCT_ORDER, SYMPTOMS, WEIGHT_MAX, WEIGHT_MIN, WEIGHT_STEPS, type AgeGroup } from "./data";
+import { AGES, NEUTRAL, PRODUCTS, PRODUCT_ORDER, SYMPTOMS, WEIGHT_MAX, WEIGHT_MIN, WEIGHT_STEPS, type AgeGroup, type ProductKey } from "./data";
 
 export interface Dog {
   name: string;
@@ -10,7 +10,21 @@ export interface Dog {
 
 const spring = { type: "spring", stiffness: 500, damping: 32 } as const;
 
-export default function Intake({ dog, setDog, onFind }: { dog: Dog; setDog: (d: Dog) => void; onFind: () => void }) {
+export default function Intake({
+  dog,
+  setDog,
+  onFind,
+  packImages,
+  packsRise,
+}: {
+  dog: Dog;
+  setDog: (d: Dog) => void;
+  onFind: () => void;
+  /** Override the pack images (the site passes its showcase packs). */
+  packImages?: Partial<Record<ProductKey, string>>;
+  /** Phones: packs fade up into place as they scroll into view. */
+  packsRise?: boolean;
+}) {
   const dogName = dog.name.trim() || "your dog";
   const toggle = (label: string) =>
     setDog({ ...dog, symptoms: dog.symptoms.includes(label) ? dog.symptoms.filter((x) => x !== label) : [...dog.symptoms, label] });
@@ -120,9 +134,15 @@ export default function Intake({ dog, setDog, onFind }: { dog: Dog; setDog: (d: 
           </div>
           <div className="hf-packs">
             {PRODUCT_ORDER.map((k) => (
-              <motion.div key={k} className="hf-pack-mini" whileHover={{ y: -6 }} transition={spring}>
+              <motion.div
+                key={k}
+                className="hf-pack-mini"
+                whileHover={{ y: -6 }}
+                transition={spring}
+                {...(packsRise ? { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" } } : {})}
+              >
                 <div className="hf-tub">
-                  <img src={PRODUCTS[k].pack} alt="" />
+                  <img src={packImages?.[k] ?? PRODUCTS[k].pack} alt="" />
                 </div>
                 <div>{PRODUCTS[k].name}</div>
               </motion.div>

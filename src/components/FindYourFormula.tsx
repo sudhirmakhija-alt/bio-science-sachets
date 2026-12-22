@@ -12,7 +12,14 @@ const HANDLES: Record<ProductKey, ProductHandle> = {
 };
 
 /** "Find my formula" section: redesigned UI (hero-finder) wired to the site cart. */
-const FindYourFormula = () => {
+interface Props {
+  /** Id for the section anchor; the desktop scene puts the anchor on its own marker instead. */
+  anchorId?: string | null;
+  packImages?: Partial<Record<ProductKey, string>>;
+  hidePacks?: boolean;
+}
+
+const FindYourFormula = ({ anchorId = "find-your-formula", packImages, hidePacks }: Props) => {
   const { add } = useCart();
   const dogRef = useRef<Dog | null>(null);
 
@@ -28,13 +35,15 @@ const FindYourFormula = () => {
   };
 
   return (
-    <section id="find-your-formula" style={{ scrollMarginTop: "64px" }}>
+    <section id={anchorId ?? undefined} style={{ scrollMarginTop: "64px" }}>
       <HeroFinder
         defaultDog={{ name: "", age: "Adult", symptoms: [] }}
         onFind={(dog) => {
           dogRef.current = dog;
         }}
         onBuy={onBuy}
+        packImages={packImages}
+        hidePacks={hidePacks}
       />
     </section>
   );

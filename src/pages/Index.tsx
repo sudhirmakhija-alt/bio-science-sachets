@@ -5,12 +5,11 @@ import MolecularNetwork from "@/components/MolecularNetwork";
 import ScrollGradientOverlay from "@/components/ScrollGradientOverlay";
 import Navbar from "@/components/Navbar";
 import CinematicHero from "@/components/CinematicHero";
-import ProductShowcase from "@/components/ProductShowcase";
 import CredentialsMarquee from "@/components/CredentialsMarquee";
 import ProblemSection from "@/components/ProblemSection";
 import ProofSnapshot from "@/components/ProofSnapshot";
 import ProductCatalog from "@/components/ProductCatalog";
-import FindYourFormula from "@/components/FindYourFormula";
+import FinderScene from "@/components/FinderScene";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
@@ -57,12 +56,11 @@ const Index = () => {
       <Navbar />
       <CinematicHero />
       <main id="hero-content" className="relative z-[2]">
-        <ProductShowcase />
+        <FinderScene />
         <CredentialsMarquee />
         <ProblemSection />
         <ProofSnapshot />
         <ProductCatalog />
-        <FindYourFormula />
         <FAQSection />
         <Footer />
       </main>
