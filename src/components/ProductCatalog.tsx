@@ -267,7 +267,7 @@ const ProductCard = ({
                     </tr>
                   </thead>
                   <tbody>
-                    {WEIGHT_RANGES.map((r) => (
+                    {WEIGHT_RANGES.map((r) => ({ ...r, sachets: product.color === "joint" ? r.sachets : Math.min(3, r.sachets) })).map((r) => (
                       <tr key={r.min} className="border-t border-border/60">
                         <td className="py-1 text-foreground">{r.min}–{r.max} kg</td>
                         <td className="py-1 text-right font-bold" style={{ color: accentHsl[product.color] }}>{fmtSachets(r.sachets)}</td>

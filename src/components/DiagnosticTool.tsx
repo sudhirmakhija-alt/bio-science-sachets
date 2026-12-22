@@ -39,13 +39,13 @@ const BC = "'Barlow', sans-serif";
 const BN = "'Barlow Condensed', sans-serif";
 
 // ── Dosing ─────────────────────────────────────────────────────────────────
-// Whole sachets by weight band; half only under 5kg where a full one exceeds the Boswellia range. 41kg+ → 4 is Mak's call (v8.3 stops at 3).
+// Formula v8.5: whole sachets by weight band, 1 sachet up to 10 kg. Joint goes to 4 above 40 kg; Gut and Vital stop at 3.
 export const WEIGHT_RANGES = [
-  { min: 1,  max: 5,  sachets: 0.5 },
+  { min: 1,  max: 5,  sachets: 1   },
   { min: 6,  max: 10, sachets: 1   },
   { min: 11, max: 25, sachets: 2   },
   { min: 26, max: 40, sachets: 3   },
-  { min: 41, max: 60, sachets: 4   },
+  { min: 41, max: 120, sachets: 4  },
 ];
 const SIZE_LABELS = ["Toy", "Small", "Medium", "Large", "Giant"];
 const calcSachets = (w: number) =>
@@ -224,7 +224,7 @@ const DiagnosticTool = () => {
   }, []);
 
   const p            = rec ? PRODUCTS[rec.primary] : PRODUCTS.joint;
-  const sachets      = calcSachets(weight);
+  const sachets      = rec && rec.primary !== "joint" ? Math.min(3, calcSachets(weight)) : calcSachets(weight);
   const sachetLabel  = Number.isInteger(sachets) ? sachets.toString() : sachets.toFixed(1);
   // Pack logic: a month at this dose. Anything over one 30-box → recommend the 60.
   const monthlyNeed  = sachets * 30;
