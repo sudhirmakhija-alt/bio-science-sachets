@@ -17,8 +17,8 @@ const P_SHOWN = 0.4;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
-const easeOutBack = (t: number) => {
-  const c1 = 1.5, c3 = c1 + 1;
+const easeOutBack = (t: number, c1 = 1.5) => {
+  const c3 = c1 + 1;
   return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
 };
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -96,6 +96,14 @@ const PinnedScene = () => {
     if (finderRef.current) {
       finderRef.current.style.opacity = String(f);
       finderRef.current.style.pointerEvents = p > 0.9 ? "auto" : "none";
+    }
+    // Headline grows from small, overshoots a touch and settles at full size as the page locks.
+    const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
+    if (h) {
+      const g = clamp((p - 0.72) / 0.26);
+      const sc = lerp(0.5, 1, easeOutBack(g, 2.6));
+      h.style.transformOrigin = "0 50%";
+      h.style.transform = g >= 1 ? "none" : `scale(${sc})`;
     }
     setSettled((s) => (s === p > 0.997 ? s : p > 0.997));
   };
