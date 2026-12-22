@@ -192,9 +192,21 @@
   outline: none;
   transition: background-color 0.2s, border-color 0.2s;
 }
-.hf-name:focus {
+.hf .hf-name:focus,
+.hf .hf-name:focus-visible {
   background: #fff;
   border-color: var(--hf-fg);
+  outline: none;
+}
+/* Slider: no ring round the track; the thumb gets a soft halo instead. */
+.hf .hf-range:focus-visible {
+  outline: none;
+}
+.hf .hf-range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 6px rgba(28, 26, 23, 0.14), 0 2px 8px rgba(28, 26, 23, 0.25);
+}
+.hf .hf-range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 6px rgba(28, 26, 23, 0.14), 0 2px 8px rgba(28, 26, 23, 0.25);
 }
 .hf-ages {
   display: grid;

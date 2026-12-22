@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { animate, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { useReducedMotion } from "framer-motion";
 import FindYourFormula from "@/components/FindYourFormula";
 import { useMediaQuery } from "@/components/hero-finder/src/useMediaQuery";
 import type { ProductKey } from "@/components/hero-finder/src";
@@ -16,7 +16,14 @@ const RUNWAY_VH = 1.2;
 const P_SHOWN = 0;
 /** Scroll progress where the finder is locked in place (magnet point 2). Past it the page stays pinned a little longer. */
 const P_LOCK = 0.72;
-const HEAD_FROM = 0.5;
+/** The packs finish landing in their slots at this progress. */
+const P_LANDED = 0.48;
+/** Flying packs blend into the finder's own packs over this stretch. */
+const SWAP_FROM = 0.5, SWAP_LEN = 0.1;
+/** The finder fades in only after the packs have landed. */
+const FINDER_FROM = 0.5, FINDER_LEN = 0.12;
+/** The heading rises gently into place, no spring. */
+const HEAD_FROM_P = 0.54, HEAD_LEN = 0.14, HEAD_RISE = 16;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -50,9 +57,6 @@ const PinnedScene = () => {
   const finderRef = useRef<HTMLDivElement>(null);
   const packRefs = useRef<(HTMLImageElement | null)[]>([]);
   const targets = useRef<Target[]>([]);
-  const [settled, setSettled] = useState(false);
-  const lockedRef = useRef(false);
-  const headAnim = useRef<{ stop: () => void } | null>(null);
 
   /** Progress through the pinned runway. Negative while the scene is still scrolling in (packs enter then). */
   const computeP = useCallback(() => {
@@ -79,8 +83,9 @@ const PinnedScene = () => {
     if (!box || t.length < 3) return;
     const W = box.clientWidth, H = box.clientHeight;
     // Phase 2: white -> finder colour, packs travel to their slots, finder fades in.
-    const u = easeInOut(clamp((p - 0.08) / 0.4));
-    const f = easeOut(clamp((p - 0.42) / 0.2));
+    const u = easeInOut(clamp((p - 0.08) / (P_LANDED - 0.08)));
+    const f = easeOut(clamp((p - FINDER_FROM) / FINDER_LEN));
+    const swap = clamp((p - SWAP_FROM) / SWAP_LEN);
     const bigH = Math.min(H * 0.6, 440);
     const spacing = Math.min(W * 0.26, 380);
     PRODUCT_ORDER.forEach((_, i) => {
@@ -97,7 +102,7 @@ const PinnedScene = () => {
       const sc = lerp(s0, 1, u) * lerp(0.72, 1, clamp(e));
       el.style.width = `${tg.w}px`;
       el.style.height = `${tg.h}px`;
-      el.style.opacity = p > P_LOCK - 0.12 ? "0" : String(clamp(ent * 4));
+      el.style.opacity = String(clamp(ent * 4) * (1 - swap));
       el.style.transform = `translate3d(${cx - tg.w / 2}px, ${cy - tg.h / 2}px, 0) rotate(${vr * (1 - e)}deg) scale(${sc})`;
     });
     // #ffffff -> #fbfaf8 (the finder background)
@@ -106,30 +111,17 @@ const PinnedScene = () => {
       finderRef.current.style.opacity = String(f);
       finderRef.current.style.pointerEvents = p > P_LOCK - 0.04 ? "auto" : "none";
     }
-    // Page is locked: play the headline grow-and-settle once. Leaving the lock re-arms it.
-    const isLocked = p >= P_LOCK - 0.005;
-    if (isLocked !== lockedRef.current) {
-      lockedRef.current = isLocked;
-      headAnim.current?.stop();
-      const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
-      if (h) {
-        h.style.transformOrigin = "0 50%";
-        if (isLocked) {
-          headAnim.current = animate(0, 1, {
-            type: "spring", stiffness: 190, damping: 9, mass: 0.9,
-            onUpdate: (v) => (h.style.transform = `scale(${lerp(HEAD_FROM, 1, v)})`),
-            onComplete: () => (h.style.transform = "none"),
-          });
-        } else {
-          h.style.transform = `scale(${HEAD_FROM})`;
-        }
-      }
-    } else if (!isLocked) {
-      const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
-      if (h) { h.style.transformOrigin = "0 50%"; h.style.transform = `scale(${HEAD_FROM})`; }
+    // The finder's own packs fade in as the flying ones fade out, in the same spot.
+    finderRef.current?.querySelectorAll<HTMLElement>(".hf-pack-mini .hf-tub").forEach((n) => {
+      n.style.opacity = String(swap);
+    });
+    // Heading: full size, fades and rises a little into place.
+    const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
+    if (h) {
+      const g = easeOut(clamp((p - HEAD_FROM_P) / HEAD_LEN));
+      h.style.opacity = String(g);
+      h.style.transform = g >= 1 ? "none" : `translate3d(0, ${(1 - g) * HEAD_RISE}px, 0)`;
     }
-    const st = p > P_LOCK - 0.12;
-    setSettled((s) => (s === st ? s : st));
   };
 
   useEffect(() => {
@@ -167,7 +159,7 @@ const PinnedScene = () => {
     const glideTo = (y: number) => {
       cancelGlide();
       restAt = y;
-      const from = window.scrollY, dist = y - from, t0 = performance.now(), D = 520;
+      const from = window.scrollY, dist = y - from, t0 = performance.now(), D = 850;
       const tick = (now: number) => {
         const t = Math.min(1, (now - t0) / D);
         window.scrollTo(0, from + dist * easeInOut(t));
@@ -190,7 +182,7 @@ const PinnedScene = () => {
       if (y !== last) dir = y > last ? 1 : -1;
       last = y;
       window.clearTimeout(timer);
-      timer = window.setTimeout(settle, 130);
+      timer = window.setTimeout(settle, 320);
     };
     const onUser = () => { cancelGlide(); };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -215,7 +207,7 @@ const PinnedScene = () => {
 
       <div ref={boxRef} className="sticky overflow-hidden" style={{ top: NAVBAR_H, height: `calc(100vh - ${NAVBAR_H}px)`, backgroundColor: "#fff" }}>
         <div ref={finderRef} style={{ opacity: 0, pointerEvents: "none" }}>
-          <FindYourFormula anchorId={null} packImages={PACKS} hidePacks={!settled} />
+          <FindYourFormula anchorId={null} packImages={PACKS} />
         </div>
         {PRODUCT_ORDER.map((k, i) => (
           <img
