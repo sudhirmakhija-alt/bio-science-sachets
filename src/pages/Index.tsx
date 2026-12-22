@@ -10,7 +10,7 @@ import CredentialsMarquee from "@/components/CredentialsMarquee";
 import ProblemSection from "@/components/ProblemSection";
 import ProofSnapshot from "@/components/ProofSnapshot";
 import ProductCatalog from "@/components/ProductCatalog";
-import DiagnosticTool from "@/components/DiagnosticTool";
+import FindYourFormula from "@/components/FindYourFormula";
 import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
@@ -61,8 +61,8 @@ const Index = () => {
         <CredentialsMarquee />
         <ProblemSection />
         <ProofSnapshot />
-        <DiagnosticTool />
         <ProductCatalog />
+        <FindYourFormula />
         <FAQSection />
         <Footer />
       </main>
