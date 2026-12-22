@@ -25,7 +25,7 @@ const products: BuyProduct[] = [
     color: "joint",
     packs: [
       { sachets: 60, price: 3199, perSachet: 53.32, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
+      { sachets: 30, price: 2099, perSachet: 69.97 },
     ],
   },
   {
@@ -34,7 +34,7 @@ const products: BuyProduct[] = [
     color: "gut",
     packs: [
       { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
+      { sachets: 30, price: 1999, perSachet: 66.63 },
     ],
   },
   {
@@ -43,7 +43,7 @@ const products: BuyProduct[] = [
     color: "vital",
     packs: [
       { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1899, perSachet: 63.30 },
+      { sachets: 30, price: 1999, perSachet: 66.63 },
     ],
   },
 ];
