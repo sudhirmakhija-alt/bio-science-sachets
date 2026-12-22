@@ -467,8 +467,8 @@
 .hf-h-res {
   margin-top: 6px !important;
   font-weight: 900;
-  font-size: 68px;
-  line-height: 62px;
+  font-size: 60px;
+  line-height: 55px;
 }
 .hf-why {
   margin-top: 20px !important;
@@ -858,8 +858,8 @@
   }
   .hf-h-res {
     margin-top: 8px !important;
-    font-size: 72px;
-    line-height: 68px;
+    font-size: 64px;
+    line-height: 60px;
   }
   .hf-why {
     margin-top: 24px !important;
