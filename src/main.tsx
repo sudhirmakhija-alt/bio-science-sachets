@@ -31,4 +31,19 @@ if (navEntry?.type === "reload" && window.location.hash) {
 }
 if (!window.location.hash) window.scrollTo(0, 0);
 
+// In-page links (#buy, /#faq ...) scroll to their section without writing the #section into the
+// address bar, so the next refresh still starts at the top.
+document.addEventListener("click", (e) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+  if (!a || a.target === "_blank") return;
+  const href = a.getAttribute("href") ?? "";
+  const m = href.match(/^\/?#(.+)$/);
+  if (!m || (href.startsWith("/") && window.location.pathname !== "/")) return;
+  const el = document.getElementById(decodeURIComponent(m[1]));
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 createRoot(document.getElementById("root")!).render(<App />);
