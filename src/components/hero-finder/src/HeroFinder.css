@@ -394,6 +394,9 @@
   font-weight: 600;
   color: var(--hf-fg-2);
 }
+.hf-tabs-3 .hf-together {
+  grid-column: 1 / -1;
+}
 .hf-tab {
   position: relative;
   display: flex;
@@ -983,6 +986,20 @@
     font-size: 16px;
     line-height: 22px;
     color: rgba(255, 255, 255, 0.75);
+  }
+  /* Three formulas: a narrow note column before the three pills. */
+  .hf-tabs.hf-tabs-3 {
+    grid-template-columns: minmax(0, 150px) repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .hf-tabs-3 .hf-together {
+    grid-column: auto;
+    font-size: 14px;
+    line-height: 19px;
+  }
+  .hf-tabs-3 .hf-tab {
+    padding: 0 18px;
+    gap: 12px;
   }
   .hf-tab {
     height: 80px;
