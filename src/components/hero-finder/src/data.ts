@@ -105,8 +105,9 @@ export const WEIGHT_MIN = 2;
 export const WEIGHT_MAX = 60;
 export const WEIGHT_STEPS = ["Toy", "Small", "Medium", "Large", "Giant"];
 
-/** Pack pricing, used for "cost per day". 60 sachets for 2,999 rupees. */
+/** Pack pricing, used for "cost per day". 60 sachets: 2,999 rupees; Joint Balance+ 3,199. */
 export const PACK_PRICE = 2999;
+export const JOINT_PACK_PRICE = 3199;
 export const PACK_SACHETS = 60;
 
 export interface DoseBand {
@@ -176,8 +177,8 @@ export function sachetsPerMonth(sachetsPerDay: number): number {
   return sachetsPerDay * 30;
 }
 
-export function costPerDay(sachetsPerDay: number): number {
-  return Math.round((sachetsPerDay * PACK_PRICE) / PACK_SACHETS);
+export function costPerDay(sachetsPerDay: number, product?: ProductKey): number {
+  return Math.round((sachetsPerDay * (product === "joint" ? JOINT_PACK_PRICE : PACK_PRICE)) / PACK_SACHETS);
 }
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];

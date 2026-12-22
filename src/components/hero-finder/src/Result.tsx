@@ -134,7 +134,7 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
                 "Check the dose for this weight on the pack label."
               )}
             </p>
-            {dose && <p className="hf-cost">Cost per day ₹{costPerDay(dose.sachetsPerDay)}</p>}
+            {dose && <p className="hf-cost">Cost per day ₹{costPerDay(dose.sachetsPerDay, p.key)}</p>}
           </div>
 
           <section className="hf-area-ing hf-card hf-ing-card" aria-label="Why this formula">

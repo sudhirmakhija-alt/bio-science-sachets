@@ -43,7 +43,7 @@ const products: Product[] = [
     color: "joint",
     benefits: ["Joint Mobility", "Skin & Coat", "Brain & Heart"],
     packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
+      { sachets: 60, price: 3199, perSachet: 53.32, recommended: true },
       { sachets: 30, price: 1899, perSachet: 63.30 },
     ],
   },
