@@ -693,7 +693,7 @@
   .hf-intake {
     display: flex;
     flex-direction: column;
-    min-height: 892px; /* same height as the result screen */
+    min-height: 960px; /* = STAGE_H in HeroFinder.tsx, same height as every result panel */
   }
   .hf-intake-main {
     flex: 1;
@@ -829,8 +829,26 @@
     /* side margin grows from 64px (1280 wide) to 88px (1440+ wide) */
     --hf-gutter: clamp(64px, calc(64px + (100vw - 1280px) * 0.15), 88px);
   }
+  /* Every result panel is the same fixed height (STAGE_H), sized for the tallest case: a two-pack dose
+     line, a senior dog and four symptom lines. The band sits at the same place for every formula. */
+  .hf-result {
+    display: flex;
+    flex-direction: column;
+    height: 960px; /* fixed, = STAGE_H: the band always ends at the bottom of the screen */
+  }
+  .hf-dock-result {
+    flex: none;
+  }
   .hf-stage {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
     padding: 56px var(--hf-gutter) 48px;
+  }
+  .hf-stage-in {
+    flex: 1 0 auto;
+    width: 100%;
   }
   .hf-stage-in {
     grid-template-columns: minmax(0, 424px) 380px minmax(0, 422px);
