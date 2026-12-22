@@ -20,4 +20,9 @@ import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "./index.css";
 
+// A refresh always starts at the top of the page (unless the link points to a section), so the
+// pack and finder scroll sequence plays from the beginning. The browser must not restore the old position.
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+if (!window.location.hash) window.scrollTo(0, 0);
+
 createRoot(document.getElementById("root")!).render(<App />);
