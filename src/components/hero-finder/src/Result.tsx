@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
-import { BADGES, DISCLAIMER, LEADS, cap, costPerDay, doseFor, onsetFor, rank, SYMPTOM_LINES, sachetsPerMonth, whyLines, word, type ProductKey } from "./data";
+import { BADGES, DISCLAIMER, LEADS, cap, costPerDay, doseFor, onsetFor, packsPerMonth, rank, SYMPTOM_LINES, sachetsPerMonth, whyLines, word, type ProductKey } from "./data";
 import type { Dog } from "./Intake";
 import { useMediaQuery } from "./useMediaQuery";
 
@@ -127,7 +127,7 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
               {dose ? (
                 <>
                   <span className="hf-dose-row">Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single daily meal.</span>
-                  <span className="hf-dose-row">{cap(dogName)} needs {sachetsPerMonth(dose.sachetsPerDay)} sachets per month.</span>
+                  <span className="hf-dose-row">That's {packsPerMonth(dose.sachetsPerDay)} a month.</span>
                 </>
               ) : (
                 "Check the dose for this weight on the pack label."

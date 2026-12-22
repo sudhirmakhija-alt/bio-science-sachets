@@ -17,3 +17,23 @@ describe("symptom finder logic", () => {
     for (const s of SYMPTOMS) expect(SYMPTOM_LINES[s.label]).toBeTruthy();
   });
 });
+
+import { packsPerMonth } from "./data";
+describe("dose box pack line", () => {
+  it("names the packs for a month", () => {
+    expect(packsPerMonth(1)).toBe("one 30-sachet pack");
+    expect(packsPerMonth(2)).toBe("one 60-sachet pack");
+    expect(packsPerMonth(3)).toBe("one 60-sachet and one 30-sachet pack");
+    expect(packsPerMonth(4)).toBe("two 60-sachet packs");
+  });
+});
+
+import { whyLines } from "./data";
+describe("intro line and pills use the same counts", () => {
+  it("matches the card", () => {
+    const picked = ["Stiff joints", "Dull coat", "Low alertness", "Low energy", "Weak immunity"];
+    const r = rank(picked, "Adult");
+    expect(whyLines(r[1], 1, "Cat", 5)).toEqual(["Two more symptoms point here:", "low energy and weak immunity."]);
+    expect(whyLines(r[0], 0, "Cat", 5)[0]).toBe("Three of Cat's five symptoms point here:");
+  });
+});
