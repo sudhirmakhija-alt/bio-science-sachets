@@ -337,7 +337,3 @@
 /* Ingredient figures: generated SVGs scale to their container */
 .ingredient-figure svg { width: 100%; height: auto; display: block; }
 
-/* Soft snap into the pack scene and the finder (set by FinderScene while it is mounted). */
-html.finder-snap {
-  scroll-snap-type: y proximity;
-}

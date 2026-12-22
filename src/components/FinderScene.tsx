@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
+import { animate, useReducedMotion } from "framer-motion";
 import FindYourFormula from "@/components/FindYourFormula";
 import { useMediaQuery } from "@/components/hero-finder/src/useMediaQuery";
 import type { ProductKey } from "@/components/hero-finder/src";
@@ -11,9 +11,12 @@ import gutPack from "@/assets/showcase/gut.webp";
 const PACKS: Record<ProductKey, string> = { joint: jointPack, gut: gutPack, vital: vitalPack };
 const NAVBAR_H = 64;
 /** Extra scroll distance (in screen heights) the pinned scene lasts. */
-const RUNWAY_VH = 1.6;
-/** Scroll progress where the three packs sit centred on white (snap point 1). */
-const P_SHOWN = 0.4;
+const RUNWAY_VH = 1.2;
+/** Scroll progress where the three packs sit centred on white (magnet point 1). */
+const P_SHOWN = 0;
+/** Scroll progress where the finder is locked in place (magnet point 2). Past it the page stays pinned a little longer. */
+const P_LOCK = 0.72;
+const HEAD_FROM = 0.5;
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -48,8 +51,14 @@ const PinnedScene = () => {
   const packRefs = useRef<(HTMLImageElement | null)[]>([]);
   const targets = useRef<Target[]>([]);
   const [settled, setSettled] = useState(false);
+  const lockedRef = useRef(false);
+  const headAnim = useRef<{ stop: () => void } | null>(null);
 
-  const { scrollYProgress } = useScroll({ target: wrapRef, offset: [`start ${NAVBAR_H}px`, "end end"] });
+  /** Progress through the pinned runway. Negative while the scene is still scrolling in (packs enter then). */
+  const computeP = useCallback(() => {
+    const w = wrapRef.current;
+    return w ? (NAVBAR_H - w.getBoundingClientRect().top) / (RUNWAY_VH * window.innerHeight) : 0;
+  }, []);
 
   const measure = useCallback(() => {
     const box = boxRef.current;
@@ -61,8 +70,8 @@ const PinnedScene = () => {
       const r = tubs[i].getBoundingClientRect();
       return { cx: r.left + r.width / 2 - b.left, cy: r.top + r.height / 2 - b.top, w: r.width, h: r.height };
     });
-    apply(scrollYProgress.get());
-  }, [scrollYProgress]); // eslint-disable-line react-hooks/exhaustive-deps
+    apply(computeP());
+  }, [computeP]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const apply = (p: number) => {
     const box = boxRef.current;
@@ -70,15 +79,15 @@ const PinnedScene = () => {
     if (!box || t.length < 3) return;
     const W = box.clientWidth, H = box.clientHeight;
     // Phase 2: white -> finder colour, packs travel to their slots, finder fades in.
-    const u = easeInOut(clamp((p - 0.45) / 0.37));
-    const f = easeOut(clamp((p - 0.74) / 0.22));
+    const u = easeInOut(clamp((p - 0.08) / 0.4));
+    const f = easeOut(clamp((p - 0.42) / 0.2));
     const bigH = Math.min(H * 0.6, 440);
     const spacing = Math.min(W * 0.26, 380);
     PRODUCT_ORDER.forEach((_, i) => {
       const el = packRefs.current[i];
       if (!el) return;
       const tg = t[i];
-      const ent = clamp((p - 0.02 - i * 0.06) / 0.22);
+      const ent = clamp((p + 0.4 - i * 0.05) / 0.3);
       const e = easeOutBack(ent);
       const s0 = bigH / tg.h;
       const sx = W / 2 + (i - 1) * spacing, sy = H * 0.48;
@@ -88,27 +97,50 @@ const PinnedScene = () => {
       const sc = lerp(s0, 1, u) * lerp(0.72, 1, clamp(e));
       el.style.width = `${tg.w}px`;
       el.style.height = `${tg.h}px`;
-      el.style.opacity = p > 0.997 ? "0" : String(clamp(ent * 4));
+      el.style.opacity = p > P_LOCK - 0.12 ? "0" : String(clamp(ent * 4));
       el.style.transform = `translate3d(${cx - tg.w / 2}px, ${cy - tg.h / 2}px, 0) rotate(${vr * (1 - e)}deg) scale(${sc})`;
     });
     // #ffffff -> #fbfaf8 (the finder background)
     box.style.backgroundColor = `rgb(${lerp(255, 251, u)}, ${lerp(255, 250, u)}, ${lerp(255, 248, u)})`;
     if (finderRef.current) {
       finderRef.current.style.opacity = String(f);
-      finderRef.current.style.pointerEvents = p > 0.9 ? "auto" : "none";
+      finderRef.current.style.pointerEvents = p > P_LOCK - 0.04 ? "auto" : "none";
     }
-    // Headline grows from small, overshoots a touch and settles at full size as the page locks.
-    const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
-    if (h) {
-      const g = clamp((p - 0.72) / 0.26);
-      const sc = lerp(0.5, 1, easeOutBack(g, 2.6));
-      h.style.transformOrigin = "0 50%";
-      h.style.transform = g >= 1 ? "none" : `scale(${sc})`;
+    // Page is locked: play the headline grow-and-settle once. Leaving the lock re-arms it.
+    const isLocked = p >= P_LOCK - 0.005;
+    if (isLocked !== lockedRef.current) {
+      lockedRef.current = isLocked;
+      headAnim.current?.stop();
+      const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
+      if (h) {
+        h.style.transformOrigin = "0 50%";
+        if (isLocked) {
+          headAnim.current = animate(0, 1, {
+            type: "spring", stiffness: 190, damping: 9, mass: 0.9,
+            onUpdate: (v) => (h.style.transform = `scale(${lerp(HEAD_FROM, 1, v)})`),
+            onComplete: () => (h.style.transform = "none"),
+          });
+        } else {
+          h.style.transform = `scale(${HEAD_FROM})`;
+        }
+      }
+    } else if (!isLocked) {
+      const h = finderRef.current?.querySelector<HTMLElement>(".hf-h-intake");
+      if (h) { h.style.transformOrigin = "0 50%"; h.style.transform = `scale(${HEAD_FROM})`; }
     }
-    setSettled((s) => (s === p > 0.997 ? s : p > 0.997));
+    const st = p > P_LOCK - 0.12;
+    setSettled((s) => (s === st ? s : st));
   };
 
-  useMotionValueEvent(scrollYProgress, "change", apply);
+  useEffect(() => {
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => { raf = 0; apply(computeP()); });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { window.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
+  }, [computeP]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useLayoutEffect(() => {
     measure();
@@ -125,18 +157,61 @@ const PinnedScene = () => {
     };
   }, [measure]);
 
-  // Soft snap (proximity): only while this scene is on the page.
+  // Magnet: when scrolling stops between the two points, glide to the next one in the scroll direction,
+  // so the page always ends up either showing the packs or locked on the finder.
   useEffect(() => {
-    document.documentElement.classList.add("finder-snap");
-    return () => document.documentElement.classList.remove("finder-snap");
+    let timer = 0, last = window.scrollY, dir = 1, gliding = 0, restAt = -1;
+    const R = () => RUNWAY_VH * window.innerHeight;
+    const startY = () => (wrapRef.current ? wrapRef.current.getBoundingClientRect().top + window.scrollY - NAVBAR_H : 0);
+    const cancelGlide = () => { if (gliding) { cancelAnimationFrame(gliding); gliding = 0; } };
+    const glideTo = (y: number) => {
+      cancelGlide();
+      restAt = y;
+      const from = window.scrollY, dist = y - from, t0 = performance.now(), D = 520;
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - t0) / D);
+        window.scrollTo(0, from + dist * easeInOut(t));
+        gliding = t < 1 ? requestAnimationFrame(tick) : 0;
+      };
+      gliding = requestAnimationFrame(tick);
+    };
+    const settle = () => {
+      if (Math.abs(window.scrollY - restAt) < 3) return; // already resting on a magnet point
+      const p = (window.scrollY - startY()) / R();
+      if (p < -0.25 || p > P_LOCK + 0.12) return; // outside the scene: leave the page alone
+      let target: number | null = null;
+      if (dir > 0) target = p < P_SHOWN - 0.01 ? P_SHOWN : p < P_LOCK - 0.01 ? P_LOCK : null;
+      else target = p > P_SHOWN + 0.01 && p <= P_LOCK + 0.02 ? P_SHOWN : null;
+      if (target !== null) glideTo(startY() + target * R());
+    };
+    const onScroll = () => {
+      if (gliding) return;
+      const y = window.scrollY;
+      if (y !== last) dir = y > last ? 1 : -1;
+      last = y;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(settle, 130);
+    };
+    const onUser = () => { cancelGlide(); };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("wheel", onUser, { passive: true });
+    window.addEventListener("touchstart", onUser, { passive: true });
+    window.addEventListener("keydown", onUser);
+    return () => {
+      window.clearTimeout(timer);
+      cancelGlide();
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("wheel", onUser);
+      window.removeEventListener("touchstart", onUser);
+      window.removeEventListener("keydown", onUser);
+    };
   }, []);
 
   const runway = `${RUNWAY_VH * 100}vh`;
   return (
     <div ref={wrapRef} className="relative" style={{ height: `calc(${runway} + 100vh - ${NAVBAR_H}px)` }}>
-      {/* Snap points: packs shown on white, and the finder settled (also the #find-your-formula anchor). */}
-      <div aria-hidden className="absolute left-0 w-px h-px" style={{ top: `calc(${runway} * ${P_SHOWN})`, scrollSnapAlign: "start", scrollMarginTop: `${NAVBAR_H}px` }} />
-      <div id="find-your-formula" aria-hidden className="absolute left-0 w-px h-px" style={{ top: runway, scrollSnapAlign: "start", scrollMarginTop: `${NAVBAR_H}px` }} />
+      {/* Anchor for #find-your-formula links: lands exactly on the locked state. */}
+      <div id="find-your-formula" aria-hidden className="absolute left-0 w-px h-px" style={{ top: `calc(${runway} * ${P_LOCK})`, scrollMarginTop: `${NAVBAR_H}px` }} />
 
       <div ref={boxRef} className="sticky overflow-hidden" style={{ top: NAVBAR_H, height: `calc(100vh - ${NAVBAR_H}px)`, backgroundColor: "#fff" }}>
         <div ref={finderRef} style={{ opacity: 0, pointerEvents: "none" }}>
