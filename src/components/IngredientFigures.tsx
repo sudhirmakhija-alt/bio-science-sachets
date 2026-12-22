@@ -39,13 +39,13 @@ const IngredientFigures = () => {
   return (
     <div className="mt-24 pt-16 border-t border-background/10">
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-medium tracking-[0.3em] uppercase text-background/50 block mb-4">
+        <span className="text-background/50 block mb-4 t-label">
           Down to the molecule
         </span>
-        <h2 className="text-2xl md:text-4xl font-black text-background leading-[1.05]">
+        <h2 className="text-background">
           Every active, drawn from its published structure.
         </h2>
-        <p className="text-sm md:text-base text-background/60 mt-4 leading-relaxed">
+        <p className="text-background/60 mt-4 t-body">
           Structures from PubChem. Amounts are per sachet.
         </p>
       </div>
@@ -63,7 +63,7 @@ const IngredientFigures = () => {
               role="tab"
               aria-selected={on}
               onClick={() => pick(p.id)}
-              className="px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-colors duration-200"
+              className="px-4 py-2 rounded-full font-semibold tracking-wide border transition-colors duration-200 text-[13px]"
               style={{
                 borderColor: on ? `hsl(var(--${p.id}))` : "hsl(var(--background) / 0.2)",
                 background: on ? `hsl(var(--${p.id}) / 0.16)` : "transparent",
@@ -84,7 +84,7 @@ const IngredientFigures = () => {
               key={f.key}
               onClick={() => setKey(f.key)}
               aria-pressed={on}
-              className="font-mono text-[11px] uppercase tracking-[0.08em] py-1 border-b transition-colors duration-200"
+              className="font-mono py-1 border-b transition-colors duration-200 t-label"
               style={{
                 borderColor: on ? `hsl(var(--${product}))` : "transparent",
                 color: on ? "hsl(var(--background))" : "hsl(var(--background) / 0.5)",

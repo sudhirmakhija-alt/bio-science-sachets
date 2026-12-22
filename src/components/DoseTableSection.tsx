@@ -61,13 +61,13 @@ const DoseTableSection = () => {
           transition={{ duration: 0.6, ease }}
           className="mb-16"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="text-muted-foreground block mb-4 t-label">
             Dose transparency
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="text-foreground">
             The arithmetic behind the results.
           </h2>
-          <p className="text-base text-muted-foreground leading-relaxed mt-4 max-w-2xl">
+          <p className="text-muted-foreground mt-4 max-w-2xl t-body">
             For a 10 kg and a 25 kg dog, against the published canine therapeutic range.
           </p>
         </motion.div>
@@ -87,16 +87,16 @@ const DoseTableSection = () => {
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b-2 border-foreground">
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="text-muted-foreground py-4 pr-6 t-label">
                   Active
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="text-muted-foreground py-4 pr-6 t-label">
                   Published canine range
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="text-muted-foreground py-4 pr-6 t-label">
                   10 kg dog, 1 sachet
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4">
+                <th className="text-muted-foreground py-4 t-label">
                   25 kg dog, 2 sachets
                 </th>
               </tr>
@@ -175,7 +175,7 @@ const DoseTableSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease }}
-          className="text-xs text-muted-foreground/70 mt-6"
+          className="text-muted-foreground/70 mt-6 t-small"
         >
           Position within a range, not a percentage of a floor.
         </motion.p>

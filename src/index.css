@@ -102,6 +102,29 @@
     border: 1px solid hsla(var(--glass-border));
   }
 
+  /* ─── Type scale (from the design review, 22 Dec 2026): fonts and sizes only, no colours ─── */
+  .t-h1 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0; }
+  .t-h2 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 28px; line-height: 1.08; letter-spacing: 0; }
+  .t-h3 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 18px; line-height: 1.2; letter-spacing: 0; }
+  .t-num { font-family: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: 0; }
+  .t-lede { font-size: 16px; line-height: 1.55; max-width: 64ch; }
+  .t-body { font-size: 15px; line-height: 1.6; }
+  .t-small { font-size: 13px; line-height: 1.5; }
+  .t-label, .t-label-dark { font-size: 11px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; }
+  @media (min-width: 768px) {
+    .t-h1 { font-size: 48px; }
+    .t-h2 { font-size: 36px; }
+    .t-h3 { font-size: 20px; }
+  }
+  @media (min-width: 1024px) {
+    .t-h1 { font-size: 64px; line-height: 0.98; }
+    .t-h2 { font-size: 44px; line-height: 1.04; }
+    .t-h3 { font-size: 22px; }
+    .t-num { font-size: 36px; }
+    .t-lede { font-size: 18px; }
+    .t-body { font-size: 16px; }
+  }
+
   .section-padding {
     @apply px-5 py-12 md:px-12 md:py-20 lg:px-24 lg:py-24 xl:px-32;
   }

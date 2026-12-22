@@ -130,7 +130,7 @@ const Navbar = () => {
           <a
             href="/#buy"
             onClick={(e) => handleNavClick(e, "buy")}
-            className="btn-press inline-flex items-center justify-center px-5 py-2 bg-brand text-background text-xs font-semibold tracking-wide">
+            className="btn-press inline-flex items-center justify-center px-5 py-2 bg-brand text-background font-semibold tracking-wide text-sm">
             BUY NOW
           </a>
 
@@ -140,7 +140,7 @@ const Navbar = () => {
             className="relative p-2 -mr-1 text-foreground/70 hover:text-foreground transition-colors">
             <ShoppingBag className="w-[18px] h-[18px]" />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand text-background text-[9px] font-bold flex items-center justify-center tabular-nums">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand text-background font-bold flex items-center justify-center tabular-nums text-[11px]">
                 {cartCount}
               </span>
             )}
@@ -185,7 +185,7 @@ const Navbar = () => {
               <a
                 href="/#buy"
                 onClick={(e) => handleNavClick(e, "buy")}
-                className="btn-press inline-flex items-center justify-center px-5 py-3 bg-brand text-background text-xs font-semibold tracking-wide mt-2">
+                className="btn-press inline-flex items-center justify-center px-5 py-3 bg-brand text-background font-semibold tracking-wide mt-2 text-sm">
                 BUY NOW
               </a>
             </div>

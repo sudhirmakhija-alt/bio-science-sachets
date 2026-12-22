@@ -175,7 +175,7 @@ const CinematicHero = () => {
         {/* CTA */}
         <motion.button
           onClick={scrollDown}
-          className="group flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase font-semibold text-neutral-400 hover:text-neutral-700 transition-colors duration-300"
+          className="group flex items-center gap-2 text-neutral-400 hover:text-neutral-700 transition-colors duration-300 t-label"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}

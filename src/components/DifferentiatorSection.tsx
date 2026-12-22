@@ -18,10 +18,10 @@ const DifferentiatorSection = () => {
           viewport={{ once: true }}
           className="mb-16"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="text-muted-foreground block mb-4 t-label">
             Science-led
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="text-foreground">
             What makes BioLogica different
           </h2>
         </motion.div>
@@ -33,13 +33,13 @@ const DifferentiatorSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
           >
-            <p className="text-base text-muted-foreground leading-relaxed mb-8">
+            <p className="text-muted-foreground mb-8 t-body">
               There are many supplements on the shelf. BioLogica focuses on being precise, transparent and clinically grounded.
             </p>
 
             <ul className="space-y-4">
               {bullets.map((b) => (
-                <li key={b.bold} className="flex items-start gap-3 text-sm text-foreground">
+                <li key={b.bold} className="flex items-start gap-3 text-foreground t-body">
                   <div className="w-1 h-1 bg-foreground mt-2 shrink-0" />
                   <span>
                     <span className="font-semibold">{b.bold}</span> {b.text}
@@ -67,10 +67,10 @@ const DifferentiatorSection = () => {
                 key={card.stat + card.label}
                 className="border border-border rounded-md p-5 flex flex-col gap-2"
               >
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
+                <span className="text-3xl md:text-4xl font-black text-foreground">
                   {card.stat}
                 </span>
-                <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground leading-snug">
+                <span className="text-muted-foreground leading-snug t-label">
                   {card.label}
                 </span>
               </div>

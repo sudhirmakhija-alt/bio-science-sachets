@@ -88,7 +88,7 @@ const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; h
         <div className="absolute inset-0 bg-gradient-to-t from-brand-raised/80 via-brand-raised/20 to-transparent" />
       </div>
       <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
-        <span className="inline-flex w-fit items-center rounded-full bg-gut/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gut">
+        <span className="inline-flex w-fit items-center rounded-full bg-gut/15 px-3 py-1 text-gut t-label">
           {article.category}
         </span>
         <h3
@@ -98,7 +98,7 @@ const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; h
         >
           {article.title}
         </h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-gray-400">{article.excerpt}</p>
+        <p className="line-clamp-2 text-gray-400 t-body">{article.excerpt}</p>
         <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-gut transition-colors duration-150 group-hover:text-gut/70">
           Read article
           <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
@@ -124,10 +124,10 @@ const JournalSection = () => {
           <span className="mb-4 block text-[11px] font-medium uppercase tracking-[0.25em] text-gray-500/70">
             From the Journal
           </span>
-          <h2 className="text-4xl font-black tracking-[-0.03em] text-white md:text-5xl">
+          <h2 className="text-white">
             Things worth knowing about your dog
           </h2>
-          <p className="mt-4 text-base text-gray-500 md:text-lg">
+          <p className="mt-4 text-gray-500 t-lede">
             No jargon. No fluff. Just useful things.
           </p>
         </motion.div>

@@ -45,7 +45,7 @@ const CartDrawer = () => {
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
           >
             <header className="flex items-center justify-between px-6 h-[72px] border-b border-border">
-              <span className="font-display font-black text-lg tracking-tight">Your cart</span>
+              <span className="font-display font-black text-lg">Your cart</span>
               <button onClick={() => setOpen(false)} aria-label="Close cart" className="p-2 -mr-2 text-muted-foreground hover:text-foreground">
                 <X className="w-5 h-5" />
               </button>
@@ -54,14 +54,14 @@ const CartDrawer = () => {
             {lines.length === 0 ? (
               <div className="flex-1 flex flex-col items-center justify-center gap-3 text-muted-foreground px-6 text-center">
                 <ShoppingBag className="w-8 h-8 opacity-40" />
-                <p className="text-sm">Nothing here yet.</p>
+                <p className="t-body">Nothing here yet.</p>
                 <a href="#buy" onClick={() => setOpen(false)} className="text-xs font-semibold underline underline-offset-2">See the three formulas</a>
               </div>
             ) : (
               <>
                 {/* Free shipping nudge */}
                 <div className="px-6 pt-4">
-                  <p className="text-[11px] text-muted-foreground mb-1.5">
+                  <p className="text-muted-foreground mb-1.5 t-small">
                     {toFree > 0 ? <>Add <b className="text-foreground">{inr(toFree)}</b> more for free shipping</> : <b className="text-foreground">Free shipping unlocked</b>}
                   </p>
                   <div className="h-1 rounded-full bg-border overflow-hidden">
@@ -86,17 +86,17 @@ const CartDrawer = () => {
                             <span className="font-semibold text-sm leading-tight">{l.merchandise.product.title}</span>
                             <span className="text-sm font-bold tabular-nums">{inr(Number(l.merchandise.price.amount) * l.quantity)}</span>
                           </div>
-                          <p className="text-[11px] text-muted-foreground mt-0.5">
+                          <p className="text-muted-foreground mt-0.5 t-small">
                             {l.merchandise.title}{sub && " · monthly, 5% off"}
                           </p>
-                          {dosing && <p className="text-[11px] text-muted-foreground">{dosing.value}</p>}
+                          {dosing && <p className="text-muted-foreground t-small">{dosing.value}</p>}
                           <div className="flex items-center justify-between mt-2.5">
                             <div className="inline-flex items-center border border-border rounded">
                               <button disabled={busy} onClick={() => setQty(l.id, l.quantity - 1)} aria-label="Decrease" className="p-1.5 hover:bg-muted/50 disabled:opacity-40"><Minus className="w-3 h-3" /></button>
                               <span className="w-7 text-center text-xs font-semibold tabular-nums">{l.quantity}</span>
                               <button disabled={busy} onClick={() => setQty(l.id, l.quantity + 1)} aria-label="Increase" className="p-1.5 hover:bg-muted/50 disabled:opacity-40"><Plus className="w-3 h-3" /></button>
                             </div>
-                            <button disabled={busy} onClick={() => remove(l.id)} className="text-[11px] text-muted-foreground hover:text-foreground underline underline-offset-2">Remove</button>
+                            <button disabled={busy} onClick={() => remove(l.id)} className="text-muted-foreground hover:text-foreground underline underline-offset-2 t-small">Remove</button>
                           </div>
                         </div>
                       </li>
@@ -109,7 +109,7 @@ const CartDrawer = () => {
                     <span className="text-muted-foreground">Subtotal</span>
                     <span className="font-bold tabular-nums">{inr(subtotal)}</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground mb-4">Shipping and any discount calculated at checkout. UPI, cards and cash on delivery.</p>
+                  <p className="text-muted-foreground mb-4 t-small">Shipping and any discount calculated at checkout. UPI, cards and cash on delivery.</p>
                   <a
                     href={cart!.checkoutUrl}
                     className={`btn-press w-full flex items-center justify-center gap-2 py-3.5 rounded-lg text-sm font-semibold tracking-wide bg-brand text-background ${busy ? "pointer-events-none opacity-60" : ""}`}

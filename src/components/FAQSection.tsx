@@ -60,10 +60,10 @@ const FAQSection = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-16"
         >
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="text-muted-foreground/50 block mb-4 t-label">
             Reassurance
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="text-foreground">
             Frequently asked questions
           </h2>
         </motion.div>
@@ -81,10 +81,10 @@ const FAQSection = () => {
                 value={`faq-${i}`}
                 className="border-b border-border group/faq rounded-sm transition-colors duration-150 hover:bg-gut/[0.04]"
               >
-                <AccordionTrigger className="py-6 px-3 text-sm md:text-base font-semibold text-foreground text-left hover:no-underline group-hover/faq:text-gut transition-colors duration-150">
+                <AccordionTrigger className="py-6 px-3 font-semibold text-foreground text-left hover:no-underline group-hover/faq:text-gut transition-colors duration-150 t-body">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-6 px-3">
+                <AccordionContent className="text-muted-foreground pb-6 px-3 t-body">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

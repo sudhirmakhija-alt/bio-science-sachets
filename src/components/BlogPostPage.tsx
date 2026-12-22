@@ -29,7 +29,7 @@ const BlogPostPage = ({
         <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-16 pt-8">
           <Link
             to="/#journal"
-            className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground hover:text-foreground transition-colors"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors t-label"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to BioLogica
@@ -48,10 +48,10 @@ const BlogPostPage = ({
 
         {/* Article header */}
         <article className="max-w-[680px] mx-auto px-6 mt-12">
-          <span className="inline-block px-3 py-1 bg-foreground/5 text-foreground text-xs font-semibold tracking-[0.15em] uppercase">
+          <span className="inline-block px-3 py-1 bg-foreground/5 text-foreground t-label">
             {category}
           </span>
-          <h1 className="mt-6 text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-foreground leading-[1.1]">
+          <h1 className="mt-6 text-foreground">
             {title}
           </h1>
 
@@ -70,7 +70,7 @@ const BlogPostPage = ({
         {/* CTA */}
         <section className="mt-24 section-padding bg-[#f5f7f2]">
           <div className="max-w-[680px] mx-auto px-6 text-center">
-            <h2 className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
+            <h2 className="text-foreground">
               Ready to try BioLogica?
             </h2>
             <a

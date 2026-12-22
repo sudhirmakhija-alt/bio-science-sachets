@@ -92,14 +92,14 @@ const ImagePlaceholder = ({ label, src }: { label: string; src?: string }) =>
   src ? (
     <div className="flex-1 relative rounded-lg overflow-hidden aspect-[4/3]">
       <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-background/85 text-[9px] font-bold tracking-wider uppercase text-foreground">
+      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-background/85 text-foreground t-label">
         {label}
       </span>
     </div>
   ) : (
     <div className="flex-1 bg-neutral-200 rounded-lg flex flex-col items-center justify-center gap-2 min-h-[140px]">
       <Camera className="w-5 h-5 text-neutral-400" />
-      <span className="text-[10px] font-semibold tracking-wider uppercase text-neutral-400">{label}</span>
+      <span className="text-neutral-400 t-label">{label}</span>
     </div>
   );
 
@@ -151,7 +151,7 @@ const ComparisonCardComponent = ({
       <h4 className="text-base font-bold text-foreground leading-tight mb-1">
         {card.dogName}, {card.breed}, {card.age}.
       </h4>
-      <p className="text-sm text-muted-foreground leading-relaxed">
+      <p className="text-muted-foreground t-body">
         {card.metric}
       </p>
     </div>
@@ -180,13 +180,13 @@ const BeforeAfterSection = () => {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="mb-10"
         >
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="text-muted-foreground/50 block mb-4 t-label">
             Results
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4">
+          <h2 className="text-foreground mb-4">
             What four weeks looks like.
           </h2>
-          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="text-muted-foreground max-w-2xl t-body">
             120 before-and-after pairs, shot by owners on their own phones, same
             spot and same time of day four weeks apart.
           </p>
@@ -253,7 +253,7 @@ const BeforeAfterSection = () => {
           whileInView={prefersReducedMotion ? undefined : { opacity: 1 }}
           viewport={{ once: true, margin: "-20px" }}
           transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs text-muted-foreground/50 text-center mt-10 max-w-lg mx-auto italic"
+          className="text-muted-foreground/50 text-center mt-10 max-w-lg mx-auto italic t-small"
         >
           No music, no slow motion, no colour grading. The rawness is the
           point.

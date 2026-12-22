@@ -70,10 +70,10 @@ const ComparisonSection = () => {
           transition={{ duration: 0.6, ease }}
           className="mb-16"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="text-muted-foreground block mb-4 t-label">
             Comparison
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="text-foreground">
             What makes us different.
           </h2>
         </motion.div>
@@ -93,13 +93,13 @@ const ComparisonSection = () => {
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b-2 border-foreground">
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6 w-[30%]">
+                <th className="text-muted-foreground py-4 pr-6 w-[30%] t-label">
                   &nbsp;
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-joint py-4 pr-6 w-[35%]">
+                <th className="text-joint py-4 pr-6 w-[35%] t-label">
                   BioLogica Joint Balance+
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 w-[35%]">
+                <th className="text-muted-foreground py-4 w-[35%] t-label">
                   A typical joint supplement
                 </th>
               </tr>

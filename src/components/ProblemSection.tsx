@@ -34,10 +34,10 @@ const ProblemSection = () => {
           transition={{ duration: 0.6, ease }}
           className="mb-16"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="text-muted-foreground block mb-4 t-label">
             The problem
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground max-w-3xl">
+          <h2 className="text-foreground max-w-3xl">
             Most dog supplements contain the right ingredients at the wrong dose.
           </h2>
         </motion.div>
@@ -57,13 +57,13 @@ const ProblemSection = () => {
               }}
               className="border border-border p-8 flex flex-col"
             >
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground/40 block mb-4">
+              <span className="text-muted-foreground/40 block mb-4 t-label">
                 {p.number}
               </span>
-              <h3 className="text-lg font-bold text-foreground mb-3">
+              <h3 className="text-foreground mb-3">
                 {p.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-muted-foreground t-body">
                 {p.body}
               </p>
             </motion.div>
@@ -78,7 +78,7 @@ const ProblemSection = () => {
           transition={{ duration: 0.6, ease }}
           className="border-t border-border pt-10"
         >
-          <p className="text-base text-foreground leading-relaxed max-w-3xl">
+          <p className="text-foreground max-w-3xl t-body">
             We publish milligrams per kilogram of dog, against the doses used in published canine trials. Then we tested it on real dogs in real homes and published that too.
           </p>
         </motion.div>

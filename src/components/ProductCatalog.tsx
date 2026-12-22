@@ -169,17 +169,17 @@ const ProductCard = ({
       {/* Content area */}
       <div className="flex flex-col flex-1 p-6 bg-background">
         <span
-          className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-2 block"
+          className="mb-2 block t-label"
           style={{ color: accentHsl[product.color] }}
         >
           {product.badgeLabel}
         </span>
 
-        <h3 className="text-2xl font-black text-foreground mb-1.5 leading-tight">
+        <h3 className="text-foreground mb-1.5">
           {product.name}
         </h3>
 
-        <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+        <p className="text-muted-foreground mb-4 t-small">
           {product.descriptor}
         </p>
 
@@ -190,7 +190,7 @@ const ProductCard = ({
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                 style={{ background: accentHsl[product.color] }}
               />
-              <span className="text-xs font-medium text-foreground/75">{b}</span>
+              <span className="font-medium text-foreground/75 t-small">{b}</span>
             </div>
           ))}
         </div>
@@ -214,7 +214,7 @@ const ProductCard = ({
               >
                 {p.recommended && (
                   <span
-                    className="absolute -top-2.5 left-3 text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full text-white"
+                    className="absolute -top-2.5 left-3 px-2 py-0.5 rounded-full text-white t-label"
                     style={{ background: accentHsl[product.color] }}
                   >
                     Best value
@@ -223,7 +223,7 @@ const ProductCard = ({
                 <span className="text-sm font-black text-foreground block leading-tight">
                   {p.sachets} sachets
                 </span>
-                <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                <span className="text-muted-foreground mt-0.5 block t-small">
                   {formatPrice(p.perSachet)}/sachet
                 </span>
               </button>
@@ -234,7 +234,7 @@ const ProductCard = ({
         {/* Price */}
         <div className="mb-3">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-foreground">
+            <span className="text-foreground t-num">
               {formatPrice(displayPrice)}
             </span>
             {subscribe && (
@@ -243,7 +243,7 @@ const ProductCard = ({
               </span>
             )}
           </div>
-          <span className="text-[10px] text-muted-foreground">
+          <span className="text-muted-foreground t-small">
             {formatPrice(displayPerSachet)} per sachet
             {subscribe && (
               <span className="ml-1 font-semibold" style={{ color: accentHsl[product.color] }}>
@@ -258,10 +258,10 @@ const ProductCard = ({
                 </button>
               </PopoverTrigger>
               <PopoverContent align="start" sideOffset={8} className="w-60 p-3">
-                <div className="text-[9px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-2">Sachets per day · with food</div>
-                <table className="w-full text-[11px]">
+                <div className="text-muted-foreground mb-2 t-label">Sachets per day · with food</div>
+                <table className="w-full text-[13px]">
                   <thead>
-                    <tr className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                    <tr className="text-muted-foreground t-label">
                       <th className="text-left font-medium pb-1">Dog weight</th>
                       <th className="text-right font-medium pb-1">Per day</th>
                       <th className="text-right font-medium pb-1">60 lasts</th>
@@ -277,7 +277,7 @@ const ProductCard = ({
                     ))}
                   </tbody>
                 </table>
-                <a href="#find-your-formula" className="mt-2.5 block text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-colors">
+                <a href="#find-your-formula" className="mt-2.5 block font-semibold text-muted-foreground hover:text-foreground transition-colors text-[11px]">
                   Not sure which formula? Choose by symptom →
                 </a>
               </PopoverContent>
@@ -308,8 +308,8 @@ const ProductCard = ({
             )}
           </div>
           <div className="text-left">
-            <span className="text-[11px] font-semibold text-foreground block">Deliver every month</span>
-            <span className="text-[9px] text-muted-foreground">5% off, cancel any time</span>
+            <span className="font-semibold text-foreground block t-small">Deliver every month</span>
+            <span className="text-muted-foreground t-small">5% off, cancel any time</span>
           </div>
         </button>
 
@@ -359,10 +359,10 @@ const ProductCatalog = () => {
         <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block">
           The Range
         </span>
-        <h2 className="text-3xl md:text-4xl font-black text-foreground mt-3">
+        <h2 className="text-foreground mt-3">
           Three systems. One daily routine.
         </h2>
-        <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
+        <p className="text-muted-foreground mt-3 max-w-md mx-auto t-lede">
           Each topper targets a specific area. Use one or combine all three.
         </p>
       </motion.div>
@@ -410,7 +410,7 @@ const ProductCatalog = () => {
             60-Day Money-Back Guarantee
           </span>
         </div>
-        <p className="text-xs text-muted-foreground max-w-lg mx-auto leading-relaxed">
+        <p className="text-muted-foreground max-w-lg mx-auto t-small">
           Complete the course as directed. If you are not satisfied, full refund. No questions.
         </p>
       </motion.div>

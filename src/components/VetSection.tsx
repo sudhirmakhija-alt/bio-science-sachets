@@ -122,13 +122,13 @@ const VetSection = () => {
       <div className="max-w-[1400px] mx-auto px-5 py-16 md:px-12 md:py-24 lg:px-24">
         {/* Header */}
         <motion.div {...fadeIn()} className="mb-16 max-w-2xl">
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase block mb-4 text-white/30">
+          <span className="block mb-4 text-white/30 t-label">
             Clinical
           </span>
-          <h2 className="text-4xl md:text-5xl font-black mb-4">
+          <h2 className="mb-4">
             For veterinary professionals.
           </h2>
-          <p className="text-sm leading-relaxed text-white/50">
+          <p className="text-white/50 t-body">
             The consumer page is not this page. This is the clinical detail.
           </p>
         </motion.div>
@@ -141,16 +141,16 @@ const VetSection = () => {
             <motion.div {...fadeIn(0.05)}>
               <div className="flex items-start gap-3 mb-3">
                 <Table2 className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Dose table</h3>
+                <h3 className="">Dose table</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8 mb-3">
+              <p className="text-white/50 ml-8 mb-3 t-body">
                 Every active published as mg per sachet and mg per kilogram of
                 body weight, against the therapeutic range used in canine
                 studies.
               </p>
               <a
                 href="#dosing"
-                className="ml-8 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white transition-colors"
+                className="ml-8 inline-flex items-center gap-1.5 font-semibold text-white/70 hover:text-white transition-colors text-sm"
               >
                 View dose table
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -161,15 +161,15 @@ const VetSection = () => {
             <motion.div {...fadeIn(0.1)}>
               <div className="flex items-start gap-3 mb-3">
                 <FileText className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Evaluation report</h3>
+                <h3 className="">Evaluation report</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8 mb-3">
+              <p className="text-white/50 ml-8 mb-3 t-body">
                 BJFE-01. 68 dogs, four weeks, three products. Full report,
                 ungated.
               </p>
               <a
                 href="#"
-                className="ml-8 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white transition-colors"
+                className="ml-8 inline-flex items-center gap-1.5 font-semibold text-white/70 hover:text-white transition-colors text-sm"
               >
                 Download report (PDF)
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -180,7 +180,7 @@ const VetSection = () => {
             <motion.div {...fadeIn(0.15)}>
               <div className="flex items-start gap-3 mb-4">
                 <FlaskConical className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Formulations</h3>
+                <h3 className="">Formulations</h3>
               </div>
 
               {/* Tabs */}
@@ -191,7 +191,7 @@ const VetSection = () => {
                     <button
                       key={f.color}
                       onClick={() => setActiveFormulation(f.color)}
-                      className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-200 border"
+                      className="px-3.5 py-1.5 rounded-full font-semibold tracking-wide transition-all duration-200 border text-[13px]"
                       style={{
                         background: active
                           ? accentHex[f.color]
@@ -217,7 +217,7 @@ const VetSection = () => {
                 }}
               >
                 <div
-                  className="px-4 py-2.5 font-mono text-[10px] font-medium tracking-[0.08em] uppercase"
+                  className="px-4 py-2.5 font-mono t-label"
                   style={{ color: accentHex[activeFormulation] }}
                 >
                   {currentFormulation.name} · per sachet
@@ -250,9 +250,9 @@ const VetSection = () => {
             <motion.div {...fadeIn(0.1)}>
               <div className="flex items-start gap-3 mb-3">
                 <ShieldCheck className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">COA policy</h3>
+                <h3 className="">COA policy</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8">
+              <p className="text-white/50 ml-8 t-body">
                 AKBA declared as a numeric percentage every batch. Heavy metals
                 as individual numeric values. "Complies" without a number is
                 rejected.
@@ -263,7 +263,7 @@ const VetSection = () => {
             <motion.div {...fadeIn(0.15)}>
               <div className="flex items-start gap-3 mb-4">
                 <Send className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Trade enquiry</h3>
+                <h3 className="">Trade enquiry</h3>
               </div>
               <div className="ml-8 space-y-3">
                 <input
@@ -313,7 +313,7 @@ const VetSection = () => {
           className="mt-16 pt-8"
           style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
         >
-          <p className="text-xs text-white/25 max-w-2xl leading-relaxed">
+          <p className="text-white/25 max-w-2xl t-small">
             BioLogica does not claim veterinary endorsement. The evaluation may
             not be used to imply it.
           </p>

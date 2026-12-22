@@ -42,14 +42,14 @@ const InsideEverySachet = () => {
     <section className="bg-brand text-background py-24 px-6 md:px-12">
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
-        <div className="text-center">
-          <span className="text-xs tracking-widest uppercase text-background/50 mb-3 block">
+        <div className="text-center t-label">
+          <span className="text-background/50 mb-3 block t-label">
             The Science
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-background">
+          <h2 className="text-background">
             Inside Every Sachet
           </h2>
-          <p className="text-base text-background/60 mt-3 max-w-xl mx-auto">
+          <p className="text-background/60 mt-3 max-w-xl mx-auto t-body">
             Every variable that degrades pet supplements has been engineered out.
           </p>
         </div>
@@ -70,9 +70,9 @@ const InsideEverySachet = () => {
               className="bg-background/5 backdrop-blur-xl border border-background/10 rounded-2xl p-8 hover:border-background/20 hover:bg-background/[0.08] transition-all duration-300"
             >
               <p.icon className="w-8 h-8 text-background/80" strokeWidth={1.75} />
-              <h3 className="text-xl font-bold text-background mt-4">{p.title}</h3>
-              <p className="text-sm text-background/60 leading-relaxed mt-3">{p.body}</p>
-              <div className="text-xs font-semibold tracking-wider text-background/40 uppercase mt-6 border-t border-background/10 pt-4">
+              <h3 className="text-background mt-4">{p.title}</h3>
+              <p className="text-background/60 mt-3 t-body">{p.body}</p>
+              <div className="text-background/40 mt-6 border-t border-background/10 pt-4 t-label">
                 {p.stat}
               </div>
             </motion.div>
@@ -88,7 +88,7 @@ const InsideEverySachet = () => {
             {certifications.map((c) => (
               <span
                 key={c}
-                className="border border-background/20 text-background/50 text-xs tracking-widest uppercase px-4 py-2 rounded-full"
+                className="border border-background/20 text-background/50 px-4 py-2 rounded-full t-label"
               >
                 {c}
               </span>

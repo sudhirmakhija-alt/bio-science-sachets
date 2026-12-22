@@ -141,10 +141,10 @@ const OwnerQuotesSection = () => {
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <motion.div {...fadeIn()} className="mb-14">
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="text-muted-foreground/50 block mb-4 t-label">
             From the evaluation
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground">
+          <h2 className="text-foreground">
             What owners told us.
           </h2>
         </motion.div>
@@ -160,7 +160,7 @@ const OwnerQuotesSection = () => {
                   style={{ background: accentHsl[group.color] }}
                 />
                 <span
-                  className="text-[10px] font-semibold tracking-[0.2em] uppercase"
+                  className="t-label"
                   style={{ color: accentHsl[group.color] }}
                 >
                   {group.label}
@@ -204,7 +204,7 @@ const OwnerQuotesSection = () => {
                       aria-hidden="true"
                     />
 
-                    <blockquote className="text-base leading-relaxed text-foreground/80 flex-1 mb-5">
+                    <blockquote className="text-foreground/80 flex-1 mb-5 t-body">
                       "{q.text}"
                     </blockquote>
 
@@ -222,10 +222,10 @@ const OwnerQuotesSection = () => {
 
         {/* Palatability summary */}
         <motion.div {...fadeIn(0.2)} className="mt-16">
-          <h3 className="text-lg font-bold text-foreground mb-1">
+          <h3 className="text-foreground mb-1">
             Palatability summary
           </h3>
-          <p className="text-xs text-muted-foreground mb-5">
+          <p className="text-muted-foreground mb-5 t-small">
             From the BJFE-01 evaluation. Self-reported by owners.
           </p>
 
@@ -233,7 +233,7 @@ const OwnerQuotesSection = () => {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground/70 uppercase tracking-wider">
+                  <th className="text-left py-3 px-4 text-muted-foreground/70 t-label">
                     &nbsp;
                   </th>
                   {(
@@ -245,7 +245,7 @@ const OwnerQuotesSection = () => {
                   ).map(([label, color]) => (
                     <th
                       key={color}
-                      className="text-center py-3 px-4 text-xs font-semibold uppercase tracking-wider"
+                      className="text-center py-3 px-4 t-label"
                       style={{ color: accentHsl[color] }}
                     >
                       {label}
@@ -283,7 +283,7 @@ const OwnerQuotesSection = () => {
         </motion.div>
 
         {/* Disclaimer */}
-        <p className="text-xs text-muted-foreground/40 text-center mt-10">
+        <p className="text-muted-foreground/40 text-center mt-10 t-small">
           Complementary feed only. No therapeutic claims.
         </p>
       </div>

@@ -53,7 +53,7 @@ const ResultCard = ({
 
       <ul className="space-y-3 flex-1">
         {results.map((r, i) => (
-          <li key={i} className="flex items-start gap-3 text-sm text-foreground">
+          <li key={i} className="flex items-start gap-3 text-foreground t-body">
             <div className="w-1 h-1 bg-foreground/30 mt-2 shrink-0 rounded-full" />
             <span>{r}</span>
           </li>
@@ -61,7 +61,7 @@ const ResultCard = ({
       </ul>
 
       {footnote && (
-        <p className="text-xs text-muted-foreground/70 italic mt-6 pt-4 border-t border-border">
+        <p className="text-muted-foreground/70 italic mt-6 pt-4 border-t border-border t-small">
           {footnote}
         </p>
       )}
@@ -83,10 +83,10 @@ const EvaluationSection = () => {
           transition={{ duration: 0.6, ease }}
           className="mb-12"
         >
-          <span className="inline-block px-3 py-1.5 bg-foreground text-background text-xs font-semibold tracking-[0.15em] uppercase rounded-sm mb-6">
+          <span className="inline-block px-3 py-1.5 bg-foreground text-background rounded-sm mb-6 t-label">
             BJFE-01 &middot; September to December 2026
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground max-w-3xl">
+          <h2 className="text-foreground max-w-3xl">
             Field evaluation results
           </h2>
         </motion.div>
@@ -101,10 +101,10 @@ const EvaluationSection = () => {
         >
           {stats.map((s) => (
             <div key={s.label} className="border border-border p-5">
-              <span className="text-3xl md:text-4xl font-black tracking-tight text-foreground block">
+              <span className="text-3xl md:text-4xl font-black text-foreground block">
                 {s.value}
               </span>
-              <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground leading-snug mt-1 block">
+              <span className="text-muted-foreground leading-snug mt-1 block t-label">
                 {s.label}
               </span>
             </div>
@@ -117,7 +117,7 @@ const EvaluationSection = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.5, ease }}
-          className="text-base text-muted-foreground leading-relaxed max-w-3xl mb-16"
+          className="text-muted-foreground max-w-3xl mb-16 t-body"
         >
           Three separate four-week evaluations, one per product. Owners scored their own dogs at day 0 and again at week 4, and sent video or photographs at both. The Joint study used the Helsinki Chronic Pain Index, a validated canine pain instrument.
         </motion.p>
@@ -182,10 +182,10 @@ const EvaluationSection = () => {
           transition={{ duration: 0.6, ease }}
           className="border-t border-border pt-10 mb-10"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="text-muted-foreground block mb-4 t-label">
             Limits
           </span>
-          <p className="text-sm text-muted-foreground leading-relaxed max-w-3xl">
+          <p className="text-muted-foreground max-w-3xl t-body">
             This was a field evaluation, not a clinical trial. Sixty-eight dogs, no placebo group, no randomisation, owners knew what their dog was taking, and everything except the videos was owner-reported. Four weeks is enough to see a change in comfort and digestion, and it is short for coat. We are publishing what we found rather than only the parts that suit us.
           </p>
         </motion.div>
