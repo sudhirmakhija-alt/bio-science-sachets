@@ -1,3 +1,4 @@
+import { PACK_PRICES } from "@/data/pricing";
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useCart } from "@/components/CartContext";
@@ -708,7 +709,7 @@ const DiagnosticTool = () => {
                           Choose a pack · {sachetLabel}/day{displayName ? ` for ${displayName}` : ""}
                         </div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px" }}>
-                          {([[30, rec?.primary === "joint" ? 2099 : 1999], [60, rec?.primary === "joint" ? 3199 : 2999]] as [PackSize, number][]).map(([n, price]) => {
+                          {([[30, PACK_PRICES[rec?.primary ?? "joint"][30]], [60, PACK_PRICES[rec?.primary ?? "joint"][60]]] as [PackSize, number][]).map(([n, price]) => {
                             const days = Math.floor(n / sachets);
                             const best = n === recPack;
                             return (

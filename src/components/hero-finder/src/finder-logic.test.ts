@@ -45,3 +45,13 @@ describe("pack parts", () => {
     expect(packsPerMonthParts(4)).toEqual([{ count: "two", size: "60-sachet" }]);
   });
 });
+
+import { costPerDay } from "./data";
+describe("cost per day uses the packs we tell them to buy", () => {
+  it("adds up", () => {
+    expect(costPerDay(3, "joint")).toBe(177); // 3199 + 2099
+    expect(costPerDay(1, "gut")).toBe(67); // 1999
+    expect(costPerDay(2, "vital")).toBe(100); // 2999
+    expect(costPerDay(4, "joint")).toBe(213); // 2 x 3199
+  });
+});

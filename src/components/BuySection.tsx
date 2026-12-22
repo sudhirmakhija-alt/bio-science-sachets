@@ -1,3 +1,4 @@
+import { PACK_PRICES, perSachet } from "@/data/pricing";
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, ShieldCheck, MapPin, ShoppingBag } from "lucide-react";
@@ -24,8 +25,8 @@ const products: BuyProduct[] = [
     system: "JOINT SYSTEM",
     color: "joint",
     packs: [
-      { sachets: 60, price: 3199, perSachet: 53.32, recommended: true },
-      { sachets: 30, price: 2099, perSachet: 69.97 },
+      { sachets: 60, price: PACK_PRICES.joint[60], perSachet: perSachet(PACK_PRICES.joint[60], 60), recommended: true },
+      { sachets: 30, price: PACK_PRICES.joint[30], perSachet: perSachet(PACK_PRICES.joint[30], 30) },
     ],
   },
   {
@@ -33,8 +34,8 @@ const products: BuyProduct[] = [
     system: "GUT SYSTEM",
     color: "gut",
     packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1999, perSachet: 66.63 },
+      { sachets: 60, price: PACK_PRICES.gut[60], perSachet: perSachet(PACK_PRICES.gut[60], 60), recommended: true },
+      { sachets: 30, price: PACK_PRICES.gut[30], perSachet: perSachet(PACK_PRICES.gut[30], 30) },
     ],
   },
   {
@@ -42,8 +43,8 @@ const products: BuyProduct[] = [
     system: "VITAL SYSTEM",
     color: "vital",
     packs: [
-      { sachets: 60, price: 2999, perSachet: 49.98, recommended: true },
-      { sachets: 30, price: 1999, perSachet: 66.63 },
+      { sachets: 60, price: PACK_PRICES.vital[60], perSachet: perSachet(PACK_PRICES.vital[60], 60), recommended: true },
+      { sachets: 30, price: PACK_PRICES.vital[30], perSachet: perSachet(PACK_PRICES.vital[30], 30) },
     ],
   },
 ];

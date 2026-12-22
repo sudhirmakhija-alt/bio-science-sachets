@@ -132,7 +132,7 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
             <p className="hf-dose-small">
               {dose ? (
                 <>
-                  <span className="hf-dose-row">Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single daily meal.</span>
+                  <span className="hf-dose-row">Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single{"\u00a0daily\u00a0meal."}</span>
                   <span className="hf-dose-row">
                     That's{" "}
                     {packsPerMonthParts(dose.sachetsPerDay).map((pk, i) => (
@@ -141,7 +141,7 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
                         <b>{pk.count}</b> {pk.size}
                       </span>
                     ))}{" "}
-                    {(() => { const pp = packsPerMonthParts(dose.sachetsPerDay); return pp.length === 1 && pp[0].count !== "one" ? "packs" : "pack"; })()} a month.
+                    {(() => { const pp = packsPerMonthParts(dose.sachetsPerDay); return pp.length === 1 && pp[0].count !== "one" ? "packs" : "pack"; })()}{"\u00a0a\u00a0month."}
                   </span>
                 </>
               ) : (

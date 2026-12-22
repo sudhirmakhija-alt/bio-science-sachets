@@ -1,3 +1,4 @@
+import { PACK_PRICES } from "../../../data/pricing";
 import jointPack from "../assets/joint-pack.webp";
 import gutPack from "../assets/gut-pack.webp";
 import vitalPack from "../assets/vital-pack.webp";
@@ -125,9 +126,8 @@ export const WEIGHT_MIN = 2;
 export const WEIGHT_MAX = 60;
 export const WEIGHT_STEPS = ["Toy", "Small", "Medium", "Large", "Giant"];
 
-/** Pack pricing, used for "cost per day". 60 sachets: 2,999 rupees; Joint Balance+ 3,199. */
-export const PACK_PRICE = 2999;
-export const JOINT_PACK_PRICE = 3199;
+/** Pack pricing comes from the site's one price list. PACK_PRICE is the Gut and Vital 60-sachet price. */
+export const PACK_PRICE = PACK_PRICES.gut[60];
 export const PACK_SACHETS = 60;
 
 export interface DoseBand {
@@ -223,8 +223,14 @@ export function sachetsPerMonth(sachetsPerDay: number): number {
   return sachetsPerDay * 30;
 }
 
-export function costPerDay(sachetsPerDay: number, product?: ProductKey): number {
-  return Math.round((sachetsPerDay * (product === "joint" ? JOINT_PACK_PRICE : PACK_PRICE)) / PACK_SACHETS);
+/** Real cost per day: the packs we tell them to buy for a 30 day month, divided by 30. */
+export function costPerDay(sachetsPerDay: number, product: ProductKey = "gut"): number {
+  const prices = PACK_PRICES[product];
+  const month = packsPerMonthParts(sachetsPerDay).reduce(
+    (sum, pk) => sum + (WORDS_PACK.indexOf(pk.count) || Number(pk.count)) * prices[pk.size === "60-sachet" ? 60 : 30],
+    0,
+  );
+  return Math.round(month / 30);
 }
 
 const WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
