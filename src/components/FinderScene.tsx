@@ -225,7 +225,7 @@ const PinnedScene = () => {
       {/* Anchor for #find-your-formula links: lands exactly on the locked state. */}
       <div id="find-your-formula" aria-hidden className="absolute left-0 w-px h-px" style={{ top: `calc(${runway} * ${P_LOCK})`, scrollMarginTop: `${NAVBAR_H}px` }} />
 
-      <div ref={boxRef} className="sticky overflow-hidden" style={{ top: NAVBAR_H, height: `calc(100vh - ${NAVBAR_H}px)`, backgroundColor: "#fff" }}>
+      <div ref={boxRef} className="hf-pinned sticky overflow-hidden" style={{ top: NAVBAR_H, height: `calc(100vh - ${NAVBAR_H}px)`, backgroundColor: "#fff" }}>
         <div ref={finderRef} style={{ opacity: 0, pointerEvents: "none" }}>
           <FindYourFormula anchorId={null} packImages={PACKS} />
         </div>
