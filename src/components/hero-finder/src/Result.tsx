@@ -126,9 +126,8 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
             <p className="hf-dose-small">
               {dose ? (
                 <>
-                  Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single daily meal.
-                  <br />
-                  {cap(dogName)} needs {sachetsPerMonth(dose.sachetsPerDay)} sachets per month.
+                  <span className="hf-dose-row">Mix the {dose.sachetsPerDay === 1 ? "sachet" : `${dose.sachetsPerDay} sachets`} into a single daily meal.</span>
+                  <span className="hf-dose-row">{cap(dogName)} needs {sachetsPerMonth(dose.sachetsPerDay)} sachets per month.</span>
                 </>
               ) : (
                 "Check the dose for this weight on the pack label."

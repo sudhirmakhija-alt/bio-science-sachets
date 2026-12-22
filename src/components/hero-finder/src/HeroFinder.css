@@ -492,7 +492,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 8px;
+  margin-top: 10px;
   font-weight: 900;
   font-size: 28px;
   line-height: 32px;
@@ -501,11 +501,17 @@
   font-size: 22px;
 }
 .hf-dose-small {
-  margin-top: 8px !important;
+  margin-top: 10px !important;
   font-size: 17px;
   line-height: 24px;
   font-weight: 500;
   color: var(--hf-fg-2);
+}
+.hf-dose-row {
+  display: block;
+}
+.hf-dose-row + .hf-dose-row {
+  margin-top: 10px;
 }
 .hf-cost {
   margin-top: 10px !important;
