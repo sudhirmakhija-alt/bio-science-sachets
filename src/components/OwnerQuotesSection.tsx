@@ -128,23 +128,23 @@ const OwnerQuotesSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const fadeIn = (delay = 0) => ({
-    initial: prefersReducedMotion ? false : ({ opacity: 0, y: 20 } as const),
+    initial: prefersReducedMotion ? false : ({ opacity: 0 } as const),
     whileInView: prefersReducedMotion
       ? undefined
-      : ({ opacity: 1, y: 0 } as const),
+      : ({ opacity: 1 } as const),
     viewport: { once: true, margin: "-60px" as const },
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay },
   });
 
   return (
-    <section id="owner-quotes" className="section-padding bg-background">
+    <section id="owner-quotes" className="section-padding" style={{ backgroundColor: "#F5F7F2" }}>
       <div className="max-w-[1200px] mx-auto">
         {/* Header */}
         <motion.div {...fadeIn()} className="mb-14">
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="t-label block mb-3">
             From the evaluation
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground">
+          <h2 className="t-h2 text-foreground">
             What owners told us.
           </h2>
         </motion.div>
@@ -160,7 +160,7 @@ const OwnerQuotesSection = () => {
                   style={{ background: accentHsl[group.color] }}
                 />
                 <span
-                  className="text-[10px] font-semibold tracking-[0.2em] uppercase"
+                  className="t-label"
                   style={{ color: accentHsl[group.color] }}
                 >
                   {group.label}
@@ -204,7 +204,7 @@ const OwnerQuotesSection = () => {
                       aria-hidden="true"
                     />
 
-                    <blockquote className="text-base leading-relaxed text-foreground/80 flex-1 mb-5">
+                    <blockquote className="t-body text-foreground/80 flex-1 mb-5">
                       "{q.text}"
                     </blockquote>
 
@@ -222,10 +222,10 @@ const OwnerQuotesSection = () => {
 
         {/* Palatability summary */}
         <motion.div {...fadeIn(0.2)} className="mt-16">
-          <h3 className="text-lg font-bold text-foreground mb-1">
+          <h3 className="t-h3 text-foreground mb-1">
             Palatability summary
           </h3>
-          <p className="text-xs text-muted-foreground mb-5">
+          <p className="t-small text-muted-foreground mb-5">
             From the BJFE-01 evaluation. Self-reported by owners.
           </p>
 
@@ -233,7 +233,7 @@ const OwnerQuotesSection = () => {
             <table className="w-full text-sm">
               <thead>
                 <tr className="border-b border-border bg-muted/30">
-                  <th className="text-left py-3 px-4 text-xs font-semibold text-muted-foreground/70 uppercase tracking-wider">
+                  <th className="t-label text-left py-3 px-4">
                     &nbsp;
                   </th>
                   {(
@@ -245,7 +245,7 @@ const OwnerQuotesSection = () => {
                   ).map(([label, color]) => (
                     <th
                       key={color}
-                      className="text-center py-3 px-4 text-xs font-semibold uppercase tracking-wider"
+                      className="t-label text-center py-3 px-4"
                       style={{ color: accentHsl[color] }}
                     >
                       {label}
@@ -283,7 +283,7 @@ const OwnerQuotesSection = () => {
         </motion.div>
 
         {/* Disclaimer */}
-        <p className="text-xs text-muted-foreground/40 text-center mt-10">
+        <p className="t-small text-muted-foreground text-center mt-10">
           Complementary feed only. No therapeutic claims.
         </p>
       </div>

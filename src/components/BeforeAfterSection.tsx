@@ -92,14 +92,14 @@ const ImagePlaceholder = ({ label, src }: { label: string; src?: string }) =>
   src ? (
     <div className="flex-1 relative rounded-lg overflow-hidden aspect-[4/3]">
       <img src={src} alt="" className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
-      <span className="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-background/85 text-[9px] font-bold tracking-wider uppercase text-foreground">
+      <span className="t-label absolute bottom-2 left-2 px-2 py-0.5 rounded bg-background/85 text-foreground">
         {label}
       </span>
     </div>
   ) : (
-    <div className="flex-1 bg-neutral-200 rounded-lg flex flex-col items-center justify-center gap-2 min-h-[140px]">
-      <Camera className="w-5 h-5 text-neutral-400" />
-      <span className="text-[10px] font-semibold tracking-wider uppercase text-neutral-400">{label}</span>
+    <div className="flex-1 bg-muted rounded-lg flex flex-col items-center justify-center gap-2 min-h-[140px]">
+      <Camera className="w-5 h-5 text-muted-foreground" />
+      <span className="t-label">{label}</span>
     </div>
   );
 
@@ -115,7 +115,7 @@ const ComparisonCardComponent = ({
   <motion.div
     layout
     initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
-    animate={{ opacity: 1, y: 0 }}
+    animate={{ opacity: 1 }}
     exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12 }}
     transition={{
       duration: 0.5,
@@ -142,7 +142,7 @@ const ComparisonCardComponent = ({
           style={{ background: accentHsl[card.product] }}
         />
         <span
-          className="text-[9px] font-semibold tracking-[0.18em] uppercase"
+          className="t-label"
           style={{ color: accentHsl[card.product] }}
         >
           {card.productLabel}
@@ -151,7 +151,7 @@ const ComparisonCardComponent = ({
       <h4 className="text-base font-bold text-foreground leading-tight mb-1">
         {card.dogName}, {card.breed}, {card.age}.
       </h4>
-      <p className="text-sm text-muted-foreground leading-relaxed">
+      <p className="t-body text-muted-foreground">
         {card.metric}
       </p>
     </div>
@@ -168,8 +168,8 @@ const BeforeAfterSection = () => {
       : comparisons.filter((c) => c.product === activeFilter);
 
   return (
-    <section id="before-after" className="section-padding bg-stone-50">
-      <div className="max-w-[1400px] mx-auto">
+    <section id="before-after" className="section-padding bg-background">
+      <div className="max-w-[1280px] mx-auto">
         {/* Header */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
@@ -177,16 +177,16 @@ const BeforeAfterSection = () => {
             prefersReducedMotion ? undefined : { opacity: 1, y: 0 }
           }
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
           className="mb-10"
         >
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="t-label block mb-3">
             Results
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-foreground mb-4">
+          <h2 className="t-h2 text-foreground mb-4">
             What four weeks looks like.
           </h2>
-          <p className="text-sm text-muted-foreground max-w-2xl leading-relaxed">
+          <p className="t-body text-muted-foreground max-w-2xl">
             120 before-and-after pairs, shot by owners on their own phones, same
             spot and same time of day four weeks apart.
           </p>
@@ -252,8 +252,8 @@ const BeforeAfterSection = () => {
           initial={prefersReducedMotion ? false : { opacity: 0 }}
           whileInView={prefersReducedMotion ? undefined : { opacity: 1 }}
           viewport={{ once: true, margin: "-20px" }}
-          transition={{ duration: 0.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="text-xs text-muted-foreground/50 text-center mt-10 max-w-lg mx-auto italic"
+          transition={{ duration: 0.3, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="t-small text-muted-foreground text-center mt-10 max-w-lg mx-auto italic"
         >
           No music, no slow motion, no colour grading. The rawness is the
           point.

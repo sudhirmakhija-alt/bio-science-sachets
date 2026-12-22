@@ -26,17 +26,17 @@ const STANDARDS = [
   },
 ];
 
-const reveal = { initial: false as const, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
+const reveal = { initial: false as const, whileInView: { opacity: 1 }, viewport: { once: true } };
 
 const StandardsSection = () => (
   <section id="standards" className="section-padding bg-brand text-background">
-    <div className="max-w-[1400px] mx-auto">
+    <div className="max-w-[1280px] mx-auto">
       <motion.div {...reveal} className="mb-12 max-w-[1100px]">
-        <span className="text-xs font-medium tracking-[0.3em] uppercase text-background/50 block mb-4">How we formulate</span>
-        <h2 className="text-3xl md:text-5xl font-black tracking-[-0.03em] leading-[1.05]">
+        <span className="t-label-dark block mb-3">How we formulate</span>
+        <h2 className="t-h2">
           Every ingredient has a role. Dosed to genuinely make a difference to your dog.
         </h2>
-        <p className="mt-5 text-base text-background/65 leading-relaxed max-w-[900px]">
+        <p className="t-body mt-5 text-background/65 max-w-[900px]">
           Nothing goes into a sachet because it sounds good on a label. It goes in because a canine study showed it works, at the amount that study used, and because a 2g sachet can actually carry that amount.
         </p>
       </motion.div>
@@ -45,8 +45,8 @@ const StandardsSection = () => (
       <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-background/15 rounded-lg overflow-hidden mb-14">
         {PILLARS.map((p, i) => (
           <motion.div key={p.title} {...reveal} transition={{ delay: i * 0.06 }} className="bg-brand p-6">
-            <div className="text-lg font-black tracking-[-0.02em] mb-1.5">{p.title}</div>
-            <p className="text-sm text-background/60 leading-relaxed">{p.text}</p>
+            <div className="t-h3 mb-1.5">{p.title}</div>
+            <p className="t-body text-background/60">{p.text}</p>
           </motion.div>
         ))}
       </div>
@@ -59,27 +59,27 @@ const StandardsSection = () => (
 
       {/* Two standards */}
       <motion.div {...reveal} className="mb-6">
-        <span className="text-xs font-medium tracking-[0.3em] uppercase text-background/50 block">The two standards we formulate to</span>
+        <span className="t-label-dark block">The two standards we formulate to</span>
       </motion.div>
       <div className="grid md:grid-cols-2 gap-6">
         {STANDARDS.map((s, i) => (
           <motion.div key={s.abbr} {...reveal} transition={{ delay: i * 0.08 }} className="border border-background/15 rounded-lg p-7 md:p-8">
-            <div className={`text-4xl md:text-5xl font-black tracking-[-0.03em] ${s.color}`}>{s.abbr}</div>
-            <div className="text-[11px] tracking-[0.18em] uppercase text-background/50 mt-1.5 mb-5">{s.name}</div>
-            <p className="text-sm text-background/65 leading-relaxed mb-5">{s.what}</p>
+            <div className={`t-h2 ${s.color}`}>{s.abbr}</div>
+            <div className="t-label-dark mt-1.5 mb-5">{s.name}</div>
+            <p className="t-body text-background/65 mb-5">{s.what}</p>
             <div className="border-t border-background/15 pt-4">
-              <div className="text-[10px] font-bold tracking-[0.2em] uppercase text-background/50 mb-1.5">What it means for your dog</div>
-              <p className="text-base font-semibold leading-snug">{s.means}</p>
+              <div className="t-label-dark mb-1.5">What it means for your dog</div>
+              <p className="t-body font-semibold">{s.means}</p>
             </div>
           </motion.div>
         ))}
       </div>
 
       <motion.div {...reveal} className="mt-10">
-        <p className="text-xl md:text-2xl font-black tracking-[-0.02em] leading-tight">
+        <p className="text-xl md:text-2xl font-black leading-tight">
           Formulated to both. <span className="text-background/60 font-semibold">Manufactured in WHO-GMP+ and FAMI-QS certified facilities.</span>
         </p>
-        <p className="mt-3 text-sm text-background/60 leading-relaxed">
+        <p className="t-body mt-3 text-background/60">
           Most supplements sold in India reference neither. We publish which standards we follow so your vet can check.
         </p>
       </motion.div>

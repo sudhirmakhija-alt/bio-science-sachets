@@ -102,8 +102,46 @@
     border: 1px solid hsla(var(--glass-border));
   }
 
+  /* ─── Design review site (22 Dec 2026): one container, one rhythm ──────
+     Side padding 20 / 32 / 48 / 64 px; content max 1280 px; sections
+     64 px top and bottom on phones, 96 px from 1024 px.                  */
   .section-padding {
-    @apply px-5 py-12 md:px-12 md:py-20 lg:px-24 lg:py-24 xl:px-32;
+    @apply px-5 py-16 md:px-8 lg:px-12 lg:py-24 xl:px-16;
+  }
+  .site-container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 20px;
+    padding-right: 20px;
+    max-width: 1320px;
+  }
+  @media (min-width: 768px)  { .site-container { padding-left: 32px; padding-right: 32px; max-width: 1344px; } }
+  @media (min-width: 1024px) { .site-container { padding-left: 48px; padding-right: 48px; max-width: 1376px; } }
+  @media (min-width: 1280px) { .site-container { padding-left: 64px; padding-right: 64px; max-width: 1408px; } }
+
+  /* ─── Type scale: eight sizes for the whole site ─────────────────────── */
+  .t-h1 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: 0; }
+  .t-h2 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 28px; line-height: 1.08; letter-spacing: 0; }
+  .t-h3 { font-family: 'Barlow', system-ui, sans-serif; font-weight: 900; font-size: 18px; line-height: 1.2; letter-spacing: 0; }
+  .t-num { font-family: 'Barlow Condensed', 'Barlow', system-ui, sans-serif; font-weight: 800; font-size: 28px; line-height: 1; letter-spacing: 0; }
+  .t-lede { font-size: 16px; line-height: 1.55; max-width: 64ch; }
+  .t-body { font-size: 15px; line-height: 1.6; }
+  .t-small { font-size: 13px; line-height: 1.5; }
+  .t-label { font-size: 11px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: hsl(var(--muted-foreground)); }
+  .t-label-dark { font-size: 11px; line-height: 1.4; font-weight: 600; text-transform: uppercase; letter-spacing: 0.16em; color: hsl(var(--background) / 0.6); }
+  @media (min-width: 768px) {
+    .t-h1 { font-size: 48px; }
+    .t-h2 { font-size: 36px; }
+    .t-h3 { font-size: 20px; }
+  }
+  @media (min-width: 1024px) {
+    .t-h1 { font-size: 64px; line-height: 0.98; }
+    .t-h2 { font-size: 44px; line-height: 1.04; }
+    .t-h3 { font-size: 22px; }
+    .t-num { font-size: 36px; }
+    .t-lede { font-size: 18px; }
+    .t-body { font-size: 16px; }
   }
 
   .tier-joint {
@@ -227,13 +265,11 @@
   /* Scroll-reveal — see src/hooks/use-scroll-reveal.ts */
   [data-reveal] {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 500ms ease-out, transform 500ms ease-out;
-    will-change: opacity, transform;
+    transition: opacity 300ms ease-out;
+    will-change: opacity;
   }
   [data-reveal][data-revealed="true"] {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
@@ -312,3 +348,12 @@
 /* Ingredient figures: generated SVGs scale to their container */
 .ingredient-figure svg { width: 100%; height: auto; display: block; }
 
+
+/* ─── Keyboard focus (design review site) ─────────────────────────────── */
+a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid hsl(var(--brand));
+  outline-offset: 2px;
+}
+.bg-brand a:focus-visible, .bg-brand button:focus-visible, .bg-brand input:focus-visible, .bg-brand textarea:focus-visible {
+  outline-color: hsl(var(--background));
+}

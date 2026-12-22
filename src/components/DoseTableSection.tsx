@@ -51,52 +51,52 @@ const DoseTableSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="dose-table" className="section-padding" style={{ backgroundColor: "#ffffff" }}>
-      <div className="max-w-[1400px] mx-auto">
+    <section id="dose-table" className="section-padding" style={{ backgroundColor: "#FBFAF8" }}>
+      <div className="max-w-[1280px] mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
-          className="mb-16"
+          transition={{ duration: 0.3, ease }}
+          className="mb-10 lg:mb-14"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="t-label block mb-3">
             Dose transparency
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="t-h2 text-foreground">
             The arithmetic behind the results.
           </h2>
-          <p className="text-base text-muted-foreground leading-relaxed mt-4 max-w-2xl">
+          <p className="t-body text-muted-foreground mt-4 max-w-2xl">
             For a 10 kg and a 25 kg dog, against the published canine therapeutic range.
           </p>
         </motion.div>
 
         {/* Table */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{
             duration: 0.5,
             ease,
             delay: prefersReducedMotion ? 0 : 0.1,
           }}
-          className="overflow-x-auto mb-12"
+          className="hidden sm:block overflow-x-auto mb-12"
         >
           <table className="w-full text-left border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b-2 border-foreground">
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="t-label py-4 pr-6">
                   Active
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="t-label py-4 pr-6">
                   Published canine range
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6">
+                <th className="t-label py-4 pr-6">
                   10 kg dog, 1 sachet
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4">
+                <th className="t-label py-4">
                   25 kg dog, 2 sachets
                 </th>
               </tr>
@@ -145,12 +145,41 @@ const DoseTableSection = () => {
           </table>
         </motion.div>
 
+        {/* Phone: each row as a stacked card instead of a sideways-scrolling table */}
+        <div className="sm:hidden space-y-3 mb-12">
+          {rows.map((row) => (
+            <div key={row.active} className="rounded-lg border border-border bg-background p-4">
+              <div className="t-body font-semibold text-foreground mb-2">{row.active}</div>
+              <dl className="space-y-1.5 t-small">
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">Published canine range</dt>
+                  <dd className="font-mono text-muted-foreground text-right">{row.range}</dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">10 kg dog, 1 sachet</dt>
+                  <dd className={`inline-flex items-center gap-1.5 font-mono font-medium text-right ${row.inRange10 ? "text-foreground" : "text-muted-foreground"}`}>
+                    {row.inRange10 && <span className="w-2 h-2 rounded-full bg-gut shrink-0" />}
+                    {row.dose10}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-muted-foreground">25 kg dog, 2 sachets</dt>
+                  <dd className={`inline-flex items-center gap-1.5 font-mono font-medium text-right ${row.inRange25 ? "text-foreground" : "text-muted-foreground"}`}>
+                    {row.inRange25 && <span className="w-2 h-2 rounded-full bg-gut shrink-0" />}
+                    {row.dose25}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          ))}
+        </div>
+
         {/* Legend */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease }}
+          transition={{ duration: 0.3, ease }}
           className="flex items-center gap-2 mb-12"
         >
           <span className="w-2 h-2 rounded-full bg-gut shrink-0" />
@@ -161,21 +190,21 @@ const DoseTableSection = () => {
 
         {/* Check it for your dog */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.3, ease }}
         >
           <DoseCalculator />
         </motion.div>
 
         {/* Note */}
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.5, ease }}
-          className="text-xs text-muted-foreground/70 mt-6"
+          transition={{ duration: 0.3, ease }}
+          className="t-small text-muted-foreground mt-6"
         >
           Position within a range, not a percentage of a floor.
         </motion.p>

@@ -37,15 +37,15 @@ const IngredientFigures = () => {
   };
 
   return (
-    <div className="mt-24 pt-16 border-t border-background/10">
-      <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs font-medium tracking-[0.3em] uppercase text-background/50 block mb-4">
+    <div className="mt-16 lg:mt-24 pt-14 border-t border-border">
+      <div className="max-w-2xl">
+        <span className="t-label block mb-3">
           Down to the molecule
         </span>
-        <h2 className="text-2xl md:text-4xl font-black text-background leading-[1.05]">
+        <h2 className="t-h2 text-foreground">
           Every active, drawn from its published structure.
         </h2>
-        <p className="text-sm md:text-base text-background/60 mt-4 leading-relaxed">
+        <p className="t-body text-muted-foreground mt-4">
           Structures from PubChem. Amounts are per sachet.
         </p>
       </div>
@@ -53,7 +53,7 @@ const IngredientFigures = () => {
       <div
         role="tablist"
         aria-label="Product"
-        className="mt-10 flex flex-wrap gap-2 justify-center"
+        className="mt-10 flex flex-wrap gap-2"
       >
         {PRODUCTS.map((p) => {
           const on = p.id === product;
@@ -63,11 +63,11 @@ const IngredientFigures = () => {
               role="tab"
               aria-selected={on}
               onClick={() => pick(p.id)}
-              className="px-4 py-2 rounded-full text-xs font-semibold tracking-wide border transition-colors duration-200"
+              className="px-4 h-11 rounded-full text-[13px] font-semibold tracking-wide border transition-colors duration-200"
               style={{
-                borderColor: on ? `hsl(var(--${p.id}))` : "hsl(var(--background) / 0.2)",
+                borderColor: on ? `hsl(var(--${p.id}))` : "hsl(var(--border))",
                 background: on ? `hsl(var(--${p.id}) / 0.16)` : "transparent",
-                color: on ? `hsl(var(--background))` : "hsl(var(--background) / 0.6)",
+                color: on ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
               }}
             >
               {p.name}
@@ -76,7 +76,7 @@ const IngredientFigures = () => {
         })}
       </div>
 
-      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 justify-center">
+      <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
         {figs.map((f) => {
           const on = f.key === active?.key;
           return (
@@ -84,10 +84,10 @@ const IngredientFigures = () => {
               key={f.key}
               onClick={() => setKey(f.key)}
               aria-pressed={on}
-              className="font-mono text-[11px] uppercase tracking-[0.08em] py-1 border-b transition-colors duration-200"
+              className="t-label py-3 border-b transition-colors duration-200"
               style={{
                 borderColor: on ? `hsl(var(--${product}))` : "transparent",
-                color: on ? "hsl(var(--background))" : "hsl(var(--background) / 0.5)",
+                color: on ? "hsl(var(--foreground))" : "hsl(var(--muted-foreground))",
               }}
             >
               {f.chip}
@@ -100,11 +100,11 @@ const IngredientFigures = () => {
         <div key={active.key} className="mt-6 animate-in fade-in duration-500">
           {/* Trusted, build-time SVG generated from our own scripts. */}
           <div
-            className="ingredient-figure md:hidden rounded-2xl border border-background/10 max-w-[440px] mx-auto"
+            className="ingredient-figure md:hidden bg-brand rounded-2xl border border-border max-w-[440px] mx-auto"
             dangerouslySetInnerHTML={{ __html: svgFor(active, true) }}
           />
           <div
-            className="ingredient-figure hidden md:block rounded-2xl border border-background/10"
+            className="ingredient-figure hidden md:block bg-brand rounded-2xl border border-border"
             dangerouslySetInnerHTML={{ __html: svgFor(active) }}
           />
         </div>

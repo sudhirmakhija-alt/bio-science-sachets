@@ -63,15 +63,15 @@ const articles: Article[] = [
 
 const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; hero?: boolean; delay?: number }) => (
   <motion.div
-    initial={{ opacity: 0, transform: "translateY(20px)" }}
-    whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+    initial={{ opacity: 0 }}
+    whileInView={{ opacity: 1 }}
     viewport={{ once: true, margin: "-60px" }}
     transition={{ duration: 0.55, delay, ease: [0.16, 1, 0.3, 1] }}
     className="group"
   >
     <Link
       to={`/blog/${article.slug}`}
-      className={`relative flex flex-col overflow-hidden rounded-2xl bg-brand-raised text-left shadow-md transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40 ${
+      className={`relative flex flex-col overflow-hidden rounded-2xl bg-card border border-border text-left card-lift ${
         hero ? "" : "h-[480px]"
       }`}
     >
@@ -85,21 +85,18 @@ const ArticleCard = ({ article, hero = false, delay = 0 }: { article: Article; h
           style={{ objectPosition: article.imagePosition ?? (hero ? "center top" : "top") }}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-raised/80 via-brand-raised/20 to-transparent" />
-      </div>
+              </div>
       <div className="flex flex-1 flex-col gap-3 p-6 md:p-8">
-        <span className="inline-flex w-fit items-center rounded-full bg-gut/15 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gut">
+        <span className="t-label inline-flex w-fit items-center rounded-full bg-muted px-3 py-1 text-foreground">
           {article.category}
         </span>
         <h3
-          className={`font-black tracking-tight text-white ${
-            hero ? "text-2xl md:text-4xl leading-[1.15]" : "text-lg md:text-xl leading-snug"
-          }`}
+          className="t-h3 text-foreground"
         >
           {article.title}
         </h3>
-        <p className="line-clamp-2 text-sm leading-relaxed text-gray-400">{article.excerpt}</p>
-        <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-gut transition-colors duration-150 group-hover:text-gut/70">
+        <p className="t-body line-clamp-2 text-muted-foreground">{article.excerpt}</p>
+        <span className="mt-auto inline-flex items-center gap-2 pt-2 text-sm font-semibold text-foreground transition-colors duration-150 group-hover:text-foreground/70">
           Read article
           <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-1" />
         </span>
@@ -112,29 +109,29 @@ const JournalSection = () => {
   const [hero, ...rest] = articles;
 
   return (
-    <section id="journal" className="-mt-px section-padding bg-brand">
-      <div className="mx-auto max-w-[1400px]">
+    <section id="journal" className="section-padding" style={{ backgroundColor: "#F5F7F2" }}>
+      <div className="mx-auto max-w-[1280px]">
         <motion.div
-          initial={{ opacity: 0, transform: "translateY(20px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-6 md:mb-8"
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10 lg:mb-14"
         >
-          <span className="mb-4 block text-[11px] font-medium uppercase tracking-[0.25em] text-gray-500/70">
+          <span className="t-label mb-3 block">
             From the Journal
           </span>
-          <h2 className="text-4xl font-black tracking-[-0.03em] text-white md:text-5xl">
+          <h2 className="t-h2 text-foreground">
             Things worth knowing about your dog
           </h2>
-          <p className="mt-4 text-base text-gray-500 md:text-lg">
+          <p className="t-lede mt-4 text-muted-foreground">
             No jargon. No fluff. Just useful things.
           </p>
         </motion.div>
 
-        <div className="grid gap-6 md:gap-8">
+        <div className="grid gap-4 lg:gap-6">
           <ArticleCard article={hero} hero delay={0} />
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-6">
             {rest.map((article, i) => (
               <ArticleCard key={article.id} article={article} delay={i * 0.06} />
             ))}

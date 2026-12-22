@@ -5,10 +5,10 @@ import { useNavigate } from "react-router-dom";
 import originDog from "@/assets/origin-dog.png";
 
 const taglines = [
-  { word: "Science-Backed", color: "hsl(205, 55%, 60%)" },   // joint blue
-  { word: "Vet-Approved", color: "hsl(348, 52%, 64%)" },     // vital rose
-  { word: "Precise-Dosed", color: "hsl(136, 40%, 54%)" },    // gut green
-  { word: "Evidence-Based", color: "hsl(0, 0%, 62%)" },      // light grey
+  { word: "Science-Backed", color: "#2F6E9E" },   // joint blue
+  { word: "Vet-Approved", color: "#A8455A" },     // vital rose
+  { word: "Precise-Dosed", color: "#2F7A45" },    // gut green
+  { word: "Evidence-Based", color: "#1C1A17" },      // light grey
 ];
 
 const CYCLE_MS = 3200;
@@ -56,8 +56,8 @@ const CinematicHero = () => {
   return (
     <section
       ref={containerRef}
-      className="relative z-[3] h-screen w-full overflow-hidden select-none"
-      style={{ background: "#f8f7f4" }}
+      className="relative z-[3] h-[100svh] w-full overflow-hidden select-none"
+      style={{ background: "#FBFAF8" }}
     >
       {/* Dog portrait — large, prominent */}
       <motion.div
@@ -82,97 +82,70 @@ const CinematicHero = () => {
       <div
         className="absolute inset-0 z-[1] pointer-events-none md:hidden"
         style={{
-          background: "linear-gradient(to right, #f8f7f4 20%, rgba(248,247,244,0.85) 50%, transparent 80%)",
+          background: "linear-gradient(to right, #FBFAF8 20%, rgba(248,247,244,0.85) 50%, transparent 80%)",
         }}
       />
       {/* Desktop: subtler left fade */}
       <div
         className="absolute inset-0 z-[1] pointer-events-none hidden md:block"
         style={{
-          background: "linear-gradient(to right, #f8f7f4 10%, rgba(248,247,244,0.7) 35%, transparent 60%)",
+          background: "linear-gradient(to right, #FBFAF8 10%, rgba(248,247,244,0.7) 35%, transparent 60%)",
         }}
       />
       {/* Bottom fade */}
       <div
         className="absolute bottom-0 left-0 right-0 h-32 z-[1] pointer-events-none"
-        style={{ background: "linear-gradient(to top, #f8f7f4 0%, transparent 100%)" }}
+        style={{ background: "linear-gradient(to top, #FBFAF8 0%, transparent 100%)" }}
       />
 
-      {/* Content — left-aligned */}
+      {/* Content — left-aligned on the shared site container */}
       <motion.div
-        className="relative z-10 h-full flex flex-col justify-center px-8 md:px-16 lg:px-24 max-w-[720px]"
+        className="relative z-10 h-full site-container flex flex-col justify-center"
         style={{ x: textX, y: textY }}
       >
+        <div className="max-w-[640px]">
         {/* Eyebrow */}
         <motion.p
-          className="text-[10px] md:text-[11px] tracking-[0.3em] uppercase font-medium text-neutral-400 mb-6"
-          initial={{ opacity: 0, x: -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="t-label mb-5"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.2 }}
         >
           Canine nutrition, dosed by weight, tested on real dogs
         </motion.p>
 
-        {/* Cycling emphasis word — this is the ONLY thing that moves */}
-        <div className="h-[3rem] md:h-[4.5rem] lg:h-[5.5rem] overflow-hidden mb-1">
+        {/* Rotating word: the one thing that moves. Changes as a whole word, no blur. */}
+        <div className="h-[38px] md:h-[54px] lg:h-[70px] overflow-hidden mb-1">
           <AnimatePresence mode="wait">
             <motion.span
               key={active}
-              className="block text-[2.2rem] md:text-[3.5rem] lg:text-[4.2rem] font-black tracking-[-0.03em] leading-[1]"
+              className="t-h1 block"
               style={{ color: currentColor }}
-              initial={{ opacity: 0, y: 30, filter: "blur(8px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={{ opacity: 0, y: -20, filter: "blur(6px)" }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
             >
               {taglines[active].word}
             </motion.span>
           </AnimatePresence>
         </div>
 
-        {/* Constant headline — color wipes letter by letter */}
+        {/* Constant headline: always ink */}
         <motion.h1
-          className="relative text-[1.8rem] md:text-[3rem] lg:text-[3.6rem] font-black tracking-[-0.03em] leading-[1.1] mb-8"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="t-h1 text-foreground mb-8"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
         >
-          {"Dosed for the Dog.".split("").map((char, i) => (
-            <motion.span
-              key={`a-${i}`}
-              className="inline-block"
-              style={{ color: char === " " ? undefined : currentColor }}
-              animate={{ color: currentColor }}
-              transition={{
-                duration: 0.3,
-                delay: i * 0.03,
-                ease: "easeOut",
-              }}
-            >
-              {char === " " ? " " : char}
-            </motion.span>
-          ))}
+          Dosed for the Dog.
           <br />
-          {"Not the Owner.".split("").map((char, i) => (
-            <motion.span
-              key={`b-${i}`}
-              className="inline-block"
-              style={{ color: char === " " ? undefined : currentColor }}
-              animate={{ color: currentColor }}
-              transition={{
-                duration: 0.3,
-                delay: (i + 19) * 0.03,
-                ease: "easeOut",
-              }}
-            >
-              {char === " " ? " " : char}
-            </motion.span>
-          ))}
+          Not the Owner.
         </motion.h1>
 
-        {/* Progress bar */}
+        {/* Progress: 44 px tall tap areas around thin bars */}
         <motion.div
-          className="flex gap-1.5 mb-8"
+          className="flex gap-1.5 mb-6 -ml-1"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6, duration: 0.5 }}
@@ -181,20 +154,24 @@ const CinematicHero = () => {
             <button
               key={i}
               onClick={() => setActive(i)}
-              className="relative h-[3px] overflow-hidden rounded-full transition-all duration-500"
-              style={{ width: i === active ? 44 : 16 }}
+              className="h-11 px-1 flex items-center"
               aria-label={`Tagline ${i + 1}`}
             >
-              <div className="absolute inset-0 bg-neutral-200 rounded-full" />
-              {i === active && (
-                <motion.div
-                  className="absolute inset-0 rounded-full origin-left"
-                  style={{ backgroundColor: t.color }}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
-                />
-              )}
+              <span
+                className="relative block h-[3px] overflow-hidden rounded-full transition-all duration-500"
+                style={{ width: i === active ? 44 : 16 }}
+              >
+                <span className="absolute inset-0 bg-border rounded-full" />
+                {i === active && (
+                  <motion.span
+                    className="absolute inset-0 rounded-full origin-left"
+                    style={{ backgroundColor: t.color }}
+                    initial={{ scaleX: 0 }}
+                    animate={{ scaleX: 1 }}
+                    transition={{ duration: CYCLE_MS / 1000, ease: "linear" }}
+                  />
+                )}
+              </span>
             </button>
           ))}
         </motion.div>
@@ -202,24 +179,19 @@ const CinematicHero = () => {
         {/* CTA */}
         <motion.button
           onClick={scrollDown}
-          className="group flex items-center gap-2 text-[11px] tracking-[0.2em] uppercase font-semibold text-neutral-400 hover:text-neutral-700 transition-colors duration-300"
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="t-label group flex items-center gap-2 py-3 hover:text-foreground transition-colors duration-300"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.8, duration: 0.6 }}
         >
           See the results
-          <motion.span
-            className="inline-block"
-            animate={{ y: [0, 3, 0] }}
-            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-          >
-            <ChevronDown size={14} strokeWidth={2} />
-          </motion.span>
+          <ChevronDown size={14} strokeWidth={2} />
         </motion.button>
+        </div>
       </motion.div>
 
       {/* Top edge fade */}
-      <div className="absolute top-0 left-0 right-0 h-20 z-[2] pointer-events-none" style={{ background: "linear-gradient(to bottom, #f8f7f4 0%, transparent 100%)" }} />
+      <div className="absolute top-0 left-0 right-0 h-20 z-[2] pointer-events-none" style={{ background: "linear-gradient(to bottom, #FBFAF8 0%, transparent 100%)" }} />
     </section>
   );
 };

@@ -13,15 +13,15 @@ interface StageColors {
 }
 
 const STAGE_COLORS: Record<string, StageColors> = {
-  hero:     { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.9,  lineOpacity: 0.35, glowNode: "#8090a0", glowOpacity: 0.5  },
-  xray:     { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
-  origin:   { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.7,  lineOpacity: 0.25, glowNode: "#8090a0", glowOpacity: 0.35 },
-  vital:    { node: "#e8a090", line: "#e8a090", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#d08070", glowOpacity: 0.5  },
+  hero:     { node: "#cfc9c2", line: "#cfc9c2", nodeOpacity: 0.9,  lineOpacity: 0.35, glowNode: "#b8b0a6", glowOpacity: 0.5  },
+  xray:     { node: "#cfc9c2", line: "#cfc9c2", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#b8b0a6", glowOpacity: 0.45 },
+  origin:   { node: "#cfc9c2", line: "#cfc9c2", nodeOpacity: 0.7,  lineOpacity: 0.25, glowNode: "#b8b0a6", glowOpacity: 0.35 },
+  vital:    { node: "#d37387", line: "#d37387", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#b85d70", glowOpacity: 0.5  },
   gut:      { node: "#70c880", line: "#70c880", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#50b060", glowOpacity: 0.5  },
   joint:    { node: "#80b8e0", line: "#80b8e0", nodeOpacity: 0.85, lineOpacity: 0.35, glowNode: "#6098c8", glowOpacity: 0.5  },
-  dosing:   { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
+  dosing:   { node: "#cfc9c2", line: "#cfc9c2", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#b8b0a6", glowOpacity: 0.45 },
   science:  { node: "#50b878", line: "#50b878", nodeOpacity: 0.95, lineOpacity: 0.45, glowNode: "#40a068", glowOpacity: 0.6  },
-  products: { node: "#a0a8b4", line: "#a0a8b4", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#8090a0", glowOpacity: 0.45 },
+  products: { node: "#cfc9c2", line: "#cfc9c2", nodeOpacity: 0.8,  lineOpacity: 0.30, glowNode: "#b8b0a6", glowOpacity: 0.45 },
 };
 
 // ─── Node interface ────────────────────────────────────────────────────────────

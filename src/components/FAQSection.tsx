@@ -51,40 +51,40 @@ const faqs = [
 
 const FAQSection = () => {
   return (
-    <section id="faq" className="section-padding backdrop-blur-sm" style={{ backgroundColor: '#f5f7f2' }}>
-      <div className="max-w-[900px] mx-auto">
+    <section id="faq" className="section-padding" style={{ backgroundColor: '#f5f7f2' }}>
+      <div className="max-w-[1280px] mx-auto [&>*]:max-w-[860px]">
         <motion.div
-          initial={{ opacity: 0, transform: "translateY(16px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          className="mb-16"
+          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-10 lg:mb-14"
         >
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+          <span className="t-label block mb-3">
             Reassurance
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="t-h2 text-foreground">
             Frequently asked questions
           </h2>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, transform: "translateY(12px)" }}
-          whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-40px" }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.3, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
         >
           <Accordion type="single" collapsible className="space-y-0">
             {faqs.map((faq, i) => (
               <AccordionItem
                 key={i}
                 value={`faq-${i}`}
-                className="border-b border-border group/faq rounded-sm transition-colors duration-150 hover:bg-gut/[0.04]"
+                className="border-b border-border transition-colors duration-150 hover:bg-muted/60"
               >
-                <AccordionTrigger className="py-6 px-3 text-sm md:text-base font-semibold text-foreground text-left hover:no-underline group-hover/faq:text-gut transition-colors duration-150">
+                <AccordionTrigger className="t-body py-5 px-3 font-semibold text-foreground text-left hover:no-underline">
                   {faq.q}
                 </AccordionTrigger>
-                <AccordionContent className="text-sm text-muted-foreground leading-relaxed pb-6 px-3">
+                <AccordionContent className="t-body text-muted-foreground pb-6 px-3">
                   {faq.a}
                 </AccordionContent>
               </AccordionItem>

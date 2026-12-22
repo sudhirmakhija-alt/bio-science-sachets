@@ -61,7 +61,7 @@ const Navbar = () => {
   const { cart, setOpen: setCartOpen } = useCart();
   const cartCount = cart?.totalQuantity ?? 0;
   const location = useLocation();
-  const { ref: logoRef, rx, ry } = useLogoTilt();
+  const { ref: logoRef } = useLogoTilt(); // tilt removed in the design review site
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.6);
@@ -93,21 +93,15 @@ const Navbar = () => {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
       
-      <div className="max-w-[1400px] mx-auto flex items-center justify-between px-6 md:px-12 lg:px-16 h-16">
+      <div className="site-container flex items-center justify-between h-16">
         {/* Logo — dog subtly tilts toward cursor */}
         <a href="/" className="flex items-center">
           <motion.div
             ref={logoRef}
-            style={{
-              perspective: 800,
-              rotateX: rx,
-              rotateY: ry,
-              transformStyle: "preserve-3d",
-            }}
           >
             <img
               src={biologicaLogo}
-              alt="BioLogica Pets — Advanced Nutrition for Pets"
+              alt="BioLogica Pets, Advanced Nutrition for Pets"
               className="h-11 w-auto" />
           </motion.div>
         </a>
@@ -130,32 +124,45 @@ const Navbar = () => {
           <a
             href="/#buy"
             onClick={(e) => handleNavClick(e, "buy")}
-            className="btn-press inline-flex items-center justify-center px-5 py-2 bg-brand text-background text-xs font-semibold tracking-wide">
+            className="btn-press inline-flex items-center justify-center h-11 px-5 rounded-lg bg-brand text-background text-sm font-semibold tracking-wide">
             BUY NOW
           </a>
 
           <button
             onClick={() => setCartOpen(true)}
             aria-label={`Cart, ${cartCount} items`}
-            className="relative p-2 -mr-1 text-foreground/70 hover:text-foreground transition-colors">
+            className="relative w-11 h-11 -mr-3 flex items-center justify-center text-foreground/70 hover:text-foreground transition-colors">
             <ShoppingBag className="w-[18px] h-[18px]" />
             {cartCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand text-background text-[9px] font-bold flex items-center justify-center tabular-nums">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[16px] h-4 px-1 rounded-full bg-brand text-background text-[11px] font-bold flex items-center justify-center tabular-nums">
                 {cartCount}
               </span>
             )}
           </button>
         </div>
 
-        {/* Mobile hamburger */}
+        {/* Mobile cart + hamburger (44 x 44 tap areas) */}
+        <div className="md:hidden flex items-center -mr-3">
         <button
-          className="md:hidden flex flex-col gap-1.5 p-2"
+          onClick={() => setCartOpen(true)}
+          aria-label={`Cart, ${cartCount} items`}
+          className="relative w-11 h-11 flex items-center justify-center text-foreground/70">
+          <ShoppingBag className="w-[18px] h-[18px]" />
+          {cartCount > 0 && (
+            <span className="absolute top-1.5 right-1.5 min-w-[16px] h-4 px-1 rounded-full bg-brand text-background text-[11px] font-bold flex items-center justify-center tabular-nums">
+              {cartCount}
+            </span>
+          )}
+        </button>
+        <button
+          className="w-11 h-11 flex flex-col items-center justify-center gap-1.5"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label="Toggle menu">
           <span className={`block w-5 h-px bg-foreground transition-transform ${mobileOpen ? "rotate-45 translate-y-[3.5px]" : ""}`} />
           <span className={`block w-5 h-px bg-foreground transition-opacity ${mobileOpen ? "opacity-0" : ""}`} />
           <span className={`block w-5 h-px bg-foreground transition-transform ${mobileOpen ? "-rotate-45 -translate-y-[3.5px]" : ""}`} />
         </button>
+        </div>
       </div>
 
       {/* Mobile menu */}
@@ -167,7 +174,7 @@ const Navbar = () => {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}>
-            <div className="flex flex-col gap-4 px-6 py-6">
+            <div className="site-container flex flex-col gap-1 py-4">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -178,14 +185,14 @@ const Navbar = () => {
                     if (link.href) { navigate(link.href); }
                     else { handleNavClick(e, link.hash!); }
                   }}
-                  className="text-sm font-semibold tracking-[0.1em] uppercase text-muted-foreground hover:text-foreground transition-colors">
+                  className="py-3 text-sm font-semibold tracking-[0.1em] uppercase text-muted-foreground hover:text-foreground transition-colors">
                   {link.label}
                 </a>
               ))}
               <a
                 href="/#buy"
                 onClick={(e) => handleNavClick(e, "buy")}
-                className="btn-press inline-flex items-center justify-center px-5 py-3 bg-brand text-background text-xs font-semibold tracking-wide mt-2">
+                className="btn-press inline-flex items-center justify-center h-11 px-5 rounded-lg bg-brand text-background text-sm font-semibold tracking-wide mt-3">
                 BUY NOW
               </a>
             </div>

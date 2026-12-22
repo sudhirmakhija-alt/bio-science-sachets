@@ -24,46 +24,46 @@ const ProblemSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="the-problem" className="section-padding" style={{ backgroundColor: "#ffffff" }}>
-      <div className="max-w-[1400px] mx-auto">
+    <section id="the-problem" className="section-padding" style={{ backgroundColor: "#FBFAF8" }}>
+      <div className="max-w-[1280px] mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
-          className="mb-16"
+          transition={{ duration: 0.3, ease }}
+          className="mb-10 lg:mb-14"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="t-label block mb-3">
             The problem
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground max-w-3xl">
+          <h2 className="t-h2 text-foreground max-w-3xl">
             Most dog supplements contain the right ingredients at the wrong dose.
           </h2>
         </motion.div>
 
         {/* Problem cards */}
-        <div className="grid md:grid-cols-3 gap-6 mb-16">
+        <div className="grid md:grid-cols-3 gap-4 lg:gap-6 mb-14">
           {problems.map((p, i) => (
             <motion.div
               key={p.number}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{
                 duration: 0.5,
                 ease,
                 delay: prefersReducedMotion ? 0 : i * 0.1,
               }}
-              className="border border-border p-8 flex flex-col"
+              className="border border-border rounded-lg bg-background p-6 lg:p-8 flex flex-col"
             >
-              <span className="text-xs font-semibold tracking-[0.2em] uppercase text-muted-foreground/40 block mb-4">
+              <span className="t-label block mb-3">
                 {p.number}
               </span>
-              <h3 className="text-lg font-bold text-foreground mb-3">
+              <h3 className="t-h3 text-foreground mb-3">
                 {p.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="t-body text-muted-foreground">
                 {p.body}
               </p>
             </motion.div>
@@ -72,13 +72,13 @@ const ProblemSection = () => {
 
         {/* Bottom line */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
+          transition={{ duration: 0.3, ease }}
           className="border-t border-border pt-10"
         >
-          <p className="text-base text-foreground leading-relaxed max-w-3xl">
+          <p className="t-body text-foreground max-w-3xl">
             We publish milligrams per kilogram of dog, against the doses used in published canine trials. Then we tested it on real dogs in real homes and published that too.
           </p>
         </motion.div>

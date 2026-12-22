@@ -50,7 +50,10 @@ const Index = () => {
 
   return (
     <ScrollProvider>
-      <MolecularNetwork />
+      {/* Background pattern: desktop only (design review site) */}
+      <div className="hidden md:block">
+        <MolecularNetwork />
+      </div>
       <ScrollGradientOverlay />
       <Navbar />
       <CinematicHero />

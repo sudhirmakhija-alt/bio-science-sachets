@@ -39,40 +39,40 @@ const InsideEverySachet = () => {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section className="bg-brand text-background py-24 px-6 md:px-12">
-      <div className="max-w-[1200px] mx-auto">
+    <section className="section-padding bg-background text-foreground">
+      <div className="max-w-[1280px] mx-auto">
         {/* Header */}
-        <div className="text-center">
-          <span className="text-xs tracking-widest uppercase text-background/50 mb-3 block">
+        <div>
+          <span className="t-label mb-3 block">
             The Science
           </span>
-          <h2 className="text-4xl md:text-5xl font-bold text-background">
+          <h2 className="t-h2 text-foreground">
             Inside Every Sachet
           </h2>
-          <p className="text-base text-background/60 mt-3 max-w-xl mx-auto">
+          <p className="t-body text-muted-foreground mt-3 max-w-xl">
             Every variable that degrades pet supplements has been engineered out.
           </p>
         </div>
 
         {/* Pillars grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6 mt-10 lg:mt-14">
           {pillars.map((p, i) => (
             <motion.div
               key={p.title}
               initial={false}
-              whileInView={{ opacity: 1, y: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true, margin: "-80px" }}
               transition={{
                 duration: 0.45,
                 ease: "easeOut",
                 delay: prefersReducedMotion ? 0 : i * 0.1,
               }}
-              className="bg-background/5 backdrop-blur-xl border border-background/10 rounded-2xl p-8 hover:border-background/20 hover:bg-background/[0.08] transition-all duration-300"
+              className="bg-card border border-border rounded-lg p-6 lg:p-8"
             >
-              <p.icon className="w-8 h-8 text-background/80" strokeWidth={1.75} />
-              <h3 className="text-xl font-bold text-background mt-4">{p.title}</h3>
-              <p className="text-sm text-background/60 leading-relaxed mt-3">{p.body}</p>
-              <div className="text-xs font-semibold tracking-wider text-background/40 uppercase mt-6 border-t border-background/10 pt-4">
+              <p.icon className="w-8 h-8 text-foreground/80" strokeWidth={1.75} />
+              <h3 className="t-h3 text-foreground mt-4">{p.title}</h3>
+              <p className="t-body text-muted-foreground mt-3">{p.body}</p>
+              <div className="t-label mt-6 border-t border-border pt-4">
                 {p.stat}
               </div>
             </motion.div>
@@ -80,15 +80,15 @@ const InsideEverySachet = () => {
         </div>
 
         {/* Certifications row */}
-        <div className="mt-16 flex flex-col items-center">
-          <span className="text-xs text-background/30 mb-4">
+        <div className="mt-10 lg:mt-14 flex flex-col items-start">
+          <span className="text-xs text-muted-foreground mb-4">
             Manufactured & formulated to:
           </span>
-          <div className="flex flex-wrap justify-center gap-3">
+          <div className="flex flex-wrap gap-3">
             {certifications.map((c) => (
               <span
                 key={c}
-                className="border border-background/20 text-background/50 text-xs tracking-widest uppercase px-4 py-2 rounded-full"
+                className="t-label border border-border px-4 py-2 rounded-full"
               >
                 {c}
               </span>

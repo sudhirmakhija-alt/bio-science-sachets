@@ -8,7 +8,7 @@ import Footer from "@/components/Footer";
 import catSmile from "@/assets/cat_smile.png";
 
 // Copy rules: no em-dashes, no emoji, state the fact and offer the papers. Cat is a female brindle boxer.
-const reveal = { initial: false as const, whileInView: { opacity: 1, y: 0 }, viewport: { once: true } };
+const reveal = { initial: false as const, whileInView: { opacity: 1 }, viewport: { once: true } };
 
 const CHECKS = [
   { n: "01", h: "Every raw material arrives with a numbered certificate of analysis.", b: "With the actual assay value on it. Never a vague word like \"complies\". If the number is not on the certificate, the material does not go in." },
@@ -30,7 +30,7 @@ const About = () => {
 
         {/* Origin */}
         <section className="section-padding bg-background">
-          <div className="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <div className="max-w-[1280px] mx-auto grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
             <motion.div {...reveal} className="relative max-w-[520px]">
               <img
                 src={catSmile}
@@ -39,13 +39,13 @@ const About = () => {
                 style={{ filter: "grayscale(100%) contrast(1.1)" }}
               />
               <div className="absolute bottom-6 left-6 bg-background/90 backdrop-blur-sm px-4 py-2">
-                <span className="text-xs tracking-[0.2em] uppercase text-muted-foreground font-medium">WOOF WOOF! MY NAME IS CAT</span>
+                <span className="t-label">WOOF WOOF! MY NAME IS CAT</span>
               </div>
             </motion.div>
 
             <motion.div {...reveal} transition={{ delay: 0.1 }}>
-              <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-6">The Origin</span>
-              <h1 className="text-4xl md:text-6xl font-black tracking-[-0.03em] text-foreground mb-8 leading-[1.02]">
+              <span className="t-label block mb-3">The Origin</span>
+              <h1 className="t-h1 text-foreground mb-8">
                 It all started with<br />a dog named Cat.
               </h1>
               <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -65,11 +65,11 @@ const About = () => {
 
         {/* GLM */}
         <section className="section-padding bg-brand text-background">
-          <div className="max-w-[1400px] mx-auto">
+          <div className="max-w-[1280px] mx-auto">
             <motion.div {...reveal} className="max-w-[900px]">
-              <span className="text-xs font-medium tracking-[0.3em] uppercase text-background/50 block mb-4">We checked ourselves first</span>
-              <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] leading-[1.02]">We found something better than Green-Lipped Mussel.</h2>
-              <p className="mt-6 text-base md:text-lg text-background/70 leading-relaxed">
+              <span className="t-label-dark block mb-3">We checked ourselves first</span>
+              <h2 className="t-h2">We found something better than Green-Lipped Mussel.</h2>
+              <p className="t-lede mt-6 text-background/70">
                 Our first joint formula had Green-Lipped Mussel in it, because that is what joint supplements have. It is a good ingredient. Then we did the arithmetic.
               </p>
             </motion.div>
@@ -79,8 +79,8 @@ const About = () => {
                 { l: "What the sachet could carry", v: "600 mg a day", c: "text-vital" },
               ].map((r, i) => (
                 <motion.div key={r.l} {...reveal} transition={{ delay: i * 0.08 }} className="border border-background/15 rounded-lg p-6">
-                  <div className="text-[11px] tracking-[0.18em] uppercase text-background/50 mb-2">{r.l}</div>
-                  <div className={`text-3xl md:text-4xl font-black tracking-[-0.03em] ${r.c}`}>{r.v}</div>
+                  <div className="t-label-dark mb-2">{r.l}</div>
+                  <div className={`t-num ${r.c}`}>{r.v}</div>
                 </motion.div>
               ))}
             </div>
@@ -95,11 +95,11 @@ const About = () => {
               ].map((c, i) => (
                 <motion.div key={c.h} {...reveal} transition={{ delay: i * 0.08 }} className="border border-background/15 rounded-lg p-6">
                   <div className="text-base font-bold leading-snug mb-2">{c.h}</div>
-                  <p className="text-sm text-background/65 leading-relaxed">{c.b}</p>
+                  <p className="t-body text-background/65">{c.b}</p>
                 </motion.div>
               ))}
             </div>
-            <motion.p {...reveal} className="mt-8 text-base md:text-lg text-background/70 leading-relaxed max-w-[900px]">
+            <motion.p {...reveal} className="t-lede mt-8 text-background/70 max-w-[900px]">
               With the omega-3 already in the sachet, that is four inflammation pathways covered and none of them overlapping. Better science, at doses that fit in 2 grams. If you would like the papers, ask and they are yours.
             </motion.p>
           </div>
@@ -107,13 +107,13 @@ const About = () => {
 
         {/* Checks and gates */}
         <section className="section-padding bg-background">
-          <div className="max-w-[1400px] mx-auto">
+          <div className="max-w-[1280px] mx-auto">
             <motion.div {...reveal} className="mb-12 max-w-[900px]">
-              <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">Sourcing and manufacturing</span>
-              <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground leading-[1.02]">
+              <span className="t-label block mb-3">Sourcing and manufacturing</span>
+              <h2 className="t-h2 text-foreground">
                 Obsessive is the right word.
               </h2>
-              <p className="mt-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <p className="t-lede mt-6 text-muted-foreground">
                 The bar is the best products in the world, not the best on the shelf in India. Six gates, every batch. Each one exists because at some point it was the difference between a product that works and one that only looks like it does.
               </p>
             </motion.div>
@@ -121,12 +121,12 @@ const About = () => {
               {CHECKS.map((c, i) => (
                 <motion.div key={c.n} {...reveal} transition={{ delay: i * 0.05 }} className="bg-background p-7 md:p-8">
                   <div className="text-[11px] font-bold tracking-[0.2em] text-vital mb-3">{c.n}</div>
-                  <h3 className="text-xl md:text-2xl font-black tracking-[-0.02em] text-foreground leading-tight mb-3">{c.h}</h3>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed">{c.b}</p>
+                  <h3 className="t-h3 text-foreground mb-3">{c.h}</h3>
+                  <p className="t-body text-muted-foreground">{c.b}</p>
                 </motion.div>
               ))}
             </div>
-            <motion.p {...reveal} className="mt-10 text-base text-muted-foreground leading-relaxed max-w-[900px]">
+            <motion.p {...reveal} className="t-body mt-10 text-muted-foreground max-w-[900px]">
               Manufactured in WHO-GMP+ and FAMI-QS certified facilities. Formulated to AAFCO and FEDIAF nutrient standards. Every certificate is on file and available to your vet.
             </motion.p>
           </div>
@@ -134,9 +134,9 @@ const About = () => {
 
         {/* Close */}
         <section className="section-padding" style={{ backgroundColor: "#f5f7f2" }}>
-          <div className="max-w-[1400px] mx-auto">
+          <div className="max-w-[1280px] mx-auto">
             <motion.div {...reveal} className="max-w-[900px]">
-              <h2 className="text-3xl md:text-5xl font-black tracking-[-0.03em] text-foreground leading-[1.02]">
+              <h2 className="t-h2 text-foreground">
                 Every dose in every sachet is meant to give your dog a better, longer, happier and healthier life.
               </h2>
               <div className="mt-8 flex flex-col sm:flex-row gap-4">

@@ -105,10 +105,10 @@ const VetSection = () => {
   };
 
   const fadeIn = (delay = 0) => ({
-    initial: prefersReducedMotion ? false : ({ opacity: 0, y: 20 } as const),
+    initial: prefersReducedMotion ? false : ({ opacity: 0 } as const),
     whileInView: prefersReducedMotion
       ? undefined
-      : ({ opacity: 1, y: 0 } as const),
+      : ({ opacity: 1 } as const),
     viewport: { once: true, margin: "-60px" as const },
     transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1], delay },
   });
@@ -117,18 +117,18 @@ const VetSection = () => {
     <section
       id="for-vets"
       className="relative overflow-hidden"
-      style={{ background: "hsl(var(--brand))", color: "#e8eef4" }}
+      style={{ background: "hsl(var(--background))", color: "hsl(var(--foreground))" }}
     >
-      <div className="max-w-[1400px] mx-auto px-5 py-16 md:px-12 md:py-24 lg:px-24">
+      <div className="section-padding"><div className="max-w-[1280px] mx-auto">
         {/* Header */}
-        <motion.div {...fadeIn()} className="mb-16 max-w-2xl">
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase block mb-4 text-white/30">
+        <motion.div {...fadeIn()} className="mb-10 lg:mb-14 max-w-2xl">
+          <span className="t-label block mb-3">
             Clinical
           </span>
-          <h2 className="text-4xl md:text-5xl font-black mb-4">
+          <h2 className="t-h2 mb-4">
             For veterinary professionals.
           </h2>
-          <p className="text-sm leading-relaxed text-white/50">
+          <p className="t-body text-muted-foreground">
             The consumer page is not this page. This is the clinical detail.
           </p>
         </motion.div>
@@ -140,17 +140,17 @@ const VetSection = () => {
             {/* 1. Dose table */}
             <motion.div {...fadeIn(0.05)}>
               <div className="flex items-start gap-3 mb-3">
-                <Table2 className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Dose table</h3>
+                <Table2 className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <h3 className="t-h3">Dose table</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8 mb-3">
+              <p className="t-body text-muted-foreground ml-8 mb-3">
                 Every active published as mg per sachet and mg per kilogram of
                 body weight, against the therapeutic range used in canine
                 studies.
               </p>
               <a
                 href="#dosing"
-                className="ml-8 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white transition-colors"
+                className="ml-8 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-foreground/70 py-3 transition-colors"
               >
                 View dose table
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -160,16 +160,16 @@ const VetSection = () => {
             {/* 2. Evaluation report */}
             <motion.div {...fadeIn(0.1)}>
               <div className="flex items-start gap-3 mb-3">
-                <FileText className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Evaluation report</h3>
+                <FileText className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <h3 className="t-h3">Evaluation report</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8 mb-3">
+              <p className="t-body text-muted-foreground ml-8 mb-3">
                 BJFE-01. 68 dogs, four weeks, three products. Full report,
                 ungated.
               </p>
               <a
                 href="#"
-                className="ml-8 inline-flex items-center gap-1.5 text-xs font-semibold text-white/70 hover:text-white transition-colors"
+                className="ml-8 inline-flex items-center gap-1.5 text-sm font-semibold text-foreground hover:text-foreground/70 py-3 transition-colors"
               >
                 Download report (PDF)
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -179,8 +179,8 @@ const VetSection = () => {
             {/* 3. Formulations */}
             <motion.div {...fadeIn(0.15)}>
               <div className="flex items-start gap-3 mb-4">
-                <FlaskConical className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Formulations</h3>
+                <FlaskConical className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <h3 className="t-h3">Formulations</h3>
               </div>
 
               {/* Tabs */}
@@ -191,15 +191,15 @@ const VetSection = () => {
                     <button
                       key={f.color}
                       onClick={() => setActiveFormulation(f.color)}
-                      className="px-3.5 py-1.5 rounded-full text-[11px] font-semibold tracking-wide transition-all duration-200 border"
+                      className="px-4 h-11 rounded-full text-[13px] font-semibold tracking-wide transition-all duration-200 border"
                       style={{
                         background: active
                           ? accentHex[f.color]
                           : "transparent",
-                        color: active ? "#0e1114" : "rgba(232,238,244,0.5)",
+                        color: active ? "#1C1A17" : "hsl(var(--muted-foreground))",
                         borderColor: active
                           ? "transparent"
-                          : "rgba(255,255,255,0.12)",
+                          : "hsl(var(--border))",
                       }}
                     >
                       {f.system}
@@ -212,13 +212,13 @@ const VetSection = () => {
               <div
                 className="ml-8 rounded-lg overflow-hidden border"
                 style={{
-                  borderColor: "rgba(255,255,255,0.08)",
-                  background: "rgba(255,255,255,0.03)",
+                  borderColor: "hsl(var(--border))",
+                  background: "hsl(var(--card))",
                 }}
               >
                 <div
-                  className="px-4 py-2.5 font-mono text-[10px] font-medium tracking-[0.08em] uppercase"
-                  style={{ color: accentHex[activeFormulation] }}
+                  className="t-label px-4 py-2.5"
+                  style={{ color: "hsl(var(--foreground))" }}
                 >
                   {currentFormulation.name} · per sachet
                 </div>
@@ -227,15 +227,15 @@ const VetSection = () => {
                     key={ing.name}
                     className="flex justify-between items-center px-4 py-2 text-sm"
                     style={{
-                      borderTop: "1px solid rgba(255,255,255,0.06)",
+                      borderTop: "1px solid hsl(var(--border))",
                       background:
                         i % 2 === 0
                           ? "transparent"
-                          : "rgba(255,255,255,0.02)",
+                          : "hsl(var(--muted) / 0.5)",
                     }}
                   >
-                    <span className="text-white/70">{ing.name}</span>
-                    <span className="font-mono text-[13px] font-medium text-white/90">
+                    <span className="text-foreground">{ing.name}</span>
+                    <span className="font-mono text-[13px] font-medium text-foreground">
                       {ing.amount}
                     </span>
                   </div>
@@ -249,10 +249,10 @@ const VetSection = () => {
             {/* 4. COA policy */}
             <motion.div {...fadeIn(0.1)}>
               <div className="flex items-start gap-3 mb-3">
-                <ShieldCheck className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">COA policy</h3>
+                <ShieldCheck className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <h3 className="t-h3">COA policy</h3>
               </div>
-              <p className="text-sm text-white/50 leading-relaxed ml-8">
+              <p className="t-body text-muted-foreground ml-8">
                 AKBA declared as a numeric percentage every batch. Heavy metals
                 as individual numeric values. "Complies" without a number is
                 rejected.
@@ -262,8 +262,8 @@ const VetSection = () => {
             {/* 5. Trade enquiry */}
             <motion.div {...fadeIn(0.15)}>
               <div className="flex items-start gap-3 mb-4">
-                <Send className="w-5 h-5 text-white/30 mt-0.5 flex-shrink-0" />
-                <h3 className="text-lg font-bold">Trade enquiry</h3>
+                <Send className="w-5 h-5 text-muted-foreground mt-0.5 flex-shrink-0" />
+                <h3 className="t-h3">Trade enquiry</h3>
               </div>
               <div className="ml-8 space-y-3">
                 <input
@@ -272,7 +272,7 @@ const VetSection = () => {
                   placeholder="Name"
                   value={formData.name}
                   onChange={handleFormChange}
-                  className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-white/90 placeholder:text-white/25 outline-none focus:border-white/20 transition-colors"
+                  className="input-clean transition-colors"
                 />
                 <input
                   type="text"
@@ -280,7 +280,7 @@ const VetSection = () => {
                   placeholder="Clinic name"
                   value={formData.clinic}
                   onChange={handleFormChange}
-                  className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-white/90 placeholder:text-white/25 outline-none focus:border-white/20 transition-colors"
+                  className="input-clean transition-colors"
                 />
                 <input
                   type="email"
@@ -288,7 +288,7 @@ const VetSection = () => {
                   placeholder="Email"
                   value={formData.email}
                   onChange={handleFormChange}
-                  className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-white/90 placeholder:text-white/25 outline-none focus:border-white/20 transition-colors"
+                  className="input-clean transition-colors"
                 />
                 <textarea
                   name="message"
@@ -296,9 +296,9 @@ const VetSection = () => {
                   rows={3}
                   value={formData.message}
                   onChange={handleFormChange}
-                  className="w-full px-4 py-3 bg-white/[0.04] border border-white/[0.08] rounded-lg text-sm text-white/90 placeholder:text-white/25 outline-none focus:border-white/20 transition-colors resize-none"
+                  className="input-clean transition-colors resize-none"
                 />
-                <button className="btn-press flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-white/10 border border-white/[0.12] text-sm font-semibold text-white hover:bg-white/[0.14] transition-colors">
+                <button className="btn-press flex items-center justify-center gap-2 w-full h-11 rounded-lg bg-brand text-sm font-semibold text-background transition-colors">
                   Submit enquiry
                   <ArrowRight className="w-4 h-4" />
                 </button>
@@ -311,13 +311,14 @@ const VetSection = () => {
         <motion.div
           {...fadeIn(0.2)}
           className="mt-16 pt-8"
-          style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}
+          style={{ borderTop: "1px solid hsl(var(--border))" }}
         >
-          <p className="text-xs text-white/25 max-w-2xl leading-relaxed">
+          <p className="t-small text-muted-foreground max-w-2xl">
             BioLogica does not claim veterinary endorsement. The evaluation may
             not be used to imply it.
           </p>
         </motion.div>
+      </div>
       </div>
     </section>
   );

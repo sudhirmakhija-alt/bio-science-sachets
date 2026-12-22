@@ -160,7 +160,7 @@ const ProductCard = ({
           className="relative z-10 object-contain"
           style={{
             height: "280px",
-            filter: "drop-shadow(0 24px 32px rgba(0,0,0,0.35)) drop-shadow(0 8px 12px rgba(0,0,0,0.2))",
+            filter: "drop-shadow(0 28px 18px rgba(0,0,0,0.18)) drop-shadow(0 50px 40px rgba(0,0,0,0.10))",
             scale: prefersReducedMotion ? 1 : tinScale,
           }}
         />
@@ -169,17 +169,17 @@ const ProductCard = ({
       {/* Content area */}
       <div className="flex flex-col flex-1 p-6 bg-background">
         <span
-          className="text-[10px] font-semibold tracking-[0.2em] uppercase mb-2 block"
+          className="t-label mb-2 block"
           style={{ color: accentHsl[product.color] }}
         >
           {product.badgeLabel}
         </span>
 
-        <h3 className="text-2xl font-black text-foreground mb-1.5 leading-tight">
+        <h3 className="t-h3 text-foreground mb-1.5">
           {product.name}
         </h3>
 
-        <p className="text-xs text-muted-foreground leading-relaxed mb-4">
+        <p className="t-small text-muted-foreground mb-4">
           {product.descriptor}
         </p>
 
@@ -190,7 +190,7 @@ const ProductCard = ({
                 className="w-1.5 h-1.5 rounded-full flex-shrink-0"
                 style={{ background: accentHsl[product.color] }}
               />
-              <span className="text-xs font-medium text-foreground/75">{b}</span>
+              <span className="t-small font-medium text-foreground/75">{b}</span>
             </div>
           ))}
         </div>
@@ -214,7 +214,7 @@ const ProductCard = ({
               >
                 {p.recommended && (
                   <span
-                    className="absolute -top-2.5 left-3 text-[8px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full text-white"
+                    className="t-label absolute -top-2.5 left-3 px-2 py-0.5 rounded-full text-brand"
                     style={{ background: accentHsl[product.color] }}
                   >
                     Best value
@@ -223,7 +223,7 @@ const ProductCard = ({
                 <span className="text-sm font-black text-foreground block leading-tight">
                   {p.sachets} sachets
                 </span>
-                <span className="text-[10px] text-muted-foreground mt-0.5 block">
+                <span className="t-small text-muted-foreground mt-0.5 block">
                   {formatPrice(p.perSachet)}/sachet
                 </span>
               </button>
@@ -234,7 +234,7 @@ const ProductCard = ({
         {/* Price */}
         <div className="mb-3">
           <div className="flex items-baseline gap-2">
-            <span className="text-2xl font-black text-foreground">
+            <span className="t-num text-foreground">
               {formatPrice(displayPrice)}
             </span>
             {subscribe && (
@@ -243,10 +243,10 @@ const ProductCard = ({
               </span>
             )}
           </div>
-          <span className="text-[10px] text-muted-foreground">
+          <span className="t-small text-muted-foreground">
             {formatPrice(displayPerSachet)} per sachet
             {subscribe && (
-              <span className="ml-1 font-semibold" style={{ color: accentHsl[product.color] }}>
+              <span className="ml-1 font-semibold text-foreground">
                 5% off
               </span>
             )}
@@ -258,10 +258,10 @@ const ProductCard = ({
                 </button>
               </PopoverTrigger>
               <PopoverContent align="start" sideOffset={8} className="w-60 p-3">
-                <div className="text-[9px] font-semibold tracking-[0.2em] uppercase text-muted-foreground mb-2">Sachets per day · with food</div>
-                <table className="w-full text-[11px]">
+                <div className="t-label mb-2">Sachets per day · with food</div>
+                <table className="w-full text-[13px]">
                   <thead>
-                    <tr className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                    <tr className="t-label">
                       <th className="text-left font-medium pb-1">Dog weight</th>
                       <th className="text-right font-medium pb-1">Per day</th>
                       <th className="text-right font-medium pb-1">60 lasts</th>
@@ -277,7 +277,7 @@ const ProductCard = ({
                     ))}
                   </tbody>
                 </table>
-                <a href="#find-your-formula" className="mt-2.5 block text-[10px] font-semibold text-muted-foreground hover:text-foreground transition-colors">
+                <a href="#find-your-formula" className="mt-2.5 block text-[11px] font-semibold text-muted-foreground hover:text-foreground transition-colors">
                   Not sure which formula? Choose by symptom →
                 </a>
               </PopoverContent>
@@ -302,14 +302,14 @@ const ProductCard = ({
             }}
           >
             {subscribe && (
-              <svg width="8" height="6" viewBox="0 0 10 8" fill="none" className="text-white">
+              <svg width="8" height="6" viewBox="0 0 10 8" fill="none" className="text-brand">
                 <path d="M1 4L3.5 6.5L9 1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             )}
           </div>
           <div className="text-left">
-            <span className="text-[11px] font-semibold text-foreground block">Deliver every month</span>
-            <span className="text-[9px] text-muted-foreground">5% off, cancel any time</span>
+            <span className="t-small font-semibold text-foreground block">Deliver every month</span>
+            <span className="t-small text-muted-foreground">5% off, cancel any time</span>
           </div>
         </button>
 
@@ -317,7 +317,7 @@ const ProductCard = ({
         <button
           disabled={busy}
           onClick={() => add(product.handle, pack.sachets as PackSize, { subscribe })}
-          className="btn-press w-full flex items-center justify-center gap-2 py-3 rounded-lg text-sm font-semibold tracking-wide text-white transition-colors mt-auto disabled:opacity-60"
+          className="btn-press w-full flex items-center justify-center gap-2 h-11 rounded-lg text-sm font-semibold tracking-wide text-brand transition-colors mt-auto disabled:opacity-60"
           style={{ background: accentHsl[product.color] }}
         >
           Buy now
@@ -350,27 +350,27 @@ const ProductCatalog = () => {
 
       {/* Section header */}
       <motion.div
-        initial={{ opacity: 0, transform: "translateY(20px)" }}
-        whileInView={{ opacity: 1, transform: "translateY(0px)" }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        className="py-16 px-6 text-center max-w-[1400px] mx-auto"
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="site-container pt-16 lg:pt-24 pb-10 lg:pb-14"
       >
-        <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block">
+        <span className="t-label block">
           The Range
         </span>
-        <h2 className="text-3xl md:text-4xl font-black text-foreground mt-3">
+        <h2 className="t-h2 text-foreground mt-3">
           Three systems. One daily routine.
         </h2>
-        <p className="text-sm text-muted-foreground mt-3 max-w-md mx-auto leading-relaxed">
+        <p className="t-lede text-muted-foreground mt-4">
           Each topper targets a specific area. Use one or combine all three.
         </p>
       </motion.div>
 
       {/* Cards grid */}
-      <div className="px-4 md:px-8 max-w-[1400px] mx-auto">
+      <div className="site-container">
         {!allLoaded ? (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5" aria-busy="true" aria-live="polite">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6" aria-busy="true" aria-live="polite">
             {products.map((p) => (
               <div key={`skeleton-${p.name}`} className="rounded-2xl border border-border/20 overflow-hidden animate-pulse">
                 <div className="h-[320px] bg-muted" />
@@ -383,7 +383,7 @@ const ProductCatalog = () => {
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-6">
             {products.map((product, idx) => (
               <ProductCard
                 key={product.name}
@@ -398,11 +398,11 @@ const ProductCatalog = () => {
 
       {/* Guarantee */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-[1400px] mx-auto px-6 py-10 text-center"
+        transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+        className="site-container py-10 text-center"
       >
         <div className="flex items-center justify-center gap-2 mb-2">
           <ShieldCheck className="w-5 h-5 text-foreground/40" />
@@ -410,22 +410,22 @@ const ProductCatalog = () => {
             60-Day Money-Back Guarantee
           </span>
         </div>
-        <p className="text-xs text-muted-foreground max-w-lg mx-auto leading-relaxed">
+        <p className="t-small text-muted-foreground max-w-lg mx-auto">
           Complete the course as directed. If you are not satisfied, full refund. No questions.
         </p>
       </motion.div>
 
       {/* Secondary CTAs */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-40px" }}
-        transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-        className="max-w-[1400px] mx-auto px-6 pb-20 flex flex-col sm:flex-row items-center justify-center gap-4"
+        transition={{ duration: 0.3, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+        className="site-container pb-16 lg:pb-24 flex flex-col sm:flex-row items-center justify-center gap-4"
       >
         <a
           href="#for-vets"
-          className="btn-press flex items-center gap-2 px-6 py-3 border border-border rounded-lg text-sm font-semibold text-foreground hover:bg-muted/40 transition-colors"
+          className="btn-press flex items-center gap-2 px-6 h-11 border border-border rounded-lg text-sm font-semibold text-foreground hover:bg-muted/40 transition-colors"
         >
           <MapPin className="w-4 h-4 text-muted-foreground" />
           Find a clinic near you

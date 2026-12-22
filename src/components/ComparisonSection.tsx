@@ -61,45 +61,45 @@ const ComparisonSection = () => {
 
   return (
     <section id="comparison" className="section-padding" style={{ backgroundColor: "#f5f7f2" }}>
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1280px] mx-auto">
         {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
-          transition={{ duration: 0.6, ease }}
-          className="mb-16"
+          transition={{ duration: 0.3, ease }}
+          className="mb-10 lg:mb-14"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="t-label block mb-3">
             Comparison
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="t-h2 text-foreground">
             What makes us different.
           </h2>
         </motion.div>
 
         {/* Table */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{
             duration: 0.5,
             ease,
             delay: prefersReducedMotion ? 0 : 0.1,
           }}
-          className="overflow-x-auto"
+          className="hidden md:block overflow-x-auto"
         >
           <table className="w-full text-left border-collapse min-w-[700px]">
             <thead>
               <tr className="border-b-2 border-foreground">
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 pr-6 w-[30%]">
+                <th className="t-label py-4 pr-6 w-[30%]">
                   &nbsp;
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-joint py-4 pr-6 w-[35%]">
+                <th className="t-label text-foreground py-4 pr-6 w-[35%]">
                   BioLogica Joint Balance+
                 </th>
-                <th className="text-xs font-semibold tracking-[0.15em] uppercase text-muted-foreground py-4 w-[35%]">
+                <th className="t-label py-4 w-[35%]">
                   A typical joint supplement
                 </th>
               </tr>
@@ -148,6 +148,35 @@ const ComparisonSection = () => {
             </tbody>
           </table>
         </motion.div>
+
+        {/* Phone and small tablet: one card per row */}
+        <div className="md:hidden space-y-3">
+          {rows.map((row) => (
+            <div key={row.attribute} className="rounded-lg border border-border bg-background p-4">
+              <div className="t-body font-semibold text-foreground mb-3">{row.attribute}</div>
+              <div className="flex items-start gap-2 mb-2">
+                <span className="mt-0.5 shrink-0">
+                  {row.biologicaPositive ? (
+                    <Check className="w-4 h-4 text-gut" strokeWidth={2.5} />
+                  ) : (
+                    <X className="w-4 h-4 text-muted-foreground/40" strokeWidth={2.5} />
+                  )}
+                </span>
+                <span className="t-small text-foreground"><span className="font-semibold">Joint Balance+: </span>{row.biologica}</span>
+              </div>
+              <div className="flex items-start gap-2">
+                <span className="mt-0.5 shrink-0">
+                  {row.typicalPositive ? (
+                    <Check className="w-4 h-4 text-gut" strokeWidth={2.5} />
+                  ) : (
+                    <X className="w-4 h-4 text-muted-foreground/40" strokeWidth={2.5} />
+                  )}
+                </span>
+                <span className="t-small text-muted-foreground"><span className="font-semibold">A typical joint supplement: </span>{row.typical}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

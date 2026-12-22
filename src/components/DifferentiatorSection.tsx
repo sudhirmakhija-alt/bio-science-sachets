@@ -11,17 +11,17 @@ const bullets = [
 const DifferentiatorSection = () => {
   return (
     <section id="differentiator" className="section-padding" style={{ backgroundColor: '#f5f7f2' }}>
-      <div className="max-w-[1400px] mx-auto">
+      <div className="max-w-[1280px] mx-auto">
         <motion.div
           initial={false}
-          whileInView={{ opacity: 1, y: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          className="mb-16"
+          className="mb-10 lg:mb-14"
         >
-          <span className="text-xs font-medium tracking-[0.3em] uppercase text-muted-foreground block mb-4">
+          <span className="t-label block mb-3">
             Science-led
           </span>
-          <h2 className="text-4xl md:text-5xl font-black tracking-[-0.03em] text-foreground">
+          <h2 className="t-h2 text-foreground">
             What makes BioLogica different
           </h2>
         </motion.div>
@@ -30,16 +30,16 @@ const DifferentiatorSection = () => {
           {/* Left — intro + bullets */}
           <motion.div
             initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
           >
-            <p className="text-base text-muted-foreground leading-relaxed mb-8">
+            <p className="t-body text-muted-foreground mb-8">
               There are many supplements on the shelf. BioLogica focuses on being precise, transparent and clinically grounded.
             </p>
 
             <ul className="space-y-4">
               {bullets.map((b) => (
-                <li key={b.bold} className="flex items-start gap-3 text-sm text-foreground">
+                <li key={b.bold} className="t-body flex items-start gap-3 text-foreground">
                   <div className="w-1 h-1 bg-foreground mt-2 shrink-0" />
                   <span>
                     <span className="font-semibold">{b.bold}</span> {b.text}
@@ -52,7 +52,7 @@ const DifferentiatorSection = () => {
           {/* Right — 2x2 stat cards */}
           <motion.div
             initial={false}
-            whileInView={{ opacity: 1, y: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
             className="grid grid-cols-2 gap-4"
@@ -65,12 +65,12 @@ const DifferentiatorSection = () => {
             ].map((card) => (
               <div
                 key={card.stat + card.label}
-                className="border border-border rounded-md p-5 flex flex-col gap-2"
+                className="border border-border rounded-lg p-5 flex flex-col gap-2"
               >
-                <span className="text-3xl md:text-4xl font-black tracking-tight text-foreground">
+                <span className="text-3xl md:text-4xl font-black text-foreground">
                   {card.stat}
                 </span>
-                <span className="text-xs font-medium uppercase tracking-widest text-muted-foreground leading-snug">
+                <span className="t-label leading-snug">
                   {card.label}
                 </span>
               </div>

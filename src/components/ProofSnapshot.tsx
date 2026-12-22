@@ -38,32 +38,32 @@ const ProofSnapshot = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const fade = (delay = 0) => ({
-    initial: prefersReducedMotion ? false : ({ opacity: 0, y: 20 } as const),
-    whileInView: prefersReducedMotion ? undefined : ({ opacity: 1, y: 0 } as const),
+    initial: prefersReducedMotion ? false : ({ opacity: 0 } as const),
+    whileInView: prefersReducedMotion ? undefined : ({ opacity: 1 } as const),
     viewport: { once: true, margin: "-60px" as const },
     transition: { duration: 0.6, ease, delay },
   });
 
   return (
     <section id="proof" className="section-padding" style={{ backgroundColor: "#f5f7f2" }}>
-      <div className="max-w-[1400px] mx-auto">
-        <motion.div {...fade()} className="mb-12">
-          <span className="text-[11px] font-medium tracking-[0.25em] uppercase text-muted-foreground/50 block mb-4">
+      <div className="max-w-[1280px] mx-auto">
+        <motion.div {...fade()} className="mb-10 lg:mb-14">
+          <span className="t-label block mb-3">
             Tested on real dogs
           </span>
-          <h2 className="text-3xl md:text-4xl font-black text-foreground">
+          <h2 className="t-h2 text-foreground">
             68 dogs. 4 clinics. 4 weeks.
           </h2>
         </motion.div>
 
         {/* Stats row */}
-        <motion.div {...fade(0.05)} className="grid grid-cols-3 gap-4 mb-14">
+        <motion.div {...fade(0.05)} className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-14">
           {stats.map((s) => (
-            <div key={s.label} className="border border-border bg-background p-5">
-              <span className="text-2xl md:text-3xl font-black tracking-tight block" style={{ color: s.color }}>
+            <div key={s.label} className="border border-border bg-background rounded-lg p-5 flex items-center gap-4 sm:block" style={{ borderTop: `3px solid ${s.color}` }}>
+              <span className="t-num text-foreground block shrink-0">
                 {s.value}
               </span>
-              <span className="text-[10px] md:text-xs font-medium uppercase tracking-wider text-muted-foreground mt-1 block leading-snug">
+              <span className="t-label sm:mt-1 block leading-snug">
                 {s.label}
               </span>
             </div>
@@ -84,10 +84,10 @@ const ProofSnapshot = () => {
                 style={{ color: accentHsl[q.color] }}
                 strokeWidth={1.5}
               />
-              <blockquote className="text-sm leading-relaxed text-foreground/80 flex-1 mb-4">
+              <blockquote className="t-body text-foreground/80 flex-1 mb-4">
                 "{q.text}"
               </blockquote>
-              <figcaption className="text-xs font-semibold text-muted-foreground pt-3 border-t border-border">
+              <figcaption className="t-small font-semibold text-muted-foreground pt-3 border-t border-border">
                 {q.dog}
               </figcaption>
             </motion.figure>
