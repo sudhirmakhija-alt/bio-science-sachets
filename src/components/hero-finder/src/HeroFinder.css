@@ -1304,8 +1304,9 @@
     font-size: 16px;
   }
   .hf-ing-card {
+    align-self: start; /* hugs its lines; nothing stretches it */
     margin-top: 12px;
-    padding: 12px 20px 14px;
+    padding: 16px 20px;
   }
   .hf-cover {
     height: 56px;
@@ -1324,6 +1325,9 @@
   }
   .hf-ing {
     padding: 8px 0;
+  }
+  .hf-ing:last-child {
+    padding-bottom: 0; /* same space below the last line as above the first */
   }
   .hf-ing h3 {
     font-size: 16px;
