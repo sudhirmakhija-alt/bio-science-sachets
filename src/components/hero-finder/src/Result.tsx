@@ -27,6 +27,12 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
 
   const tabs = (
     <div className="hf-tabs" role="group" aria-label="Recommended formulas">
+      {ranked.length === 2 && (
+        <p className="hf-together">
+          Together, these cover {ranked.reduce((n, x) => n + x.matched.length, 0)} of{" "}
+          {dogName === "your dog" ? "your dog's" : `${cap(dogName)}'s`} {total} {total === 1 ? "symptom" : "symptoms"}.
+        </p>
+      )}
       {ranked.map((x, i) => {
         const on = i === active;
         return (

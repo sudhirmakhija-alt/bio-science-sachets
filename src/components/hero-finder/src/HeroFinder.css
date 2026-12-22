@@ -386,6 +386,14 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
 }
+.hf-together {
+  align-self: center;
+  margin: 0;
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 600;
+  color: var(--hf-fg-2);
+}
 .hf-tab {
   position: relative;
   display: flex;
@@ -970,6 +978,11 @@
     align-self: center;
     margin-block: 14px;
     gap: 40px;
+  }
+  .hf-together {
+    font-size: 16px;
+    line-height: 22px;
+    color: rgba(255, 255, 255, 0.75);
   }
   .hf-tab {
     height: 80px;
