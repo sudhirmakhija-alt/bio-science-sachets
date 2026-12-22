@@ -1,6 +1,6 @@
 import { MotionConfig, motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { rank, type ProductKey } from "./data";
+import { doseFor, rank, type ProductKey } from "./data";
 import Intake, { type Dog } from "./Intake";
 import Result, { type BuyProps } from "./Result";
 import { useFitZoom } from "./useFitZoom";
@@ -13,6 +13,8 @@ const NAVBAR_H = 64;
 const NATURAL_H = { intake: 892, result: 892 };
 /** The result screen is laid out for up to 3 symptom lines; each extra line adds about this much height. */
 const RESULT_LINE_H = 76;
+/** Extra height of the dose box when its pack line wraps. */
+const DOSE_WRAP_H = 48;
 
 export interface HeroFinderProps extends BuyProps {
   /** Starting values for the form. */
@@ -48,8 +50,11 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy, packIm
   const desktop = useMediaQuery("(min-width: 960px)");
   const zoom = useFitZoom(NATURAL_H.intake, desktop, 0.5, NAVBAR_H);
   // Scale the result by its real height, so the bottom band stays on screen however many symptom lines a card lists.
-  const maxLines = Math.max(3, ...rank(dog.symptoms, dog.age).map((r) => r.matched.length));
-  const resultZoom = useFitZoom(NATURAL_H.result + (maxLines - 3) * RESULT_LINE_H, desktop, 0.5, NAVBAR_H);
+  const ranked = rank(dog.symptoms, dog.age);
+  const maxLines = Math.max(3, ...ranked.map((r) => r.matched.length));
+  // At 3 sachets a day the dose box's pack line wraps to two lines and the box grows.
+  const doseWraps = ranked.some((r) => doseFor(dog.weight, r.product.key).sachetsPerDay === 3);
+  const resultZoom = useFitZoom(NATURAL_H.result + (maxLines - 3) * RESULT_LINE_H + (doseWraps ? DOSE_WRAP_H : 0), desktop, 0.5, NAVBAR_H);
   const rootRef = useRef<HTMLElement>(null);
 
   // Both screens stay mounted while they slide past each other, so shared-layout pills never get stuck exiting.
