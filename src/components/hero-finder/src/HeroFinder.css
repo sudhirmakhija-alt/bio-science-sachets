@@ -874,9 +874,9 @@
   .hf-area-dose {
     grid-area: dose;
     align-self: end;
-    min-height: 200px;
+    min-height: 224px;
     margin-top: 32px;
-    padding: 12px 28px;
+    padding: 24px 28px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -1318,10 +1318,9 @@
     font-size: 14px;
     line-height: 18px;
   }
-  /* Same list height for 3 or 4 symptom lines, so switching formulas never moves the page (fixed-size rule). */
+  /* The symptom box follows its number of lines on phones; the black band stays pinned to the bottom. */
   .hf-ings {
     margin-top: 12px;
-    min-height: 216px;
   }
   .hf-ing {
     padding: 8px 0;
