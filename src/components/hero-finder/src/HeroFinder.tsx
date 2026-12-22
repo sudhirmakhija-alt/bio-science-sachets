@@ -8,6 +8,8 @@ import { useMediaQuery } from "./useMediaQuery";
 import "./HeroFinder.css";
 
 /** Natural desktop heights (px) of each step; used to fit the step to the window. */
+/** Site navbar (h-16) plus a little air: the section is scrolled to sit right below it. */
+const NAVBAR_H = 72;
 const NATURAL_H = { intake: 892, result: 892 };
 
 export interface HeroFinderProps extends BuyProps {
@@ -32,7 +34,7 @@ export default function HeroFinder({ defaultDog, onFind, buyHrefs, onBuy }: Hero
   const [dog, setDog] = useState<Dog>({ ...DEFAULT_DOG, ...defaultDog });
   const [step, setStep] = useState<"intake" | "result">("intake");
   const desktop = useMediaQuery("(min-width: 960px)");
-  const zoom = useFitZoom(NATURAL_H[step], desktop);
+  const zoom = useFitZoom(NATURAL_H[step], desktop, 0.5, NAVBAR_H);
 
   // Step switch without AnimatePresence: an exiting step that contains a shared `layoutId`
   // pill (age pill, tab pill) never reported "exit complete", so Result never mounted.
