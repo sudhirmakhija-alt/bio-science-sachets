@@ -133,13 +133,21 @@ export default function Intake({
             })}
           </div>
           <div className="hf-packs">
-            {PRODUCT_ORDER.map((k) => (
+            {PRODUCT_ORDER.map((k, i) => (
               <motion.div
                 key={k}
                 className="hf-pack-mini"
                 whileHover={{ y: -6 }}
                 transition={spring}
-                {...(packsRise ? { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, margin: "-40px" } } : {})}
+                {...(packsRise
+                  ? {
+                      // Phones: the packs fly in (left from the left, middle from below, right from the right) and settle, without locking the page.
+                      initial: { opacity: 0, x: [-90, 0, 90][i], y: [40, 80, 40][i], rotate: [-12, 0, 12][i], scale: 0.85 },
+                      whileInView: { opacity: 1, x: 0, y: 0, rotate: 0, scale: 1 },
+                      viewport: { once: true, margin: "-60px" },
+                      transition: { type: "spring", stiffness: 140, damping: 16, delay: i * 0.08 },
+                    }
+                  : {})}
               >
                 <div className="hf-tub">
                   <img src={packImages?.[k] ?? PRODUCTS[k].pack} alt="" />

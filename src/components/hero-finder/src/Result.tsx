@@ -79,7 +79,6 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
     <div className="hf-result">
       <motion.div className="hf-stage" animate={{ backgroundColor: p.bg }} initial={false} transition={{ duration: 0.5, ease }}>
         <div className="hf-stage-in">
-          {mobile && <div className="hf-area-tabs">{tabs}</div>}
 
           <div className="hf-area-intro">
             <span className="hf-micro">BioLogica recommends</span>
@@ -248,22 +247,34 @@ export default function Result({ dog, onEdit, buyHrefs, onBuy }: { dog: Dog; onE
         </div>
       </motion.div>
 
+      {/* On phones the black band holds only the formula pills and stays stuck to the bottom of the screen. */}
       <div className="hf-dock hf-dock-result">
         <div className="hf-dock-in">
-          <div className="hf-dog">
-            <span className="hf-micro">Your dog</span>
-            <div className="hf-dog-line">
-              {dogName === "your dog" ? "Your dog" : dogName} · {dog.age} · {dog.weight} kg
+          {!mobile && (
+            <div className="hf-dog">
+              <span className="hf-micro">Your dog</span>
+              <div className="hf-dog-line">
+                {dogName === "your dog" ? "Your dog" : dogName} · {dog.age} · {dog.weight} kg
+              </div>
             </div>
-          </div>
-          {!mobile && tabs}
-          <p className="hf-disclaimer">
-            {DISCLAIMER[0]}
-            <br />
-            {DISCLAIMER[1]}
-          </p>
+          )}
+          {tabs}
+          {!mobile && (
+            <p className="hf-disclaimer">
+              {DISCLAIMER[0]}
+              <br />
+              {DISCLAIMER[1]}
+            </p>
+          )}
         </div>
       </div>
+      {mobile && (
+        <p className="hf-disclaimer hf-disclaimer-m">
+          {DISCLAIMER[0]}
+          <br />
+          {DISCLAIMER[1]}
+        </p>
+      )}
     </div>
   );
 }
