@@ -231,7 +231,7 @@ Many `src/components/ui/*.tsx` files are shadcn components installed but likely 
 `~/.claude/skills/biologica-brand/reference/formulation-v8.3.md` — full ingredient tables, dosing by weight band, evidence base for all 3 products.
 
 Key facts:
-- GLM (Green Lipped Mussel) was removed in v8, replaced by Boswellia + undenatured type II collagen (never write "UC-II": it is Lonza's trademark and not our ingredient)
+- GLM (Green Lipped Mussel) was removed in v8, replaced by Boswellia + undenatured type II collagen (never use the branded trademark name for collagen: it belongs to Lonza and is not our ingredient)
 - Gut Balance+ has NO digestive enzymes (uses ginger extract + psyllium)
 - Vital is the weakest evidence-wise (no canine RCTs for BCM-95 curcumin)
 
