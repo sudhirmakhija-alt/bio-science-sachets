@@ -5,7 +5,6 @@ import MolecularNetwork from "@/components/MolecularNetwork";
 import ScrollGradientOverlay from "@/components/ScrollGradientOverlay";
 import Navbar from "@/components/Navbar";
 import CinematicHero from "@/components/CinematicHero";
-import CredentialsMarquee from "@/components/CredentialsMarquee";
 import ProblemSection from "@/components/ProblemSection";
 import ProofSnapshot from "@/components/ProofSnapshot";
 import ProductCatalog from "@/components/ProductCatalog";
@@ -57,7 +56,6 @@ const Index = () => {
       <CinematicHero />
       <main id="hero-content" className="relative z-[2]">
         <FinderScene />
-        <CredentialsMarquee />
         <ProblemSection />
         <ProofSnapshot />
         <ProductCatalog />
