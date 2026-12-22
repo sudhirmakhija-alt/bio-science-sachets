@@ -8,9 +8,9 @@ import vitalBalance from "@/assets/BLP_Vital_Balance.png";
 import gutBalance from "@/assets/BLP_Gut_Balance.png";
 
 const tins = [
-  { src: jointBalance, alt: "BioLogica Joint Balance+ dog nutrition topper with Green-Lipped Mussel, 30 sachets", label: "JOINT BALANCE+", labelLine1: "JOINT", labelLine2: "BALANCE+", labelDelay: 0 },
-  { src: vitalBalance, alt: "BioLogica Vital Balance+ dehydrated organ topper for dogs, 30 sachets", label: "VITAL BALANCE+", labelLine1: "VITAL", labelLine2: "BALANCE+", labelDelay: 0.1 },
-  { src: gutBalance, alt: "BioLogica Gut Balance+ vegetarian gut health topper for dogs, 30 sachets", label: "GUT BALANCE+", labelLine1: "GUT", labelLine2: "BALANCE+", labelDelay: 0.2 },
+  { src: jointBalance, alt: "BioLogica Joint Balance+ with omega-3, Boswellia and undenatured type II collagen for dogs, 60 sachets", label: "JOINT BALANCE+", labelLine1: "JOINT", labelLine2: "BALANCE+", labelDelay: 0 },
+  { src: vitalBalance, alt: "BioLogica Vital Balance+ dehydrated organ topper for dogs, 60 sachets", label: "VITAL BALANCE+", labelLine1: "VITAL", labelLine2: "BALANCE+", labelDelay: 0.1 },
+  { src: gutBalance, alt: "BioLogica Gut Balance+ vegetarian gut health topper for dogs, 60 sachets", label: "GUT BALANCE+", labelLine1: "GUT", labelLine2: "BALANCE+", labelDelay: 0.2 },
 ];
 
 const badges = [

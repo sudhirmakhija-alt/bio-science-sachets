@@ -33,11 +33,11 @@ const faqs = [
   },
   {
     q: "Why did you remove Green-Lipped Mussel from Joint Balance+?",
-    a: "Green-Lipped Mussel (GLM) is a good ingredient, but the evidence for Boswellia and UC-II at standardised doses is stronger for joint inflammation in dogs. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, and UC-II has its own canine RCT showing improvement in pain and mobility at 40 mg per day. We would rather use two ingredients with clear dose-response data than one ingredient with broad but less precise evidence.",
+    a: "Green-Lipped Mussel (GLM) is a good ingredient, but a 2 g sachet cannot carry a useful dose of it. Boswellia standardised to 30% AKBA covers two inflammatory pathways GLM does not reach, and undenatured type II collagen works through a different mechanism, so only a small amount is needed. We would rather use ingredients that fit the sachet at a useful dose.",
   },
   {
-    q: "What is UC-II and how does it help joints?",
-    a: "UC-II is undenatured type-II collagen derived from chicken sternum cartilage. It works through a different mechanism from standard joint supplements: a small daily dose (40 mg) trains the immune system to stop attacking the dog's own cartilage. A published canine RCT showed significant improvement in pain, lameness and overall condition over 120 days at this dose.",
+    q: "What is undenatured type II collagen and how does it help joints?",
+    a: "Undenatured type II collagen is collagen kept in its natural, undenatured form. It works through a different mechanism from standard joint ingredients, which is why only a small amount is used. Joint Balance+ has 60 mg per sachet, which supplies about 3.3 mg of undenatured collagen.",
   },
   {
     q: "Can I give my dog multiple BioLogica products at the same time?",

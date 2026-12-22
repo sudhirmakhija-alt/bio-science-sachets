@@ -6,7 +6,7 @@ import vitalBalance from "@/assets/showcase/vital.webp";
 import gutBalance from "@/assets/showcase/gut.webp";
 
 const tins = [
-  { src: jointBalance, alt: "BioLogica Joint Balance+", label: "JOINT BALANCE+", tagline: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3", flood: "#d6e9f4" },
+  { src: jointBalance, alt: "BioLogica Joint Balance+", label: "JOINT BALANCE+", tagline: "Anti-inflammatory joint topper with Boswellia, undenatured type II collagen and omega-3", flood: "#d6e9f4" },
   { src: vitalBalance, alt: "BioLogica Vital Balance+", label: "VITAL BALANCE+", tagline: "Dehydrated organ-based daily vitality topper", flood: "#f5d3da" },
   { src: gutBalance, alt: "BioLogica Gut Balance+", label: "GUT BALANCE+", tagline: "100% vegetarian gut support and digestion topper", flood: "#d3ecd8" },
 ];

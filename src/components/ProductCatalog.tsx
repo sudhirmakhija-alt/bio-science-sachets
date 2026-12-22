@@ -37,7 +37,7 @@ const products: Product[] = [
     name: "Joint Balance+",
     handle: "joint-balance",
     badgeLabel: "JOINT SYSTEM",
-    descriptor: "Anti-inflammatory joint topper with Boswellia, UC-II and omega-3",
+    descriptor: "Anti-inflammatory joint topper with Boswellia, undenatured type II collagen and omega-3",
     image: jointProduct,
     imageAlt: "BioLogica Joint Balance+",
     color: "joint",

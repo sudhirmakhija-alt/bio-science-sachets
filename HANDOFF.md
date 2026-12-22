@@ -117,7 +117,7 @@ const R = { text: "#e8eef4", textMid: "rgba(232,238,244,0.52)", textLow: "rgba(2
 ### Symptoms (10 total, audited against v8.3 spec)
 | Symptom | Scores | Ingredient |
 |---------|--------|------------|
-| Stiff Joints | joint:3 | Boswellia + UC-II |
+| Stiff Joints | joint:3 | Boswellia + undenatured type II collagen |
 | Dull Coat | joint:3 | omega-3 fatty acids |
 | Low Alertness | joint:2, vital:1 | DHA + B vitamins |
 | Low Energy | vital:3 | organ peptides |
@@ -231,7 +231,7 @@ Many `src/components/ui/*.tsx` files are shadcn components installed but likely 
 `~/.claude/skills/biologica-brand/reference/formulation-v8.3.md` — full ingredient tables, dosing by weight band, evidence base for all 3 products.
 
 Key facts:
-- GLM (Green Lipped Mussel) was removed in v8, replaced by Boswellia + UC-II
+- GLM (Green Lipped Mussel) was removed in v8, replaced by Boswellia + undenatured type II collagen (never write "UC-II": it is Lonza's trademark and not our ingredient)
 - Gut Balance+ has NO digestive enzymes (uses ginger extract + psyllium)
 - Vital is the weakest evidence-wise (no canine RCTs for BCM-95 curcumin)
 

@@ -51,7 +51,7 @@ const SPAWN_INTERVAL_MIN = 4000;
 const SPAWN_INTERVAL_MAX = 6000;
 const TEMP_NODE_LIFE_MIN = 12;
 const TEMP_NODE_LIFE_MAX = 15;
-const LABELS = ["EPA", "DHA", "AKBA", "UC-II", "CoQ10"];
+const LABELS = ["EPA", "DHA", "AKBA", "Undenatured Type II Collagen", "CoQ10"];
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 

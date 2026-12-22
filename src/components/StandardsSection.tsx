@@ -54,7 +54,7 @@ const StandardsSection = () => (
       {/* Proof line */}
       <motion.p {...reveal} className="text-lg md:text-xl font-semibold leading-snug mb-14">
         We left Green-Lipped Mussel out of Joint Balance+: a 2g sachet cannot carry a therapeutic dose of it.{" "}
-        <span className="text-background/60 font-normal">An ingredient that cannot do its job is decoration. Boswellia and UC-II do that job instead, at the doses used in canine trials.</span>
+        <span className="text-background/60 font-normal">An ingredient that cannot do its job is decoration. Boswellia and undenatured type II collagen do that job instead.</span>
       </motion.p>
 
       {/* Two standards */}

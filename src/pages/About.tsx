@@ -91,7 +91,7 @@ const About = () => {
             <div className="mt-10 grid md:grid-cols-2 gap-6 max-w-[900px]">
               {[
                 { h: "Boswellia serrata, 30 percent AKBA, 260 mg a sachet", b: "Blocks the 5-LOX inflammation pathway and the MMP-3 enzyme that breaks down cartilage. The same pathway Green-Lipped Mussel was meant to reach, at a dose that has been tested in dogs: 71 percent improved within two weeks in the Reichling trial." },
-                { h: "UC-II undenatured type II collagen, 40 mg a sachet", b: "Works through the immune system rather than the joint itself, which is why it needs only milligrams. Compared head to head with a prescription anti-inflammatory in dogs and held its own. Tested together with Boswellia in a 2024 placebo-controlled crossover trial." },
+                { h: "Undenatured type II collagen, 60 mg a sachet", b: "That material supplies about 3.3 mg of undenatured collagen. It works through a different mechanism from Boswellia, which is why the amount is small." },
               ].map((c, i) => (
                 <motion.div key={c.h} {...reveal} transition={{ delay: i * 0.08 }} className="border border-background/15 rounded-lg p-6">
                   <div className="text-base font-bold leading-snug mb-2">{c.h}</div>
