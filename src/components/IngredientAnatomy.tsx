@@ -25,10 +25,16 @@ import vitalPack from "@/assets/anatomy/vital-pack.webp";
 import vitalPackSmall from "@/assets/anatomy/vital-pack-1200.webp";
 import vitalStack from "@/assets/anatomy/vital-ingredients.webp";
 import vitalStackSmall from "@/assets/anatomy/vital-ingredients-1200.webp";
+import jointShadow from "@/assets/anatomy/joint-pack-shadow.webp";
+import jointShadowSmall from "@/assets/anatomy/joint-pack-shadow-1200.webp";
+import gutShadow from "@/assets/anatomy/gut-pack-shadow.webp";
+import gutShadowSmall from "@/assets/anatomy/gut-pack-shadow-1200.webp";
+import vitalShadow from "@/assets/anatomy/vital-pack-shadow.webp";
+import vitalShadowSmall from "@/assets/anatomy/vital-pack-shadow-1200.webp";
 
 interface Ingredient { name: string; description: string; benefit: string }
 interface Image { src: string; srcSmall: string; alt: string }
-interface Plate { centre: number; rim: number; rx: number; ry: number }
+interface Plate { centre: number; rim: number; cx: number; rx: number; ry: number }
 interface Timeline {
   plates: Plate[];
   lid: { cx: number; rx: number; ry: number; top: number; rim: number };
@@ -39,7 +45,7 @@ interface Product {
   product: string;
   color: "joint" | "gut" | "vital";
   ctaLabel: string;
-  images: { pack: Image; stack: Image; aspect: number };
+  images: { pack: Image; stack: Image; shadow: { src: string; srcSmall: string }; aspect: number };
   timeline: Timeline;
   ingredients: Ingredient[];
 }
@@ -58,22 +64,30 @@ const INTRO = "Six key ingredients, layer by layer.";
 const OUTRO = "Six key ingredients.\nOne sealed sachet.";
 const DRAG_HINT = "Drag to open";
 
+// Plate outlines and lid from Mak's anatomy artifact (23 Dec): each plate has its own centre and
+// width, so the wipe follows the glass and never shows pack outside it.
 const jointTimeline: Timeline = {
   plates: [
-    { centre: 292 / H, rim: 380.5 / H, rx: 233.1 / W, ry: 60.3 / H },
-    { centre: 412 / H, rim: 500.9 / H, rx: 233.1 / W, ry: 67.6 / H },
-    { centre: 524 / H, rim: 608.8 / H, rx: 233.1 / W, ry: 73.1 / H },
-    { centre: 634 / H, rim: 716.3 / H, rx: 233.1 / W, ry: 79.8 / H },
-    { centre: 739 / H, rim: 822.4 / H, rx: 233.1 / W, ry: 84.2 / H },
-    { centre: 859 / H, rim: 933.3 / H, rx: 233.1 / W, ry: 102 / H },
+    { centre: 292 / H, rim: 380.5 / H, cx: 999.5 / W, rx: 238.25 / W, ry: 61.58 / H },
+    { centre: 412 / H, rim: 500.9 / H, cx: 1000 / W, rx: 239.25 / W, ry: 73.99 / H },
+    { centre: 524 / H, rim: 608.8 / H, cx: 1000 / W, rx: 237.25 / W, ry: 78.75 / H },
+    { centre: 634 / H, rim: 716.3 / H, cx: 1000.5 / W, rx: 234.75 / W, ry: 84.12 / H },
+    { centre: 739 / H, rim: 822.4 / H, cx: 1000.5 / W, rx: 232.25 / W, ry: 89.46 / H },
+    { centre: 859 / H, rim: 933.3 / H, cx: 999.5 / W, rx: 232.75 / W, ry: 98.85 / H },
   ],
-  lid: { cx: 1001 / W, rx: 246 / W, ry: 78 / H, top: 94 / H, rim: 226 / H },
+  lid: { cx: 1000 / W, rx: 239.5 / W, ry: 78 / H, top: 94 / H, rim: 226 / H },
   end: 975 / H,
   revealLead: 0.35,
 };
-const withRims = (rims: number[]): Timeline => ({
+const withPlates = (rims: number[], shapes: [number, number, number][]): Timeline => ({
   ...jointTimeline,
-  plates: jointTimeline.plates.map((p, i) => ({ ...p, rim: rims[i] / H })),
+  plates: jointTimeline.plates.map((p, i) => ({
+    centre: p.centre,
+    rim: rims[i] / H,
+    cx: shapes[i][0] / W,
+    rx: shapes[i][1] / W,
+    ry: shapes[i][2] / H,
+  })),
 });
 
 const PRODUCTS: Product[] = [
@@ -88,6 +102,7 @@ const PRODUCTS: Product[] = [
         srcSmall: jointStackSmall,
         alt: "Six glass plates stacked: fish oil, boswellia resin, collagen powder, rosemary, marine collagen flakes and fish protein powder",
       },
+      shadow: { src: jointShadow, srcSmall: jointShadowSmall },
       aspect: W / H,
     },
     timeline: jointTimeline,
@@ -111,9 +126,13 @@ const PRODUCTS: Product[] = [
         srcSmall: gutStackSmall,
         alt: "Six glass plates stacked: postbiotic yeast powder, dried chicory root, L-glutamine crystals, nutritional yeast flakes, psyllium husk and ginger slices",
       },
+      shadow: { src: gutShadow, srcSmall: gutShadowSmall },
       aspect: W / H,
     },
-    timeline: withRims([380.1, 500.9, 607.2, 715.7, 821.8, 932.8]),
+    timeline: withPlates([380.1, 500.9, 607.2, 715.7, 821.8, 932.8], [
+      [999.5, 238.5, 63.76], [999.5, 239.5, 76.2], [999.5, 237.75, 77.44],
+      [1000.5, 235.75, 85.06], [1001.5, 231.5, 84.62], [999.5, 233.75, 98.26],
+    ]),
     ingredients: [
       { name: "Postbiotic Yeast", description: "Heat-treated yeast, so there are no live cultures that need to survive on the shelf.", benefit: "Supports a balanced, resilient gut." },
       { name: "Inulin from Chicory Root", description: "A prebiotic fibre from chicory root.", benefit: "Feeds the good bacteria in the gut." },
@@ -134,9 +153,13 @@ const PRODUCTS: Product[] = [
         srcSmall: vitalStackSmall,
         alt: "Six glass plates stacked: chicken liver powder, curcumin extract, taurine crystals, CoQ10 powder, pumpkin seeds and egg yolk powder",
       },
+      shadow: { src: vitalShadow, srcSmall: vitalShadowSmall },
       aspect: W / H,
     },
-    timeline: withRims([384.3, 503.6, 607.4, 719.1, 823.7, 936.6]),
+    timeline: withPlates([384.3, 503.6, 607.4, 719.1, 823.7, 936.6], [
+      [1000, 239.5, 64.22], [1000.5, 239, 72.2], [1001, 235.75, 70.74],
+      [1000.5, 235.75, 85.65], [1001, 229, 78.83], [1000.5, 232.75, 97.09],
+    ]),
     ingredients: [
       { name: "Chicken Liver", description: "Whole dehydrated chicken liver, the base of every sachet.", benefit: "Nature's multivitamin: vitamin A, B12 and iron." },
       { name: "Curcumin Extract", description: "The active compound of turmeric, paired with black pepper to help absorption.", benefit: "Supports everyday wellness and easy movement." },
@@ -175,7 +198,7 @@ const nearestStop = (pos: number, t: Timeline) =>
 const curveAt = (wipe: number, t: Timeline) => {
   const keys = [
     { y: t.lid.rim, cv: { cx: t.lid.cx, rx: t.lid.rx, ry: t.lid.ry } },
-    ...t.plates.map((p) => ({ y: p.rim, cv: { cx: 0.5, rx: p.rx, ry: p.ry } })),
+    ...t.plates.map((p) => ({ y: p.rim, cv: { cx: p.cx, rx: p.rx, ry: p.ry } })),
   ];
   if (wipe <= keys[0].y) return keys[0].cv;
   for (let i = 0; i < keys.length - 1; i++) {
@@ -190,10 +213,15 @@ const curveAt = (wipe: number, t: Timeline) => {
   return keys[keys.length - 1].cv;
 };
 
+/** Pack below the wipe edge stays, cut to the plate's width so no sliver of pack shows beside the glass. */
 const wipeMask = (wipe: number, cv: { cx: number; rx: number; ry: number }, feather = 0.005) => {
   const y = wipe - cv.ry;
   const pct = (v: number) => (v * 100).toFixed(3) + "%";
-  return `radial-gradient(ellipse ${pct(cv.rx)} ${pct(cv.ry)} at ${pct(cv.cx)} ${pct(y)}, transparent 96%, #000 100%), linear-gradient(to bottom, transparent ${pct(y - feather)}, #000 ${pct(y)})`;
+  return [
+    `radial-gradient(ellipse ${pct(cv.rx)} ${pct(cv.ry)} at ${pct(cv.cx)} ${pct(y)}, transparent 98.5%, #000 100%)`,
+    `linear-gradient(to bottom, transparent ${pct(y - feather)}, #000 ${pct(y)})`,
+    `linear-gradient(to right, transparent ${pct(cv.cx - cv.rx - 0.0006)}, #000 ${pct(cv.cx - cv.rx + 0.0004)}, #000 ${pct(cv.cx + cv.rx - 0.0004)}, transparent ${pct(cv.cx + cv.rx + 0.0006)})`,
+  ].join(", ");
 };
 
 const MASK_STYLE = {
@@ -247,6 +275,10 @@ const Anatomy = ({ content }: { content: Product }) => {
   const wipe = useMotionValue(timeline.lid.rim);
   const lidOpacity = useMotionValue(1);
   const mask = useTransform(wipe, (v) => wipeMask(v, curveAt(v, timeline)));
+  // The pack's base fades out below the last plate, and its contact shadow fades as the pack opens.
+  const lastRim = timeline.plates[timeline.plates.length - 1].rim;
+  const packOpacity = useTransform(wipe, (v) => (v <= lastRim ? 1 : Math.max(0, 1 - (v - lastRim) / (timeline.end - lastRim))));
+  const shadowOpacity = useTransform(wipe, (v) => Math.max(0, 1 - (v - timeline.lid.rim) / (timeline.end - timeline.lid.rim)));
   const handleTop = useTransform(pos, (v) => `${v * 100}%`);
   const railFill = useTransform(pos, (v) => `${((v - timeline.lid.top) / (timeline.end - timeline.lid.top)) * 100}%`);
 
@@ -378,7 +410,17 @@ const Anatomy = ({ content }: { content: Product }) => {
           <div className="ia-photo">
             <img {...imgProps("stack")} alt={images.stack.alt} />
             <motion.img {...imgProps("pack")} alt="" aria-hidden="true" style={{ opacity: lidOpacity }} />
-            <motion.img {...imgProps("pack")} alt={images.pack.alt} style={{ ...MASK_STYLE, maskImage: mask, WebkitMaskImage: mask }} />
+            <motion.img {...imgProps("pack")} alt={images.pack.alt} style={{ ...MASK_STYLE, opacity: packOpacity, maskImage: mask, WebkitMaskImage: mask }} />
+            <motion.img
+              src={images.shadow.src}
+              srcSet={`${images.shadow.srcSmall} 1200w, ${images.shadow.src} 2000w`}
+              sizes="(max-width: 719px) 260vw, 100vw"
+              draggable={false}
+              className="ia-img"
+              alt=""
+              aria-hidden="true"
+              style={{ opacity: shadowOpacity }}
+            />
           </div>
 
           <div className="ia-look-wrap">
